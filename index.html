@@ -293,7 +293,7 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
  <div class="fold folded" data-fold="filt">
  <div class="fbar">
   <input class="input fsearch" id="search" placeholder="🔍 搜尋名稱或分類…" aria-label="搜尋商品">
-  <select class="input" id="sort" aria-label="排行依據"><option value="score">排序：划算度</option><option value="profit">排序：淨利</option><option value="added">排序：加工增值</option><option value="velocity">排序：每日售出</option><option value="cost">排序：單個成本（低→高）</option><option value="price">排序：單個售價</option><option value="roi">排序：ROI</option></select>
+  <select class="input" id="sort" aria-label="排行依據"><option value="rec">排序：推薦（划算度×售出量）</option><option value="score">排序：划算度</option><option value="profit">排序：淨利</option><option value="added">排序：加工增值</option><option value="velocity">排序：每日售出</option><option value="cost">排序：單個成本（低→高）</option><option value="price">排序：單個售價</option><option value="roi">排序：ROI</option></select>
   <button class="fbtn" id="rank-new" title="只看這次版本新增的成品，或用到新素材的配方（等同篩選裡的分類）" aria-pressed="false">🆕 新版本</button>
   <button class="fbtn" id="rank-ship" title="只看潛水艇／飛空艇組件會用到的素材（等同篩選裡的分類）" aria-pressed="false">⚓ 艇材</button>
   <button class="btn ftoggle fbtn" data-toggle="filt" aria-expanded="false">⚲ 篩選 <span class="fcnt" id="filt-cnt"></span> <span class="chev">▾</span></button>
@@ -308,6 +308,7 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
    <label class="tgl"><input type="checkbox" id="hide-stale" checked>隱藏過期行情</label>
   </div>
   <div class="controls">
+   <div class="field"><label for="kind">類型</label><select class="input" id="kind"><option value="all">成品＋半成品</option><option value="final">只看成品</option><option value="inter">只看半成品</option></select></div>
    <div class="field"><label for="cat">分類</label><select class="input" id="cat"><option value="">全部分類</option></select></div>
    <div class="field"><label for="max-cost">單個成本上限 (G)</label><input class="input" id="max-cost" type="number" min="0" step="1000" value="0" title="0 = 不限"></div>
    <button class="btn small" id="filt-reset" style="align-self:flex-end">重設篩選</button>
@@ -490,6 +491,9 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
  <b>行情快取</b>：行情存在瀏覽器（IndexedDB），重新整理不必重掃；超過設定分鐘數的物品在用到時會自動重抓，按「開始掃描」一律抓最新。<br>
  <b>競爭風險</b>：四個訊號各給 0／1／2 分──在售量 ÷ 日銷量（市場上已排了幾天的貨，&gt;3 天 1 分、&gt;7 天 2 分）、同品質最低掛單比 14 天成交中位數低多少（&gt;8% 1 分、&gt;20% 2 分）、近 3 天或 7 天成交均價跌幅（&gt;5% 1 分、&gt;15% 2 分）；物品頁再加上你填的製作數量削價上架要賣幾天（&gt;1 天 1 分、&gt;3 天 2 分）。排行榜只看市場本身的三個訊號。合計 ≥4 為高、2–3 為中，划算度分別乘 0.55、0.8（可關閉）。物品頁建議一次製作量：市場擁擠（在售 &gt;3 天銷量）時約 1 天銷量，否則約 2 天。在售量取全服前 100 筆掛單並排除關服伺服器。<br>
  <b>單賣材料 vs 製成成品</b>：自採材料雖然成本算 0（或自採計價 %），仍會用它的市價（同樣剔除極端值）估算「直接拿去賣」能拿多少。加工增值 = 成品售價 ×(1−稅) − 實際要買的材料 − 自採材料市值 ×(1−稅)；大於 0 代表做成成品比單賣材料划算。自製中間材裡用到的自採材料也會一起算進去。<br>
+ <b>成品與半成品</b>：排行包含所有可製作、可交易的配方；會被其他配方當材料用的（例如大聖水、黃金蜂蜜）標示「半成品」，可在篩選的「類型」只看成品或只看半成品。<br>
+ <b>建議堆疊數</b>：物品頁依近 14 天成交統計買家一次買幾個，取最常見的數量（佔 30% 以上筆數時），否則取中位數；並列出各堆疊區間的成交筆數與每個均價，換算你這批要分成幾組上架。<br>
+ <b>推薦</b>：划算度與售出量的平衡。划算度 ÷ 榜首、售出量取對數後 ÷ 最大值，兩者取幾何平均 × 100；兩項都好才會高分，避免利潤高但賣不動、或賣得多但不賺的排太前面。<br>
  <b>划算度</b>：淨利<sup>w₂</sup> × 每日售出<sup>w₁</sup> ÷ 成本基準<sup>w₃</sup>（預設 1、0.5、0.5），在單個成本與每日售出數量之間取平衡；成本基準至少取售價 10%。虧錢的配方 0 分。<br>
  <b>缺價</b>：任何材料四種來源都抓不到價格時整筆標成「材料缺價」，不會當成 0 元。<br>
  <b>品質</b>：材料以 NQ／HQ 中較便宜的掛單計價；成品可選綜合、只算 NQ 或只算 HQ 的售價（HQ 需自行確保做得出 HQ）。<br>
@@ -524,6 +528,8 @@ const MAXD = 4;
 const SCRIP = { 41784: '巧手橙票', 33913: '巧手紫票' };
 const SHIP_CATS = new Set([90, 91, 92, 93, 101, 102, 103, 104]);   // 飛空艇／潛水艇組件的物品分類
 const isShip = id => !!(DB.shipMats && DB.shipMats.has(+id));
+/* 半成品：可製作、而且會被其他配方當材料用的物品（例如大聖水、黃金蜂蜜） */
+const isInter = id => !!(DB.useCnt && DB.useCnt[id] && DB.recipes[id]);
 /* 新版本物品：屬於設定的繁中服版本（7.3 也包含 7.31、7.35 這類小版本），而且已有繁中名稱 */
 const isNew = id => { const v = DB.ver && DB.ver[id]; if (!v || !DB.names[id]) return false; const t = CFG.twPatch; return v === t || (v.startsWith(t) && /^\d$/.test(v.charAt(t.length))); };
 const usesNew = r => isNew(r.id) || r.rec.ing.some(x => isNew(x.id));
@@ -615,8 +621,8 @@ const DEF = {
   dc: '陸行鳥', target: '陸行鳥', isDC: true, jobs: [8, 9, 10, 11, 12, 13, 14, 15], cLvl: 100, cMinLvl: 1,
   src: { mkt: true, npc: true, scrip: true, venture: true, gather: true, craft: true, custom: true }, gLvl: 100, gPct: 0, matBasis: 'min', noLimited: false, noLegend: false,
   quality: 'all', sellBasis: 'avg', tax: 0, minVel: 1, wv: 0.5, wa: 1, wc: 0.5,
-  sort: 'score', desc: true, onlyProfit: true, hideMissing: true, noGatherOnly: false, maxCost: 0, minROI: 0,
-  robust: true, staleH: 48, patchDate: '', buyTax: 5, riskAdj: true, retLv: 100, retG: 3277, retP: 4965, retI: 710, estQty: 10, ventureG: 0, cacheMin: 30, hideStale: true, favOnly: false, worthCraft: false, catRule: {},
+  sort: 'rec', desc: true, onlyProfit: true, hideMissing: true, noGatherOnly: false, maxCost: 0, minROI: 0,
+  robust: true, staleH: 48, patchDate: '', buyTax: 5, riskAdj: true, retLv: 100, retG: 3277, retP: 4965, retI: 710, estQty: 10, ventureG: 0, cacheMin: 30, hideStale: true, favOnly: false, worthCraft: false, catRule: {}, kind: 'all',
   curG: {},   // 工票／軍票每張折算多少 G；沒填的貨幣不參與比價
   shipVel: 10, newVel: 0, twPatch: '7.3',   // 新版本物品清單：每日售出門檻、目前繁中服版本
     // 潛水艇／飛空艇素材清單：每日售出門檻
@@ -636,7 +642,7 @@ if (saved.cfg && !('buyTax' in saved.cfg)) { CFG.buyTax = saved.cfg.tax ?? 5; CF
 if (CFG.retG === 3600 && CFG.retP === 4000) { CFG.retG = 3277; CFG.retP = 4965; }
 const COL_BANDS = [[1, 100, '全部'], [50, 59, '50–59'], [60, 69, '60–69'], [70, 79, '70–79'], [80, 89, '80–89'], [90, 99, '90–99'], [100, 100, '100']];
 // 舊版設定：划算度公式已改，不認得的排序鍵改回划算度
-if (!['score', 'profit', 'added', 'velocity', 'cost', 'price', 'roi'].includes(CFG.sort)) { CFG.sort = 'score'; CFG.desc = true; }
+if (!['rec', 'score', 'profit', 'added', 'velocity', 'cost', 'price', 'roi'].includes(CFG.sort)) { CFG.sort = 'rec'; CFG.desc = true; }
 const ST = {
   tab: 'ranking', selected: saved.selected || null, batch: saved.batch || 5,
   ov: saved.ov && typeof saved.ov === 'object' ? saved.ov : {},          // 材料 id -> 指定來源
@@ -784,7 +790,7 @@ async function loadDB() {
     }
     DB.matSet = new Set();
     // 配方用到的材料，依遊戲分類整理（設定頁的「依類別固定來源」用）
-    const matIds = new Set(); for (const k in DB.recipes) for (const x of DB.recipes[k].ing) matIds.add(x.id);
+    const matIds = new Set(); DB.useCnt = {}; for (const k in DB.recipes) for (const x of DB.recipes[k].ing) { matIds.add(x.id); DB.useCnt[x.id] = (DB.useCnt[x.id] || 0) + 1; }
     DB.matIds = [...matIds].filter(id => DB.names[id]); DB.matSet = matIds;
     const byCat = {};
     for (const id of DB.matIds) { const c = DB.cat[id]; if (c == null || !DB.catNames[c]) continue; (byCat[c] = byCat[c] || []).push(id); }
@@ -849,7 +855,7 @@ $('src-chips').addEventListener('click', e => {
   renderStaticChips(); save(); recompute();
 });
 const NUMS = { 'buy-tax': 'buyTax', 'ven-lvl': 'retLv', 'ven-g': 'retG', 'ven-p': 'retP', 'ven-i': 'retI', 'est-qty': 'estQty', 'v-g': 'ventureG', 'cache-min': 'cacheMin', 'stale-h': 'staleH', 'c-lvl': 'cLvl', 'c-minlvl': 'cMinLvl', 'g-lvl': 'gLvl', 'g-pct': 'gPct', tax: 'tax', 'min-vel': 'minVel', 'max-cost': 'maxCost' };
-const SELS = { 'mat-basis': 'matBasis', 'sell-basis': 'sellBasis', sort: 'sort' };
+const SELS = { 'mat-basis': 'matBasis', 'sell-basis': 'sellBasis', sort: 'sort', kind: 'kind' };
 const CHKS = { 'g-nolimited': 'noLimited', 'g-nolegend': 'noLegend', 'only-profit': 'onlyProfit', 'hide-missing': 'hideMissing', 'no-gather-only': 'noGatherOnly', robust: 'robust', 'risk-adj': 'riskAdj', 'hide-stale': 'hideStale', 'fav-only': 'favOnly', 'worth-craft': 'worthCraft' };
 function syncInputs() {
   for (const [id, k] of Object.entries(NUMS)) $(id).value = CFG[k];
@@ -1495,6 +1501,7 @@ function filteredRows() {
     r.vel != null && r.vel >= CFG.minVel &&
     !(CFG.hideMissing && r.missing) && !(CFG.onlyProfit && !(r.profit > 0)) &&
     !(CFG.maxCost > 0 && r.cost != null && r.cost > CFG.maxCost) &&
+    !(CFG.kind === 'final' && isInter(r.id)) && !(CFG.kind === 'inter' && !isInter(r.id)) &&
     !(CFG.noGatherOnly && (r.mix.gather || r.mix.venture)) && !(CFG.hideStale && r.stale) && !(CFG.worthCraft && !(r.added > 0)) && !(CFG.favOnly && !isFav(r.id)));
 }
 const mixTags = mix => Object.keys(SRC).filter(k => mix[k]).map(k => `${SRC[k]}×${mix[k]}`).join(' ');
@@ -1510,20 +1517,27 @@ function rowHTML(r, i, maxScore, opts = {}) {
     : craftWin ? `<span class="vtag craft" title="製成成品較划算｜自採材料直接賣：${fmt(r.matSell)} G／件（稅後）｜做成成品：${fmt(r.craftNet)} G／件">✓ +${fmt(r.added)} G／件</span>` : '';
   return `<div class="rrow${sellMat ? ' sellmat' : ''}" data-id="${r.id}" tabindex="0" role="link" aria-label="${esc(r.name)}：開啟生產規劃">
    <div>${starBtn(r.id)}</div>
-   <div class="nm">${opts.rank === false ? '' : `<span class="rk">#${i + 1}</span>`}<b>${esc(r.name)}</b><small>${isNew(r.id) ? `<span class="tag new">${newLabel()}</span>` : usesNew(r) ? `<span class="tag new" title="用到 ${esc(r.rec.ing.filter(x => isNew(x.id)).map(x => DB.names[x.id]).join('、'))}">用新素材</span>` : ''}${esc(r.catName)}${isShip(r.id) ? ` · <span class="tag ship" title="${DB.shipMats.get(r.id)} 種潛水艇／飛空艇組件會用到">⚓ 艇材</span>` : ''} · <span class="${ageCls(r.up)}">更新 ${ago(r.up)}</span></small>${verdict}${opts.actions ? `<div class="fa"><button class="btn small" data-open="${r.id}">規劃</button><button class="btn small" data-addfav="${r.id}">＋清單</button></div>` : ''}</div>
+   <div class="nm">${opts.rank === false ? '' : `<span class="rk">#${i + 1}</span>`}<b>${esc(r.name)}</b><small>${isInter(r.id) ? `<span class="tag" title="半成品：會被 ${DB.useCnt[r.id]} 個配方當材料用到">半成品</span>` : ''}${isNew(r.id) ? `<span class="tag new">${newLabel()}</span>` : usesNew(r) ? `<span class="tag new" title="用到 ${esc(r.rec.ing.filter(x => isNew(x.id)).map(x => DB.names[x.id]).join('、'))}">用新素材</span>` : ''}${esc(r.catName)}${isShip(r.id) ? ` · <span class="tag ship" title="${DB.shipMats.get(r.id)} 種潛水艇／飛空艇組件會用到">⚓ 艇材</span>` : ''} · <span class="${ageCls(r.up)}">更新 ${ago(r.up)}</span></small>${verdict}${opts.actions ? `<div class="fa"><button class="btn small" data-open="${r.id}">規劃</button><button class="btn small" data-addfav="${r.id}">＋清單</button></div>` : ''}</div>
    <div class="cr" data-l="製作"><span class="tag craft">${JOBS[r.rec.job]} Lv${r.rec.lvl}${r.rec.stars ? ' ' + '★'.repeat(r.rec.stars) : ''}</span>${r.rec.yields > 1 ? `<span class="tag">×${r.rec.yields}</span>` : ''}${opts.actions && !craftable(r.rec) ? '<span class="tag warn">職業／等級不符</span>' : ''}</div>
    <div class="num" data-l="單個成本"><span class="val">${r.missing ? `<span class="tag warn">缺價 ${r.missing}</span>` : fmt(r.cost)}</span><small>${mixTags(r.mix)}</small></div>
    <div class="num" data-l="單個售價" title="${tip}"><span class="val">${fmt(r.price)}</span><small>${priceSub}</small></div>
    <div class="num" data-l="淨利"><div class="profit ${r.profit > 0 ? 'positive' : 'negative'}">${r.profit != null ? sgn(r.profit) + fmt(r.profit) : '—'}</div>${r.gv > 0 && r.added != null ? `<small class="${r.added > 0 ? 'positive' : 'negative'}" title="自採材料直接賣：${fmt(r.matSell)} G（稅後）｜做成成品：${fmt(r.craftNet)} G">比單賣材料 ${sgn(r.added)}${fmt(r.added)}</small>` : `<small>ROI ${r.cost === 0 && r.profit > 0 ? '∞' : pct(r.roi)}</small>`}</div>
    <div class="num" data-l="每日售出"><span class="val">${fmt1(r.vel)}</span><small>件／日${riskTag(r.risk)}</small></div>
-   <div class="sc" data-l="划算度"><span>${sc.toFixed(1)}</span><div class="track"><div class="scorebar" style="width:${Math.max(2, sc)}%"></div></div></div>
+   <div class="sc" data-l="划算度"><span>${sc.toFixed(1)}${r.recm != null ? `<small style="display:inline;margin-left:6px;font-weight:600;color:var(--muted)" title="推薦分數：划算度與售出量的平衡">推薦 ${r.recm.toFixed(0)}</small>` : ''}</span><div class="track"><div class="scorebar" style="width:${Math.max(2, sc)}%"></div></div></div>
   </div>`;
 }
-const sortKey = (r, k) => k === 'velocity' ? r.vel : r[k];
+const sortKey = (r, k) => k === 'velocity' ? r.vel : k === 'rec' ? r.recm : r[k];   // 'rec' = 推薦分數（存在 recm，r.rec 是配方）
 function sortRows(rows, k, desc) { const d = desc ? 1 : -1; return rows.sort((a, b) => { const x = sortKey(a, k), y = sortKey(b, k); if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (y - x) * d; }); }
 function markHead(head, k, desc) { head.querySelectorAll('.sortable').forEach(th => { const base = th.textContent.replace(/[▲▼]$/, ''); th.innerHTML = base + (th.dataset.k === k ? `<span class="arrow">${desc ? '▼' : '▲'}</span>` : ''); }); }
+/* 推薦分數：划算度與售出量取平衡。兩者各自換算成 0–1（划算度 ÷ 榜首；售出量取對數，避免一天賣幾萬個的壓過其他），
+   再取幾何平均 × 100：兩項都要好才會高分，只有一項好的會被拉低。 */
+function withRec(rows) {
+  const ms = rows.reduce((m, r) => Math.max(m, r.score || 0), 0) || 1, mv = Math.log1p(rows.reduce((m, r) => Math.max(m, r.vel || 0), 0)) || 1;
+  rows.forEach(r => { r.recm = (r.score > 0 && r.vel > 0) ? 100 * Math.sqrt((r.score / ms) * (Math.log1p(r.vel) / mv)) : 0; });
+  return rows;
+}
 function renderRanking() {
-  const rows = sortRows(filteredRows(), CFG.sort, CFG.desc);
+  const rows = sortRows(withRec(filteredRows()), CFG.sort, CFG.desc);
   const maxScore = rows.reduce((m, r) => Math.max(m, r.score || 0), 0) || 1;
   $('scan-meta').textContent = metaText();
   markHead(document.querySelector('#rank-list .rhead'), CFG.sort, CFG.desc);
@@ -1541,10 +1555,10 @@ document.querySelector('#rank-list .rhead').addEventListener('click', e => {
 });
 $('rank-body').addEventListener('click', e => { const sb = e.target.closest('[data-fav]'); if (sb) { e.stopPropagation(); toggleFav(+sb.dataset.fav); renderRanking(); return; } const tr = e.target.closest('.rrow[data-id]'); if (!tr) return; selectItem(+tr.dataset.id); go('planner'); });
 $('export-btn').addEventListener('click', () => {
-  const rows = sortRows(filteredRows(), CFG.sort, CFG.desc); if (!rows.length) { toast('尚無排行資料'); return; }
+  const rows = sortRows(withRec(filteredRows()), CFG.sort, CFG.desc); if (!rows.length) { toast('尚無排行資料'); return; }
   const maxScore = rows.reduce((m, r) => Math.max(m, r.score || 0), 0) || 1;
-  const head = ['物品ID', '物品', '分類', '職業', '等級', '產出數', '單個成本', '單個售價', '淨利', 'ROI%', '每日售出', '划算度', '自採材料市值', '單賣材料稅後', '加工增值', '最低掛單', '材料來源', '材料明細', '成交樣本', '剔除筆數', '原始均價', '行情更新時間'];
-  const lines = rows.map(r => [r.id, r.name, r.catName, JOBS[r.rec.job], r.rec.lvl, r.rec.yields, r.cost != null ? Math.round(r.cost) : '缺價', Math.round(r.price || 0), r.profit != null ? Math.round(r.profit) : '', r.roi != null ? (r.roi * 100).toFixed(1) : '', r.vel != null ? r.vel.toFixed(2) : '', ((r.score || 0) / maxScore * 100).toFixed(1), r.gv != null ? Math.round(r.gv) : '', r.matSell != null ? Math.round(r.matSell) : '', r.added != null ? Math.round(r.added) : '', r.minL ?? '',
+  const head = ['物品ID', '物品', '類型', '分類', '職業', '等級', '產出數', '單個成本', '單個售價', '淨利', 'ROI%', '每日售出', '划算度', '推薦', '自採材料市值', '單賣材料稅後', '加工增值', '最低掛單', '材料來源', '材料明細', '成交樣本', '剔除筆數', '原始均價', '行情更新時間'];
+  const lines = rows.map(r => [r.id, r.name, isInter(r.id) ? '半成品' : '成品', r.catName, JOBS[r.rec.job], r.rec.lvl, r.rec.yields, r.cost != null ? Math.round(r.cost) : '缺價', Math.round(r.price || 0), r.profit != null ? Math.round(r.profit) : '', r.roi != null ? (r.roi * 100).toFixed(1) : '', r.vel != null ? r.vel.toFixed(2) : '', ((r.score || 0) / maxScore * 100).toFixed(1), (r.recm || 0).toFixed(1), r.gv != null ? Math.round(r.gv) : '', r.matSell != null ? Math.round(r.matSell) : '', r.added != null ? Math.round(r.added) : '', r.minL ?? '',
     mixTags(r.mix), r.ings.map(x => `${DB.names[x.id] || x.id}×${x.amount}(${SRC[x.src] || '缺價'} ${fmt(x.unit)})`).join('；'),
     r.st ? r.st.n : 0, r.st ? r.st.dropped : '', r.rawAvg != null ? Math.round(r.rawAvg) : '', r.up ? new Date(r.up).toLocaleString('zh-TW') : '']);
   download(toCSV([head, ...lines]), 'text/csv;charset=utf-8', `craftwise_排行_${CFG.target}.csv`); toast('CSV 已匯出');
@@ -1639,6 +1653,7 @@ async function renderPlanner() {
      <div class="line"><span>目前最低掛單（已採用）</span><strong>${fmt(r.minL)} G</strong></div>
      ${r.bad.length ? `<div class="line"><span>未採用的掛單</span><strong class="negative">${r.bad.slice(0, 6).map(b => fmt(b.price) + (b.hq ? ' HQ' : '') + ' ' + b.chk.why).join('、')}${r.bad.length > 6 ? ` 等 ${r.bad.length} 筆` : ''}</strong></div>` : ''}
      <div class="line"><span>行情更新</span><strong class="${ageCls(r.up)}">${ago(r.up)}</strong></div>
+     ${stackBox(id, made)}
      ${qualBox(rec, rN, rH)}
      ` : '<div class="subtle" style="margin-bottom:6px">這個物品無法在市場交易，沒有行情。</div>'}
      <div id="detail-box"><div class="subtle">讀取在售掛單…</div></div>
@@ -1805,6 +1820,35 @@ function updateMyPrice() {
   const used = r => last[r] > -1e9;   // 依實際用到的標籤列調整上下留白
   const mt = used('up2') ? 42 : 24, mb = used('dn2') ? 44 : used('dn') ? 26 : 10;
   sc.innerHTML = `<div class="track" style="margin-top:${mt}px;margin-bottom:${mb}px">${zOpp}${labels}</div><div class="tiny">${C.thr > 0 ? (C.thrOpp ? '橘色區段 = 這個價位不如直接賣自採材料' : '紅色區段 = 這個價位會虧本') : ''}</div>`;
+}
+/* 建議堆疊數：依近 14 天成交，看買家一次買幾個。
+   取成交筆數最多的數量（眾數）；眾數不夠集中（< 30%）時改用中位數。另列各堆疊區間的筆數與每個均價，
+   看大組有沒有比較便宜（大組單價明顯低時，拆小組賣比較好）。 */
+function stackAdvice(id, q = 'all') {
+  const e = H[id]; if (!e || e.length < 3) return null;
+  let list = q === 'nq' ? e.filter(x => !x.hq) : q === 'hq' ? e.filter(x => x.hq) : null;
+  if (!list) { const n = e.filter(x => !x.hq), h = e.filter(x => x.hq); list = n.length >= h.length ? n : h; }
+  if (list.length < 3) return null;
+  const cnt = new Map(); list.forEach(x => cnt.set(x.q || 1, (cnt.get(x.q || 1) || 0) + 1));
+  const mode = [...cnt.entries()].sort((a, b) => b[1] - a[1] || b[0] - a[0])[0];
+  const qs = list.map(x => x.q || 1).sort((a, b) => a - b), med = median(qs);
+  const B = [[1, 1, '1'], [2, 9, '2–9'], [10, 49, '10–49'], [50, 98, '50–98'], [99, 9999, '99+']].map(([lo, hi, l]) => {
+    const g = list.filter(x => (x.q || 1) >= lo && (x.q || 1) <= hi), u = g.reduce((a, x) => a + (x.q || 1), 0);
+    return { l, n: g.length, u, avg: u ? g.reduce((a, x) => a + x.p * (x.q || 1), 0) / u : null };
+  }).filter(b => b.n);
+  const share = mode[1] / list.length, pick = share >= 0.3 ? mode[0] : Math.max(1, Math.round(med));
+  return { pick, mode: mode[0], share, med, n: list.length, buckets: B, maxQ: qs[qs.length - 1] };
+}
+function stackBox(id, made) {
+  const a = stackAdvice(id, ST.pq); if (!a) return '';
+  const groups = Math.ceil(made / a.pick), top = a.buckets.reduce((m, b) => b.avg != null && b.n > m.n ? b : m, { n: 0 });
+  const best = a.buckets.filter(b => b.avg != null).reduce((m, b) => !m || b.avg > m.avg ? b : m, null);
+  return `<div class="box" style="margin:10px 0"><div class="tiny">建議堆疊數（依近 14 天 ${a.n} 筆成交）</div>
+    <div class="metric">每組 ${fmt(a.pick)} 個</div>
+    <div class="tiny" style="line-height:1.7">${a.share >= 0.3 ? `最常見一次買 ${fmt(a.mode)} 個（佔 ${Math.round(a.share * 100)}% 筆數）` : `買的數量很分散，取中位數 ${fmtN(a.med)} 個`}${made > a.pick ? `；這批 ${made} 個建議分成 <b>${groups}</b> 組上架${made % a.pick ? `（最後一組 ${made - (groups - 1) * a.pick} 個）` : ''}` : made > 1 && a.pick > 1 ? `；這批 ${made} 個不到一組，整批一起上架` : made > 1 ? `；這批 ${made} 個建議一個一個分開上架` : ''}。</div>
+    <table class="mini"><thead><tr><th>每筆數量</th><th class="num">成交筆數</th><th class="num">件數</th><th class="num">每個均價</th></tr></thead><tbody>
+    ${a.buckets.map(b => `<tr class="${b === top ? 'hot2' : ''}"><td>${b.l} 個</td><td class="num">${b.n}</td><td class="num">${fmt(b.u)}</td><td class="num">${fmt(b.avg)}</td></tr>`).join('')}</tbody></table>
+    ${best && top.avg && best !== top && best.avg > top.avg * 1.1 ? `<div class="tiny" style="margin-top:6px">${best.l} 個一組的每個均價比最常見的高 ${Math.round((best.avg / top.avg - 1) * 100)}%，量少時可以考慮拆成這種大小。</div>` : ''}</div>`;
 }
 /* NQ／HQ 對照：兩種品質各自剔除極端值後的售價、銷量、淨利 */
 function qualBox(rec, rN, rH) {
@@ -2014,7 +2058,7 @@ async function renderFavorites() {
   const memo = new Map();
   const rows = ST.fav.map(id => DB.recipes[id] ? evalItem(id, memo) : null).filter(Boolean);
   if (!rows.length) { box.innerHTML = '<div class="empty">目前收藏的都是材料。收藏可製作的成品後，這裡會列出成本與利潤。</div>'; $('fav-meta').textContent = ''; return; }
-  sortRows(rows, CFG.sort, CFG.desc);
+  sortRows(withRec(rows), CFG.sort, CFG.desc);
   const maxScore = rows.reduce((m, r) => Math.max(m, r.score || 0), 0) || 1;
   $('fav-meta').textContent = `｜${CFG.isDC ? CFG.target + '全服' : CFG.target}・點欄位排序`;
   box.innerHTML = `<div class="rlist"><div class="rhead" id="fav-head"><span></span><span>名稱</span><span>製作</span><span class="sortable num" data-k="cost">單個成本</span><span class="sortable num" data-k="price">單個售價</span><span class="sortable num" data-k="profit">淨利</span><span class="sortable num" data-k="velocity">每日售出</span><span class="sortable" data-k="score">划算度</span></div>
@@ -2799,7 +2843,7 @@ function updateSummary() {
   $('scan-sum').textContent = `${CFG.isDC ? CFG.target + '（全服）' : CFG.target} · ${jobs} · Lv≤${CFG.cLvl} · 材料：${srcs}${CFG.robust ? ' · 剔除極端值' : ''}`;
   // 篩選數量：和預設不同的項目
   let n = 0;
-  if ($('cat').value) n++; if (CFG.maxCost > 0) n++;
+  if ($('cat').value) n++; if (CFG.maxCost > 0) n++; if (CFG.kind !== 'all') n++;
   for (const k of ['worthCraft', 'noGatherOnly', 'favOnly']) if (CFG[k]) n++;
   for (const k of ['onlyProfit', 'hideMissing', 'hideStale']) if (!CFG[k]) n++;
   if (CFG.wv !== DEF.wv || CFG.wa !== DEF.wa || CFG.wc !== DEF.wc || !CFG.riskAdj) n++;
@@ -2810,7 +2854,7 @@ function updateSummary() {
   $('venf-cnt').textContent = v || '';
 }
 $('filt-reset').addEventListener('click', () => {
-  Object.assign(CFG, { onlyProfit: true, hideMissing: true, hideStale: true, worthCraft: false, noGatherOnly: false, favOnly: false, maxCost: 0, wv: DEF.wv, wa: DEF.wa, wc: DEF.wc, riskAdj: true });
+  Object.assign(CFG, { kind: 'all', onlyProfit: true, hideMissing: true, hideStale: true, worthCraft: false, noGatherOnly: false, favOnly: false, maxCost: 0, wv: DEF.wv, wa: DEF.wa, wc: DEF.wc, riskAdj: true });
   $('cat').value = ''; $('search').value = ''; syncShipBtn(); syncInputs(); save(); recompute(); toast('篩選已重設');
 });
 
