@@ -486,14 +486,14 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
  <b>自填成本</b>：生產規劃的材料樹每項都可填「自填單價」（例如手上已有、或另外用別的價錢取得），填了就優先採用，套用到所有用到這個材料的配方；成品也可直接自填每件成本，覆蓋計算值。清空就回到自動。<br>
  <b>工票／軍票</b>：特殊商店與大國防聯軍商店可用巧手橙票、巧手紫票、大地橙票、大地紫票、軍票兌換的材料，成本 = 張數 × 設定頁填的每張價值（沒填的貨幣不參與比價）。材料樹會列出兌換所需張數，並算出「每張低於多少 G 就比市場划算」；採購清單另列需要的張數。軍票商店有軍階限制。<br>
  <b>每日售出</b>：用成交明細自己計算 = 近 7 天成交件數 ÷ 7，近 7 天沒有成交就是 0；成交非常頻繁的物品改用明細實際涵蓋的時間計算。不直接採用 Universalis 的日銷量，因為冷門物品沒人上傳行情時那個數字會停在舊值，造成好幾天沒成交卻顯示有銷量。<br>
- <b>用票換什麼最划算</b>：每張票換得 = 成交均價 × (1−賣出稅) ÷ 所需張數。排名以「要花的票數」（預設 1,000 張）能換到的數量為上限，再用每日售出 × 天數（預設 3 天）限制賣得掉的量，依這段期間能變現的金額排序，避免換了賣不掉；近 14 天成交少於 3 筆的物品均價不可靠，不列入排名。收藏品內頁用同樣方式算出每張票實際值多少，和「不做收藏品」比較：自採／雇員原料（含自製中間材用到的）直接賣掉的稅後收入，加上省下的買材料錢，推薦較划算的一方。<br>
+ <b>用票換什麼最划算</b>：每張票換得 = 成交均價 × (1−賣出稅) ÷ 所需張數。排名以「要花的票數」（預設 1,000 張）能換到的數量為上限，再用每日售出 × 天數（預設 3 天）限制賣得掉的量，依這段期間能變現的金額排序，避免換了賣不掉；表格另有「推薦」排序（預設）：每張換 G 與每日成交額（售出量 × 價格）各自換算成 0–1（成交額取對數）後取幾何平均 × 100，再乘最近成交折扣（同生產排行的推薦）；近 14 天成交少於 3 筆的物品均價不可靠，不列入排名。收藏品內頁用同樣方式算出每張票實際值多少，和「不做收藏品」比較：自採／雇員原料（含自製中間材用到的）直接賣掉的稅後收入，加上省下的買材料錢，推薦較划算的一方。<br>
  <b>雇員</b>：有雇員委託的材料可選「雇員」來源，每個成本 = 探險幣數 × 雇員計價 ÷ 每趟數量（預設計價 0）。每趟數量依「雇員委託」分頁填的雇員等級、獲得力、鑑別力計算，派不了的委託不會當作來源。成本相同時優先用雇員（比自己採省事）。<br>
  <b>行情快取</b>：行情存在瀏覽器（IndexedDB），重新整理不必重掃；超過設定分鐘數的物品在用到時會自動重抓，按「開始掃描」一律抓最新。<br>
  <b>競爭風險</b>：四個訊號各給 0／1／2 分──在售量 ÷ 日銷量（市場上已排了幾天的貨，&gt;3 天 1 分、&gt;7 天 2 分）、同品質最低掛單比 14 天成交中位數低多少（&gt;8% 1 分、&gt;20% 2 分）、近 3 天或 7 天成交均價跌幅（&gt;5% 1 分、&gt;15% 2 分）；物品頁再加上你填的製作數量削價上架要賣幾天（&gt;1 天 1 分、&gt;3 天 2 分）。排行榜只看市場本身的三個訊號。合計 ≥4 為高、2–3 為中，划算度分別乘 0.55、0.8（可關閉）。物品頁建議一次製作量：市場擁擠（在售 &gt;3 天銷量）時約 1 天銷量，否則約 2 天。在售量取全服前 100 筆掛單並排除關服伺服器。<br>
  <b>單賣材料 vs 製成成品</b>：自採材料雖然成本算 0（或自採計價 %），仍會用它的市價（同樣剔除極端值）估算「直接拿去賣」能拿多少。加工增值 = 成品售價 ×(1−稅) − 實際要買的材料 − 自採材料市值 ×(1−稅)；大於 0 代表做成成品比單賣材料划算。自製中間材裡用到的自採材料也會一起算進去。<br>
  <b>成品與半成品</b>：排行包含所有可製作、可交易的配方；會被其他配方當材料用的（例如大聖水、黃金蜂蜜）標示「半成品」，可在篩選的「類型」只看成品或只看半成品。<br>
  <b>建議堆疊數</b>：物品頁依近 14 天成交統計買家一次買幾個，取最常見的數量（佔 30% 以上筆數時），否則取中位數；並列出各堆疊區間的成交筆數與每個均價，換算你這批要分成幾組上架。<br>
- <b>推薦</b>：划算度與售出量的平衡。划算度 ÷ 榜首、售出量取對數後 ÷ 最大值，兩者取幾何平均 × 100；兩項都好才會高分，避免利潤高但賣不動、或賣得多但不賺的排太前面。<br>
+ <b>推薦</b>：划算度與售出量的平衡。划算度 ÷ 榜首、售出量取對數後 ÷ 最大值，兩者取幾何平均 × 100；兩項都好才會高分，避免利潤高但賣不動、或賣得多但不賺的排太前面。再乘上最近成交折扣：1 天內有成交不打折，之後每天遞減（6 天前約 0.29，最低 0.2），避免幾天前一次賣掉一批、之後沒人買的排太前面。<br>
  <b>划算度</b>：淨利<sup>w₂</sup> × 每日售出<sup>w₁</sup> ÷ 成本基準<sup>w₃</sup>（預設 1、0.5、0.5），在單個成本與每日售出數量之間取平衡；成本基準至少取售價 10%。虧錢的配方 0 分。<br>
  <b>缺價</b>：任何材料四種來源都抓不到價格時整筆標成「材料缺價」，不會當成 0 元。<br>
  <b>品質</b>：材料以 NQ／HQ 中較便宜的掛單計價；成品可選綜合、只算 NQ 或只算 HQ 的售價（HQ 需自行確保做得出 HQ）。<br>
@@ -655,13 +655,14 @@ const ST = {
   weekly: saved.weekly && typeof saved.weekly === 'object' ? saved.weekly : null,                   // [{id, qty}]
   fav: Array.isArray(saved.fav) ? saved.fav.filter(Number.isInteger) : [], // 收藏的成品 id
   ui: Object.assign({ scan: false, filt: true, colf: true, venf: true }, saved.ui || {}),   // true = 收合
-  xch: Object.assign({ cur: 41784, n: 1000, h: 3, all: false, sort: 'cash', desc: true, cat: '', minVel: 0, pick: {}, tier: 'high' }, saved.xch || {}),   // 用票換什麼最划算
+  xch: Object.assign({ cur: 41784, n: 1000, h: 3, all: false, sort: 'recm', desc: true, cat: '', minVel: 0, pick: {}, tier: 'high' }, saved.xch || {}),   // 用票換什麼最划算
   col: Object.assign({ cur: 41784, tier: 'high', sort: 'cps', desc: false, myJobs: true, hideMiss: true, noInt: false, lvMin: 1, lvMax: 100, jobs: [] }, saved.col || {}),
   done: saved.done && typeof saved.done === 'object' ? saved.done : {},                              // 採購清單已備妥的材料
   rows: [], scanned: [], scanMeta: '', shown: 100, abort: null,
 };
 if (!Array.isArray(ST.col.jobs)) ST.col.jobs = [];
 if (!ST.xch.pick || typeof ST.xch.pick !== 'object') ST.xch.pick = {};
+if (!ST.xch.v2) { ST.xch.sort = 'recm'; ST.xch.desc = true; ST.xch.v2 = true; }   // 新增「推薦」排序後預設改用它（只轉換一次）
 if (saved.col && !saved.col.v2) { ST.col.tier = 'high'; ST.col.v2 = true; }
 if (!ST.col.v3) { if (ST.col.sort === 'ops' || ST.col.sort === 'cps') { ST.col.sort = 'cps'; ST.col.desc = false; } ST.col.v3 = true; }   // 每票成本改為材料按市價計（舊的「自採按市價」併入）
 if (!['cps', 'zps', 'cost', 'scrip'].includes(ST.col.sort)) ST.col.sort = 'cps';   // 收藏價值一律預設最高檔（舊設定重設一次）
@@ -1330,6 +1331,9 @@ function histVel(id, mode = 'all') {
   const from = now - span * 864e5;
   return e.reduce((a, x) => a + (x.t >= from && (mode === 'all' || (mode === 'hq') === x.hq) ? (x.q || 1) : 0), 0) / span;
 }
+/* 最近成交折扣：1 天內有成交 = 1，之後每天遞減，最低 0.2（例如 6 天前 ≈ 0.29）。
+   避免幾天前一次賣掉一大批、之後都沒人買的物品，被平均成「每天都賣」而排太前面。 */
+const freshF = t => { if (!t) return 0.2; const d = (Date.now() - t) / 864e5; return d <= 1 ? 1 : Math.max(0.2, 1 - (d - 1) / 7); };
 const lastSale = id => { const e = H[id]; return e && e.length ? Math.max(...e.map(x => x.t)) : null; };
 function sellInfo(id, q = 'all') {
   const p = P[id]; if (!p) return null;
@@ -1533,7 +1537,7 @@ function markHead(head, k, desc) { head.querySelectorAll('.sortable').forEach(th
    再取幾何平均 × 100：兩項都要好才會高分，只有一項好的會被拉低。 */
 function withRec(rows) {
   const ms = rows.reduce((m, r) => Math.max(m, r.score || 0), 0) || 1, mv = Math.log1p(rows.reduce((m, r) => Math.max(m, r.vel || 0), 0)) || 1;
-  rows.forEach(r => { r.recm = (r.score > 0 && r.vel > 0) ? 100 * Math.sqrt((r.score / ms) * (Math.log1p(r.vel) / mv)) : 0; });
+  rows.forEach(r => { r.recm = (r.score > 0 && r.vel > 0) ? 100 * Math.sqrt((r.score / ms) * (Math.log1p(r.vel) / mv)) * (H[r.id] ? freshF(lastSale(r.id)) : 1) : 0; });
   return rows;
 }
 function renderRanking() {
@@ -2110,6 +2114,10 @@ function exchangeRows(cur, N = ST.xch.n, days = ST.xch.h) {   // name 欄位排�
     const last = s.last, lastDays = last ? (Date.now() - last) / 864e5 : null;
     out.push({ ...x, avg: ta.avg, n: ta.n, win: ta.win, n14, thin, last, lastDays, vel, perScrip, turnover: vel * ta.avg, canGet, sellable: thin ? 0 : sellable, cash: thin ? 0 : cash, used: thin ? 0 : used, realized: !thin && used > 0 ? cash / used : 0, days: vel > 0 ? canGet / vel : null });
   }
+  // 推薦：每張換 G 與每日成交額（售出量 × 價格）取平衡。各自換算成 0–1（成交額取對數），取幾何平均 × 100；樣本少的為 0
+  const ok = out.filter(r => !r.thin && r.vel > 0 && r.perScrip > 0);
+  const mp = ok.reduce((m, r) => Math.max(m, r.perScrip), 0) || 1, mt = Math.log1p(ok.reduce((m, r) => Math.max(m, r.turnover), 0)) || 1;
+  out.forEach(r => { r.recm = !r.thin && r.vel > 0 && r.perScrip > 0 ? 100 * Math.sqrt((r.perScrip / mp) * (Math.log1p(r.turnover) / mt)) * freshF(r.last) : 0; });
   out.sort((a, b) => DB.names[a.id].localeCompare(DB.names[b.id], 'zh-Hant')).forEach((r, i) => r.name = i);
   return out.sort((a, b) => b.cash - a.cash || b.perScrip - a.perScrip);
 }
@@ -2144,14 +2152,14 @@ async function renderExchange() {
   $('x-meta').textContent = `｜${CURS[cur]}・${items.length} 種可交易兌換品・${CFG.isDC ? CFG.target + '全服' : CFG.target}`;
   const card = (r, i) => `<div class="xcard ${i === 0 ? 'first' : ''}" data-xid="${r.id}" title="${esc(DB.names[r.id])}｜${fmt(r.amt)} 張換 1 個・均價 ${fmt(r.avg)} G・每日成交 ${fmt(r.turnover)} G・可換 ${fmt(r.canGet)} 個、${fmt1(X.h)} 天賣得掉 ${fmt(r.sellable)} 個"><span class="rk">${i + 1}</span><b>${esc(DB.names[r.id])}</b>
     <span class="big positive">${fmt(r.cash)} G</span><small>每張 ${fmt1(r.perScrip)} G・日售 ${fmt1(r.vel)}${r.sellable < r.canGet ? '・<span class="gold">賣不完</span>' : ''}</small></div>`;
-  const tr = r => `<tr data-xid="${r.id}" title="${esc(DB.catNames[DB.cat[r.id]] || '')}・成交均價取近 ${r.win} 天 ${r.n} 筆・近 14 天共 ${r.n14} 筆成交${r.rank ? `・需軍階 ${r.rank}` : ''}"><td>${starBtn(r.id)}</td><td><strong>${esc(DB.names[r.id])}</strong></td><td class="num">${fmt(r.amt)}</td><td class="num">${fmt(r.avg)}</td><td class="num">${fmt1(r.perScrip)}</td><td class="num">${fmt1(r.vel)}</td><td class="num">${fmt(r.turnover)}</td><td class="num ${r.lastDays > 3 ? 'negative' : ''}">${r.last ? ago(r.last) : '—'}</td><td class="num">${r.thin ? '<span class="tag warn" title="近 14 天成交少於 3 筆，均價不可靠，不列入排名">樣本少</span>' : `${fmt(r.sellable)} / ${fmt(r.canGet)}`}</td><td class="num"><b class="${r.cash > 0 ? 'positive' : ''}">${fmt(r.cash)}</b></td></tr>`;
+  const tr = r => `<tr data-xid="${r.id}" title="${esc(DB.catNames[DB.cat[r.id]] || '')}・成交均價取近 ${r.win} 天 ${r.n} 筆・近 14 天共 ${r.n14} 筆成交${r.rank ? `・需軍階 ${r.rank}` : ''}"><td>${starBtn(r.id)}</td><td><strong>${esc(DB.names[r.id])}</strong></td><td class="num">${fmt(r.amt)}</td><td class="num">${fmt(r.avg)}</td><td class="num">${fmt1(r.perScrip)}</td><td class="num">${fmt1(r.vel)}</td><td class="num">${fmt(r.turnover)}</td><td class="num ${r.lastDays > 3 ? 'negative' : ''}">${r.last ? ago(r.last) : '—'}</td><td class="num">${r.thin ? '<span class="tag warn" title="近 14 天成交少於 3 筆，均價不可靠，不列入排名">樣本少</span>' : `${fmt(r.sellable)} / ${fmt(r.canGet)}`}</td><td class="num"><b class="${r.cash > 0 ? 'positive' : ''}">${fmt(r.cash)}</b></td><td class="num" title="每張換 G 與每日成交額（售出量 × 價格）的平衡分數">${r.recm > 0 ? r.recm.toFixed(0) : '—'}</td></tr>`;
   const shown = X.all || filtered ? rows : rows.slice(0, 8);
   body.innerHTML = (top.length ? `<div class="tiny" style="margin-bottom:6px">前五名・${fmt(X.n)} 張票 ${fmt1(X.h)} 天內可變現（依每日售出 × 價格限制可賣量）</div><div class="xtop">${top.map(card).join('')}</div>` : '<div class="empty">近期沒有賣得掉的兌換品。</div>')
     + (w ? `<div class="tiny" style="margin-bottom:10px">目前 <b style="color:var(--text)">1 張${CURS[cur]} ≈ ${fmt1(w.perScrip)} G</b>（收藏品內頁用這個判斷換票是否划算）${CFG.curG[cur] == null ? `・<a href="#prefs" data-xset="${cur}">填入工票價值</a>` : ''}</div>` : '')
     + `<div class="fbar" style="margin-bottom:8px"><select class="input" id="x-cat" aria-label="分類" style="min-width:150px"><option value="">全部分類（${all.length}）</option>${cats.map(c => `<option value="${c}" ${String(c) === String(X.cat) ? 'selected' : ''}>${esc(DB.catNames[c])}（${all.filter(r => DB.cat[r.id] === c).length}）</option>`).join('')}</select>
       <label class="lvin" title="每日售出低於這個數量的不列出">每日售出 ≥ <input class="input" id="x-minvel" type="number" min="0" step="1" value="${X.minVel || 0}"></label>
-      <span class="tiny">點欄位標題排序，再點一次反向・${rows.length} 筆${filtered ? `・<a href="#" id="x-clear">清除篩選</a>` : ''}</span></div>
-    <div class="table-wrap" style="max-height:none"><table class="favt xt"><thead><tr><th></th>${[['name', '物品', ''], ['amt', '張數', 'num'], ['avg', '成交均價', 'num'], ['perScrip', '每張換 G', 'num'], ['vel', '每日售出', 'num'], ['turnover', '每日成交額', 'num'], ['lastDays', '最後成交', 'num'], ['sellable', '可賣／可換', 'num'], ['cash', '可變現 G', 'num']].map(([k, l, c]) => `<th class="sortable ${c}" data-xk="${k}">${l}${X.sort === k ? `<span class="arrow">${X.desc ? '▼' : '▲'}</span>` : ''}</th>`).join('')}</tr></thead><tbody>${shown.map(tr).join('')}</tbody></table></div>`
+      <span class="tiny">點欄位標題排序，再點一次反向；「推薦」= 每張換 G × 每日成交額的平衡，久未成交會打折・${rows.length} 筆${filtered ? `・<a href="#" id="x-clear">清除篩選</a>` : ''}</span></div>
+    <div class="table-wrap" style="max-height:none"><table class="favt xt"><thead><tr><th></th>${[['name', '物品', ''], ['amt', '張數', 'num'], ['avg', '成交均價', 'num'], ['perScrip', '每張換 G', 'num'], ['vel', '每日售出', 'num'], ['turnover', '每日成交額', 'num'], ['lastDays', '最後成交', 'num'], ['sellable', '可賣／可換', 'num'], ['cash', '可變現 G', 'num'], ['recm', '推薦', 'num']].map(([k, l, c]) => `<th class="sortable ${c}" data-xk="${k}">${l}${X.sort === k ? `<span class="arrow">${X.desc ? '▼' : '▲'}</span>` : ''}</th>`).join('')}</tr></thead><tbody>${shown.map(tr).join('')}</tbody></table></div>`
     + (shown.length < rows.length ? `<div style="margin-top:10px"><button class="btn small" id="x-all">顯示全部 ${rows.length} 種</button></div>` : '');
 }
 $('x-cur').addEventListener('click', e => { const b = e.target.closest('[data-xc]'); if (!b) return; ST.xch.cur = +b.dataset.xc; ST.xch.all = false; save(); renderExchange(); });
