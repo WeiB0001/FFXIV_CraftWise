@@ -469,10 +469,6 @@ body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fi
 #favorites .sell-card .edit-sale{margin:4px 0;padding:4px}
 #favorites .price-links{margin-top:4px}
 #favorites .price-links button{padding:5px 2px}
-.stash{margin:4px 0;padding:5px 7px;background:var(--panel2);border-radius:7px;font-size:11px;line-height:1.6;color:var(--muted)}
-.stash.ready{background:var(--k11);color:var(--a)}
-.sell-card .stash button{font-size:12px;font-weight:700;padding:0 0 2px;color:var(--gold)}
-.sell-card .stash.ready button{color:var(--a)}
 .sale-more{padding:5px 0;line-height:1.7}.sale-more b{color:var(--text)}
 #favorites .timing-info{margin:4px 0}
 #favorites .timing-tools{margin:7px 0}
@@ -480,8 +476,9 @@ body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fi
 .sell-price:only-child :is(.sell-top,.sell-sub,.sell-signal,.personal-price,.stash,.price-links,.edit-sale){grid-column:1/-1}
 #favorites .sell-price:only-child .sell-signal{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
 .sell-price:only-child .sell-signal>div{gap:8px}
-.sell-price:only-child .stash{display:flex;align-items:center;justify-content:space-between;gap:4px 9px;flex-wrap:wrap}
 @media(max-width:400px){#favorites .sell-price{padding:6px 7px}#favorites .sell-price .board-value{font-size:16px}}
+#favorites .sell-signal .buy-now{color:var(--a);font-weight:750;font-size:12px}
+#favorites .sell-signal:has(.buy-now){background:var(--k11);border-left-color:var(--a)}
 </style></head><body>
 <div class="app"><aside class="side">
 <div class="brand"><div class="logo">✦</div><div><strong>CraftWise</strong><div class="tiny">FFXIV 繁中服生產收益</div></div></div>
@@ -500,7 +497,7 @@ body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fi
 <div class="side-foot"><span class="tiny" id="db-state">資料庫載入中…</span><button class="btn small" id="theme-toggle" title="切換深色／淺色">◐ 主題</button></div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">CRAFTWISE　/　2.7</div><h1 id="page-title">生產商機總覽</h1><p class="sub" id="page-sub">選伺服器和職業，開始掃描後點商品看成本。</p></div>
+<header class="top"><div><div class="eyebrow">CRAFTWISE　/　2.8</div><h1 id="page-title">生產商機總覽</h1><p class="sub" id="page-sub">選伺服器和職業，開始掃描後點商品看成本。</p></div>
 <div class="actions"><span class="badge" id="target-badge">陸行鳥（全服）</span><button class="btn" id="export-btn">↓ 匯出排行 CSV</button></div></header>
 
 <!-- ============ 排行榜 ============ -->
@@ -625,13 +622,13 @@ body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fi
 <input type="search" class="input fsearch" id="board-find" placeholder="在收藏中找名稱或 ID" aria-label="搜尋收藏"></div>
 <div class="timing-tools">
 <select id="sale-filter" aria-label="篩選賣出時機" class="input">
-<option value="all">所有時機</option><option value="sell">適合賣</option><option value="hold">暫緩掛板</option><option value="stash">囤貨達標</option><option value="watch">觀察</option><option value="unknown">資料不足</option><option value="mine">我的賣出物</option><option value="under">被壓價</option></select>
+<option value="all">所有時機</option><option value="sell">適合賣</option><option value="hold">暫緩掛板</option><option value="stash">可買入囤貨</option><option value="watch">觀察</option><option value="unknown">資料不足</option><option value="mine">我的賣出物</option><option value="under">被壓價</option></select>
 <span id="sale-count" class="subtle" role="status"></span>
 </div>
 <details class="timing-info"><summary>判斷方式與費率</summary>
 <p>百分比比較目前最低掛單和近 72 小時同品質的成交均價，依成交件數加權。至少要有 5 筆、跨 2 天，且最近 24 小時有成交。掛價達均價、未高出 3 日或近 24 小時均價 15%，且近期均價未下跌超過 5%，才標示適合賣。低於均價 5% 以上或按最低價賣會虧損、打平時，建議暫緩。高價缺乏成交支撐時先觀察。</p>
 <p>判斷以市場最低價為準。若未填成本，只評估時機。跟價減 1 G 低於保本價時會停用快捷鍵。全服價格只供參考，請選實際掛板服。點「我的售價與成本」可記錄個人價格，依伺服器及品質分開保存在這台裝置。未連接遊戲中的雇員，請自行更新掛價。</p>
-<p>暫緩掛板時，每件囤貨上限按同品質近 24 小時、72 小時與 7 日成交均價中較低者估算，扣除預留降價、雙邊費用並保留目標報酬。按單件保守取整，假設未來能以估算價售出，未計傳送費或整組數量。全服參考、樣本不足或跌勢明顯時不列入達標。<br><span id="stash-rules"></span></p>
+<p>暫緩掛板時，用現價買入，以同品質近 24 小時、72 小時與 7 日成交均價中較低者估算，扣除預留降價、雙邊費用並保留目標報酬。按單件保守取整，假設未來能以估算價售出，未計傳送費或整組數量。全服參考、樣本不足或跌勢明顯時不標示可買入囤貨。<br><span id="stash-rules"></span></p>
 <label>賣出費 % <input id="sale-fee"  class="input" type="number" min="0" max="20" step="0.5"></label>　與採購價差提醒共用。淨利以每件售後實收扣除成本估算。</details>
 <dialog id="sale-dialog" aria-labelledby="sale-title"><form id="sale-form">
 <h2 id="sale-title"></h2><p class="subtle" id="sale-context"></p>
@@ -2566,23 +2563,16 @@ function stashPlan(c,dc){
  const base=Math.min(t.avg,t.recent,c.week);
  const f=flipMath({quantity:1,pricePerUnit:c.price},base,null);
  if(f.cap<1||f.sellPrice<1)return {reason:'扣費後無合適買價'};
- const gap=Math.max(0,c.price-f.cap),drop=gap*100/c.price;
+
  const warning=c.signal.mine===c.price?'與我的掛價相同，先核對':dc?'全服參考，請選掛板服':c.limited?'7 日樣本不完整':t.recent<t.avg*0.95?'近期下跌，先觀察':t.avg<c.week*0.90?'3 日均價走弱':'';
- return {...f,base,gap,drop,warning,ready:!gap&&!warning&&f.gain>0};
-}
-function stashChip(id,c){
- const f=c.stash;
- if(!f)return '';
- if(f.reason)return '<div class="stash muted">'+f.reason+'</div>';
- const msg=f.gap?'再跌 '+fmt(f.gap)+' G（'+fmt1(f.drop)+'%）':f.ready?'達標 · 可評估囤貨':'已達試算價';
- return `<div class="stash ${f.ready?'ready':''}"><button title="複製買入上限" data-gil="${f.cap}">囤貨 ≤ ${fmt(f.cap)} G ⧉</button><div>${msg}</div>${f.warning?'<div class="gold">'+f.warning+'</div>':''}${!f.gap?'<div>回售估淨利 '+sgn(f.gain)+fmt(f.gain)+' G／件</div>':''}</div>`;
+ return {...f,base,warning,ready:!warning&&f.gain>0&&f.roi+1e-8>=flipCfg.roi};
 }
 function saleDetail(c){
  const f=c.stash;
  return `<div class="sale-more"><b>${c.hq?'HQ':'NQ'} · 3 日 ${fmt(c.three.n)} 筆／${fmt(c.three.units)} 件</b>
  <div>今均 ${fmt(c.today)} · 昨均 ${fmt(c.yesterday)} · 7 日均 ${fmt(c.week)} G</div>
  <div>最近成交 ${c.last?ago(c.last.timestamp*1000):'—'}${c.signal.breakEven!=null?' · 保本 '+fmt(c.signal.breakEven)+' G':''}</div>
- ${f?.cap?`<div>囤貨基準 ${fmt(f.base)} G · 預估回售 ${fmt(f.sellPrice)} G</div><div>現價含費買入 ${fmt(f.cost)} G · 售後實收 ${fmt(f.receipt)} G</div><div>每件估淨利 ${sgn(f.gain)}${fmt(f.gain)} G（${fmt1(f.roi)}%）</div>`:''}</div>`;
+ ${f?.ready?`<div>現價含費買入 ${fmt(f.cost)} G · 售後實收 ${fmt(f.receipt)} G</div><div>每件估淨利 ${sgn(f.gain)}${fmt(f.gain)} G（${fmt1(f.roi)}%）</div>`:''}</div>`;
 }
 
 function timingHTML(id,c){
@@ -2591,9 +2581,8 @@ function timingHTML(id,c){
  const cash=v=>sgn(v)+(Number.isInteger(v)?fmt(v):fmt1(v))+' G';
  const advice=d.myNet!=null&&d.myNet<=0?'目前售價無利潤':d.status==='unknown'?'更新行情後再評估':d.status==='hold'?'先別跟低價':d.status==='watch'?'先觀察成交':d.under?'可考慮跟價':d.mine<c.price?'可上調至最低價':'可維持掛價';
  const myDistance=d.mine&&s.avg?(d.mine/s.avg-1)*100:null;
- return `<div class="sell-signal sig-${d.status}"><div><b>${signalNames[d.status]}</b><strong>${diff}</strong></div><small>${d.reason}</small></div>
+ return `<div class="sell-signal sig-${d.status}"><div><b>${signalNames[d.status]}</b><strong>${diff}</strong></div>${c.stash?.ready?'<small class="buy-now">◆ 可買入囤貨</small>':'<small>'+d.reason+'</small>'}</div>
  <div class="sell-stat mean3"><span>3 日均價</span><b>${fmt(s.avg)}</b></div>
- ${stashChip(id,c)}
  ${d.net!=null?`<div class="sell-stat"><span>跟價淨利</span><b class="${d.net>0?'positive':'negative'}">${cash(d.net)}</b></div>`:''}
  ${d.mine?`<div class="personal-price"><strong>${advice}</strong><div class="sell-stat"><span>我的掛價</span><b>${fmt(d.mine)}</b></div>
  ${myDistance!=null?'<div>較均價 '+sgn(myDistance)+fmt1(myDistance)+'%</div>':''}
@@ -2691,7 +2680,7 @@ function drawBoard(){
  $('sale-fee').value=flipCfg.sell;
  $('stash-rules').textContent='沿用採購設定 · 買入費 '+flipCfg.buy+'% · 降價預留 '+flipCfg.buffer+'% · 目標報酬 '+flipCfg.roi+'%';
  const signals=rows.flatMap(r=>r.cells.map(c=>c.signal));
- $('sale-count').textContent='適合賣 '+signals.filter(x=>x.status==='sell').length+' · 暫緩 '+signals.filter(x=>x.status==='hold').length+' · 被壓價 '+signals.filter(x=>x.under).length+' · 囤貨 '+rows.flatMap(r=>r.cells).filter(c=>c.stash?.ready).length;
+ $('sale-count').textContent='適合賣 '+signals.filter(x=>x.status==='sell').length+' · 暫緩 '+signals.filter(x=>x.status==='hold').length+' · 被壓價 '+signals.filter(x=>x.under).length+' · 可囤 '+rows.flatMap(r=>r.cells).filter(c=>c.stash?.ready).length;
  clearTimeout(boardExpiry);
  if(ST.tab==='favorites'){
   const now=Date.now(),expiry=ST.fav.map(id=>sellCache.get(boardKey(id))?.at+900000).filter(t=>t>now);
