@@ -238,27 +238,54 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
 @media(max-width:700px){.chips.seg .chip{padding:0 8px}}
 @media(max-width:1150px){.overview{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.app{grid-template-columns:190px 1fr}.main{padding:24px}}
 @media(max-width:700px){.app{display:block}.side{height:auto;position:relative;display:block;padding:12px 15px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0}.nav{display:flex;overflow:auto;margin-top:12px;gap:6px}.nav button{min-width:max-content;font-size:12px;padding:8px 10px}.side-foot{display:none}.main{padding:22px 16px 80px}.top h1{font-size:23px}.overview{gap:8px}.stat{padding:12px}.stat .num{font-size:19px}.panel{padding:14px}.field{min-width:calc(50% - 6px);flex:1}input[type=number].input{width:100%}.search{min-width:100%}.node .head{grid-template-columns:1fr auto}.node select{grid-column:1/3;width:100%}.toast{left:16px;right:16px}}
+#extras summary{cursor:pointer;padding:12px;color:var(--muted);font-size:14px}
+#extras:has(.active) summary,.recipe summary:hover{color:var(--a)}
+.recipe{display:flex;align-items:center;gap:12px;border-top:1px solid var(--line);padding:14px 0}
+.recipe details{flex:1;min-width:0;overflow-wrap:anywhere}
+.recipe summary{cursor:pointer;font-weight:650}
+.recipe small{display:block;color:var(--muted);margin:6px 0 0 18px;font-weight:400}
+.recipe p{margin:12px 0 0 18px;line-height:1.8}
+#book-info{margin:18px 0 12px;color:var(--muted);font-size:13px}
+#book .controls{align-items:center}
+#book input{flex:1;min-width:170px}
+#book select{max-width:100%}
+@media(max-width:700px){.nav{display:grid;grid-template-columns:1fr 1fr}.nav button{min-width:0;justify-content:center;font-size:14px}#extras{grid-column:1/-1;text-align:center}#extras summary{padding:6px}.top{flex-wrap:wrap}#book input,.picker{width:100%;min-width:0;flex-basis:100%}.recipe small{line-height:1.6}}
 </style></head><body>
 <div class="app"><aside class="side">
 <div class="brand"><div class="logo">✦</div><div><strong>CraftWise</strong><div class="tiny">FFXIV 繁中服生產收益</div></div></div>
 <nav class="nav" id="nav">
 <button data-tab="ranking" class="active"><span class="ico">▦</span> 商機排行榜</button>
+<button data-tab="book"><span class="ico">▥</span> 配方圖鑑</button>
 <button data-tab="planner"><span class="ico">◇</span> 生產規劃</button>
+<button data-tab="shopping"><span class="ico">▤</span> 採購清單 <span class="cnt" id="plan-cnt">0</span></button>
+<details id="extras"><summary>更多工具與設定</summary>
 <button data-tab="favorites"><span class="ico">★</span> 我的收藏 <span class="cnt" id="fav-cnt">0</span></button>
 <button data-tab="collect"><span class="ico">◈</span> 收藏品</button>
 <button data-tab="venture"><span class="ico">⛏</span> 雇員委託</button>
-<button data-tab="shopping"><span class="ico">▤</span> 採購清單 <span class="cnt" id="plan-cnt">0</span></button>
 <button data-tab="prefs"><span class="ico">⚙</span> 設定</button>
 <button data-tab="settings"><span class="ico">ⓘ</span> 資料與說明</button>
-</nav>
+</details></nav>
 <div class="side-foot"><span class="tiny" id="db-state">資料庫載入中…</span><button class="btn small" id="theme-toggle" title="切換深色／淺色">◐ 主題</button></div>
 </aside>
 <main class="main">
-<header class="top"><div><h1 id="page-title">現在製作什麼最值得？</h1><p class="sub" id="page-sub">每種材料自動在市場板、NPC 商店、自採、自製中挑最便宜的，再依銷量與利潤排行。</p></div>
+<header class="top"><div><h1 id="page-title">現在製作什麼最值得？</h1><p class="sub" id="page-sub">選伺服器和職業，開始掃描後點商品看成本。</p></div>
 <div class="actions"><span class="badge" id="target-badge">陸行鳥（全服）</span><button class="btn" id="export-btn">↓ 匯出排行 CSV</button></div></header>
 
 <!-- ============ 排行榜 ============ -->
+<section id="book" class="page hidden">
+<div class="panel">
+<div class="controls">
+<input type="search" class="input fsearch" id="book-q" aria-label="查配方" placeholder="成品、材料名稱或物品 ID">
+<select class="input" id="book-job" aria-label="製作職業"><option value="">全部職業</option></select>
+<select class="input" id="book-type" aria-label="交易狀態"><option value="">全部成品</option><option value="yes">可交易</option><option value="no">未列入市場</option></select>
+<button class="btn" id="book-reset">清除條件</button>
+</div>
+<div id="book-info" role="status">配方載入中…</div>
+<div id="book-list"></div>
+<div class="controls"><button class="btn" id="prev-page">上一頁</button><span id="book-page"></span><button class="btn" id="next-page">下一頁</button></div>
+</div></section>
 <section id="ranking" class="page">
+<div class="controls" style="margin-bottom:14px"><button class="btn" id="browse">查配方與材料 →</button><span class="subtle">排行只看近 7 天有成交且達銷量門檻的商品。</span></div>
 <div class="panel scanpanel fold" id="scan-panel" data-fold="scan">
  <div class="fhead">
   <button class="ftoggle" data-toggle="scan" aria-expanded="true"><span class="chev">▾</span> 掃描設定</button>
@@ -292,13 +319,14 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
  <div class="panel-title"><h2>生產收益排行 <span class="tiny" id="scan-meta"></span></h2></div>
  <div class="fold folded" data-fold="filt">
  <div class="fbar">
-  <input class="input fsearch" id="search" placeholder="🔍 搜尋名稱或分類…" aria-label="搜尋商品">
+  <input class="input fsearch" id="search" placeholder="🔍 搜尋排行結果…" aria-label="搜尋商品">
   <select class="input" id="sort" aria-label="排行依據"><option value="rec">排序：推薦（划算度×售出量）</option><option value="score">排序：划算度</option><option value="profit">排序：淨利</option><option value="added">排序：加工增值</option><option value="velocity">排序：每日售出</option><option value="cost">排序：單個成本（低→高）</option><option value="price">排序：單個售價</option><option value="roi">排序：ROI</option></select>
-  <button class="fbtn" id="rank-new" title="只看這次版本新增的成品，或用到新素材的配方（等同篩選裡的分類）" aria-pressed="false">🆕 新版本</button>
-  <button class="fbtn" id="rank-ship" title="只看潛水艇／飛空艇組件會用到的素材（等同篩選裡的分類）" aria-pressed="false">⚓ 艇材</button>
   <button class="btn ftoggle fbtn" data-toggle="filt" aria-expanded="false">⚲ 篩選 <span class="fcnt" id="filt-cnt"></span> <span class="chev">▾</span></button>
  </div>
  <div class="fbody fpanel">
+<div class="controls">  <button class="fbtn" id="rank-new" title="只看這次版本新增的成品，或用到新素材的配方（等同篩選裡的分類）" aria-pressed="false">🆕 新版本</button>
+  <button class="fbtn" id="rank-ship" title="只看潛水艇／飛空艇組件會用到的素材（等同篩選裡的分類）" aria-pressed="false">⚓ 艇材</button>
+</div>
   <div class="tgls">
    <label class="tgl"><input type="checkbox" id="only-profit" checked>只看有利潤</label>
    <label class="tgl" title="自採材料直接拿去賣，不如做成成品賣的才顯示"><input type="checkbox" id="worth-craft">比單賣材料划算</label>
@@ -332,9 +360,9 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
 
 <!-- ============ 生產規劃 ============ -->
 <section id="planner" class="page hidden">
-<div class="panel"><div class="panel-title"><h2>生產策略模擬器</h2><span class="badge" id="plan-badge">逐項最低成本</span></div>
+<div class="panel"><div class="panel-title"><h2>製作成本試算</h2><span class="badge" id="plan-badge">逐項最低成本</span></div>
  <div class="controls">
-  <div class="field picker"><label for="item-search">商品（可搜尋任何可製作物品）</label><input class="input" id="item-search" placeholder="輸入名稱…" autocomplete="off"><div class="suggest hidden" id="suggest"></div></div>
+  <div class="field picker"><label for="item-search">搜尋成品</label><input class="input" id="item-search" placeholder="輸入名稱…" autocomplete="off"><div class="suggest hidden" id="suggest"></div></div>
   <div class="field"><label for="batch">製作數量（成品）</label><input class="input" id="batch" type="number" min="1" max="9999" value="5"></div>
   <div class="field"><span class="flabel">成品品質</span><div class="chips seg" id="pq"><button class="chip" data-pq="all">綜合</button><button class="chip" data-pq="nq">NQ</button><button class="chip" data-pq="hq">HQ</button></div></div>
   <button class="btn" id="refresh-item">↻ 重新抓價</button>
@@ -669,6 +697,43 @@ if (!['cps', 'zps', 'cost', 'scrip'].includes(ST.col.sort)) ST.col.sort = 'cps';
 ST.col.v2 = true;
 const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ cfg: CFG, selected: ST.selected, batch: ST.batch, ov: ST.ov, plans: ST.plans, fav: ST.fav, col: ST.col, ui: ST.ui, pq: ST.pq, weekly: ST.weekly, ven: ST.ven, myPrice: ST.myPrice, done: ST.done, xch: ST.xch, myCost: ST.myCost, prodCost: ST.prodCost })); } catch { if (!save.warned) { save.warned = true; setTimeout(() => toast('無法寫入瀏覽器儲存空間（可能是無痕模式或空間已滿），這次的設定關閉頁面後不會保留'), 0); } } };
 
+const variants = new Map();
+let bookRows=[], bookPage=0, bookError='', bookLoaded=false;
+const norm=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/\s/g,'');
+function rankRecipe(r){
+ return (CFG.jobs.includes(r.job)?0:1000)+r.lvl;
+}
+function chooseRecipes(){
+ for(const [id,list] of variants) DB.recipes[id]=list.reduce((a,b)=>rankRecipe(a)<=rankRecipe(b)?a:b);
+}
+function renderBook(){
+ const info=$('book-info');
+ $('prev-page').disabled=$('next-page').disabled=true;
+ if(!bookLoaded){info.textContent=bookError||'配方載入中…';return}
+ const q=norm($('book-q').value),job=+$('book-job').value,type=$('book-type').value;
+ const hits=bookRows.filter(({r,key})=>(!job||r.job===job)&&(!type||DB.marketable.has(r.id)===(type==='yes'))&&(!q||key.includes(q)));
+ const pages=Math.ceil(hits.length/40);
+ bookPage=Math.min(Math.max(0,bookPage),Math.max(0,pages-1));
+ info.textContent=(bookError||'')+Object.keys(DB.recipes).length.toLocaleString()+' 種成品 · '+bookRows.length.toLocaleString()+' 筆配方 ｜ '+(hits.length?'符合 '+hits.length.toLocaleString()+' 筆':'沒有符合的配方，請清除條件或換個關鍵字。');
+ $('book-page').textContent=pages?(bookPage+1)+' / '+pages:'';
+ $('prev-page').disabled=!bookPage;
+ $('next-page').disabled=bookPage+1>=pages;
+ $('book-list').innerHTML=hits.slice(bookPage*40,bookPage*40+40).map(({r})=>{
+ const base=DB.recipes[r.id];
+ const status=!DB.marketable?'交易狀態未知':DB.marketable.has(r.id)?'可交易':'未列入市場';
+ const mats=r.ing.map(x=>esc(DB.names[x.id]||'#'+x.id)+' × '+x.amount).join('、');
+ return `<div class="recipe"><details><summary>${esc(DB.names[r.id])} × ${r.yields}<small>${JOBS[r.job]} Lv.${r.lvl} ${'★'.repeat(r.stars)} · ${status} · #${r.id}</small></summary><p>${mats}</p></details>${DB.ready?'<button class="btn small" data-plan-id="'+r.id+'">'+(base===r?'規劃':'以'+JOBS[base.job]+' Lv.'+base.lvl+' 規劃')+'</button>':''}</div>`;
+ }).join('');
+}
+for(const [id,label] of Object.entries(JOBS)) $('book-job').add(new Option(label,id));
+function openBook(q=''){
+ $('book-q').value=q; $('book-job').value=$('book-type').value='';bookPage=0;go('book');
+}
+$('browse').onclick=()=>openBook($('search').value);
+$('book-reset').onclick=()=>openBook();
+for(const id of ['book-q','book-job','book-type']) $(id).oninput=()=>{bookPage=0;renderBook()};
+for(const [id,d] of [['prev-page',-1],['next-page',1]]) $(id).onclick=()=>{bookPage+=d;renderBook();window.scrollTo(0,0)};
+$('book-list').onclick=e=>{const b=e.target.closest('[data-plan-id]');if(b){selectItem(+b.dataset.planId);go('planner')}};
 const DB = { ready: false, names: {}, cat: {}, catNames: {}, marketable: null, recipes: {}, vendor: {}, gather: {}, dcs: [], worlds: {} };
 const P = {};       // 物品 id -> 市場資料 {vN,vH,aN,aH,mN,mH,wN,wH,t}
 let priceTarget = null; // P 對應的伺服器
@@ -709,9 +774,8 @@ async function loadDB() {
     let mk = Array.isArray(mkt) && mkt.length ? mkt : null;
     if (mk) idbDo('readwrite', st => st.put(mk, 'marketable'));
     else { mk = await idbDo('readonly', st => st.get('marketable')); if (mk) setStatus('Universalis 可交易清單暫時抓不到，已改用上次儲存的版本。'); }
-    if (!mk) throw new Error('Universalis 可交易物品清單下載失敗');
-    DB.marketable = new Set(mk);
-    // 配方：同一成品取等級最低者；排除島嶼／設備
+    DB.marketable = mk ? new Set(mk.map(Number)) : null;
+    // 配方：圖鑑保留所有做法，估價優先選已勾選職業中等級最低者；排除島嶼／設備
     const rec = decodeMsgpack(recBuf);
     // 潛水艇／飛空艇組件（部隊工房製作）：記下組件與它們直接用到的素材，供排行與收藏篩選
     DB.shipParts = new Set(); DB.shipMats = new Map();
@@ -725,9 +789,17 @@ async function loadDB() {
       const ing = (r.ingredients || []).filter(x => x && x.id > 0).map(x => ({ id: x.id, amount: x.amount || 1 }));
       if (!ing.length) continue;
       const c = { id: r.result, job: r.job, lvl: r.lvl || 1, yields: r.yields || 1, stars: r.stars || 0, hq: r.hq !== false, ing };
-      const cur = DB.recipes[r.result];
-      if (!cur || c.lvl < cur.lvl) DB.recipes[r.result] = c;
+      c.id=+c.id; c.job=+c.job; c.lvl=+c.lvl;
+      if(!variants.has(c.id)) variants.set(c.id,[]);
+      variants.get(c.id).push(c);
+      bookRows.push({r:c,key:[c.id,DB.names[c.id],...ing.flatMap(x=>[x.id,DB.names[x.id]])].map(norm).join('|')});
     }
+    if(!bookRows.length) throw new Error('找不到有效配方');
+    chooseRecipes();
+    bookRows.sort((a,b)=>b.r.lvl-a.r.lvl||a.r.id-b.r.id);
+    bookLoaded=true;
+    $('book-type').disabled=!mk;
+    if (!mk) throw new Error('市場清單無法載入');
     // NPC 吉爾商店
     const shops = (decodeMsgpack(shopBuf) || {}).shops || {};
     for (const sid in shops) {
@@ -791,7 +863,7 @@ async function loadDB() {
     }
     DB.matSet = new Set();
     // 配方用到的材料，依遊戲分類整理（設定頁的「依類別固定來源」用）
-    const matIds = new Set(); DB.useCnt = {}; for (const k in DB.recipes) for (const x of DB.recipes[k].ing) { matIds.add(x.id); DB.useCnt[x.id] = (DB.useCnt[x.id] || 0) + 1; }
+    const matIds = new Set(); DB.useCnt = {}; for (const {r} of bookRows) for (const x of r.ing) { matIds.add(x.id); DB.useCnt[x.id] = (DB.useCnt[x.id] || 0) + 1; }
     DB.matIds = [...matIds].filter(id => DB.names[id]); DB.matSet = matIds;
     const byCat = {};
     for (const id of DB.matIds) { const c = DB.cat[id]; if (c == null || !DB.catNames[c]) continue; (byCat[c] = byCat[c] || []).push(id); }
@@ -799,10 +871,10 @@ async function loadDB() {
     const use = {}; for (const k in DB.recipes) { const seen = new Set(); for (const x of DB.recipes[k].ing) { const c = DB.cat[x.id]; if (c != null && !seen.has(c)) { seen.add(c); use[c] = (use[c] || 0) + 1; } } }
     DB.matCats = Object.entries(byCat).map(([c, ids]) => ({ cat: c, name: DB.catNames[c], ids, use: use[c] || 0 })).sort((a, b) => b.use - a.use);
     await restoreCache();   // 先還原快取再標記就緒，避免其他分頁同時抓價被覆蓋
-    DB.ready = true;
+    DB.ready = true; renderBook();
     const nRec = Object.keys(DB.recipes).length;
-    $('db-badge').textContent = `配方 ${nRec.toLocaleString()}｜NPC 商品 ${Object.keys(DB.vendor).length.toLocaleString()}｜採集品 ${Object.keys(DB.gather).length.toLocaleString()}`;
-    $('ds-db').textContent = `已載入 ${nRec.toLocaleString()} 個繁中服配方`; $('ds-node').textContent = nodes ? `已載入 ${Object.keys(DB.gather).length.toLocaleString()} 種採集品` : '載入失敗（自採不可用）';
+    $('db-badge').textContent = `成品 ${nRec.toLocaleString()}｜NPC 商品 ${Object.keys(DB.vendor).length.toLocaleString()}｜採集品 ${Object.keys(DB.gather).length.toLocaleString()}`;
+    $('ds-db').textContent = `已載入 ${nRec.toLocaleString()} 種繁中成品，共 ${bookRows.length.toLocaleString()} 筆配方`; $('ds-node').textContent = nodes ? `已載入 ${Object.keys(DB.gather).length.toLocaleString()} 種採集品` : '載入失敗（自採不可用）';
     $('ds-mkt').textContent = `可交易物品 ${DB.marketable.size.toLocaleString()}`;
     $('db-state').textContent = '資料庫已就緒。';
     if (!nodes) setStatus('採集節點資料下載失敗，「自採」來源暫時無法使用。', true);
@@ -811,6 +883,9 @@ async function loadDB() {
     renderRanking(); if (ST.tab === 'prefs') renderPrefs();
     if (ST.tab === 'planner') renderPlanner(); if (ST.tab === 'shopping') renderShopping(); if (ST.tab === 'favorites') renderFavorites(); if (ST.tab === 'collect') renderCollect(); if (ST.tab === 'venture') renderVenture();
   } catch (e) {
+    bookError=(bookLoaded?'僅可查看配方，無法估價':'配方載入失敗')+'（'+e.message+'），請重新整理。 ';
+    renderBook();
+    $('planner-body').textContent=bookError;
     $('db-badge').textContent = '資料庫載入失敗'; $('db-badge').className = 'badge err';
     $('db-state').textContent = '資料庫載入失敗。';
     setStatus('資料庫載入失敗：' + e.message + '。請確認網路可以連到 beherw.github.io 與 universalis.app 後重新整理。', true);
@@ -848,7 +923,7 @@ function renderStaticChips() {
 $('job-chips').addEventListener('click', e => {
   const b = e.target.closest('[data-j]'); if (!b) return; const j = +b.dataset.j;
   CFG.jobs = CFG.jobs.includes(j) ? CFG.jobs.filter(x => x !== j) : [...CFG.jobs, j];
-  renderStaticChips(); save(); recompute();
+  chooseRecipes(); renderStaticChips(); save(); recompute();
 });
 $('src-chips').addEventListener('click', e => {
   const b = e.target.closest('[data-s]'); if (!b) return; const s = b.dataset.s;
@@ -1546,7 +1621,7 @@ function renderRanking() {
   $('scan-meta').textContent = metaText();
   markHead(document.querySelector('#rank-list .rhead'), CFG.sort, CFG.desc);
   const body = $('rank-body');
-  if (!rows.length) { body.innerHTML = `<div class="empty">${ST.rows.length ? '沒有符合條件的配方，放寬篩選試試。' : DB.ready ? '按「開始掃描」抓取即時行情。' : '資料庫載入中…'}</div>`; $('count').textContent = ''; $('more-btn').classList.add('hidden'); return; }
+  if (!rows.length) { body.innerHTML = `<div class="empty">${ST.rows.length ? '沒有符合條件的配方，放寬篩選試試。' : DB.ready ? (ST.scanTs?'沒有達到門檻的商品，請調低銷量門檻後重新掃描或查看配方圖鑑。':'按「開始掃描」抓取即時行情。') : esc(bookError||'資料庫載入中…')}</div>`; $('count').textContent = ''; $('more-btn').classList.add('hidden'); return; }
   body.innerHTML = rows.slice(0, ST.shown).map((r, i) => rowHTML(r, i, maxScore)).join('');
   $('count').textContent = `顯示 ${Math.min(ST.shown, rows.length).toLocaleString()} / ${rows.length.toLocaleString()} 筆（已比價 ${ST.rows.length.toLocaleString()} 個成品）。點擊任一列進入生產規劃。`;
   $('more-btn').classList.toggle('hidden', rows.length <= ST.shown);
@@ -1581,26 +1656,32 @@ function wirePicker(inputId, boxId, onPick) {
     const hits = []; for (const id of recipeIds()) { const n = DB.names[id]; if (n && n.toLowerCase().includes(q)) hits.push(+id); }
     // 名稱完全相同、開頭相同的排前面，再依名稱長度
     hits.sort((a, b) => { const x = DB.names[a].toLowerCase(), y = DB.names[b].toLowerCase(); return (y === q) - (x === q) || y.startsWith(q) - x.startsWith(q) || x.length - y.length; });
-    box.innerHTML = hits.length ? hits.slice(0, 40).map(id => { const r = DB.recipes[id]; return `<button data-id="${id}">${esc(DB.names[id])}<small>${JOBS[r.job]} Lv${r.lvl}${r.stars ? ' ' + '★'.repeat(r.stars) : ''}${DB.marketable.has(id) ? '' : '・不可交易'}</small></button>`; }).join('') + (hits.length > 40 ? `<div class="tiny" style="padding:8px 12px">還有 ${hits.length - 40} 筆，輸入更多字縮小範圍</div>` : '') : '<div class="empty" style="padding:14px">找不到配方</div>';
+    box.innerHTML = hits.length ? hits.slice(0, 40).map(id => { const r = DB.recipes[id]; return `<button data-id="${id}">${esc(DB.names[id])}<small>${JOBS[r.job]} Lv${r.lvl}${r.stars ? ' ' + '★'.repeat(r.stars) : ''}${DB.marketable.has(id) ? '' : '・不可交易'}</small></button>`; }).join('') + (hits.length > 40 ? `<div class="tiny" style="padding:8px 12px"><button data-all>查看全部 ${hits.length} 筆及相關材料 →</button></div>` : '') : '<div class="empty" style="padding:14px">找不到配方</div>';
     box.classList.remove('hidden');
   };
   const pick = id => { box.classList.add('hidden'); inp.blur(); onPick(id); };
   inp.addEventListener('input', show);
   inp.addEventListener('focus', () => { inp.select(); });
   inp.addEventListener('keydown', e => {
-    const bs = [...box.querySelectorAll('button[data-id]')];
+    if(e.isComposing||e.keyCode===229)return; const bs = [...box.querySelectorAll('button[data-id]')];
     if (e.key === 'Escape') { box.classList.add('hidden'); return; }
     if (box.classList.contains('hidden') || !bs.length) return;
-    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cur = (cur + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length; mark(); }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cur = cur<0 && e.key==='ArrowUp'?bs.length-1:(cur + (e.key === 'ArrowDown' ? 1 : -1) + bs.length) % bs.length; mark(); }
     else if (e.key === 'Enter') { e.preventDefault(); pick(+bs[Math.max(0, cur)].dataset.id); }
   });
-  box.addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) pick(+b.dataset.id); });
+  box.addEventListener('click', e => { if(e.target.closest('[data-all]')){box.classList.add('hidden');openBook(inp.value);return} const b = e.target.closest('button[data-id]'); if (b) pick(+b.dataset.id); });
 }
 wirePicker('item-search', 'suggest', id => { selectItem(id); renderPlanner(); });
 document.addEventListener('click', e => { if (!e.target.closest('.picker')) document.querySelectorAll('.suggest').forEach(b => b.classList.add('hidden')); });
 $('pq').addEventListener('click', e => { const b = e.target.closest('[data-pq]'); if (!b) return; ST.pq = b.dataset.pq; save(); renderPlanner(); });
-$('batch').addEventListener('input', debounce(() => { ST.batch = Math.min(9999, Math.max(1, Math.floor(+$('batch').value) || 1)); save(); renderPlanner(); }, 250));
-$('batch').addEventListener('blur', () => { $('batch').value = ST.batch; });
+let batchTimer;
+function commitBatch(){
+  clearTimeout(batchTimer);
+  const qty=Math.min(9999,Math.max(1,Math.floor(+$('batch').value)||1));
+  if(qty!==ST.batch){ST.batch=qty;save();renderPlanner()}
+}
+$('batch').addEventListener('input',()=>{clearTimeout(batchTimer);batchTimer=setTimeout(commitBatch,250)});
+$('batch').addEventListener('blur',()=>{commitBatch();$('batch').value=ST.batch});
 $('refresh-item').addEventListener('click', async () => {
   if (!ST.selected) return; const ids = [ST.selected, ...closure([ST.selected])]; ids.forEach(forget); RB.clear();
   delete detailCache[ST.selected]; delete TR[ST.selected]; renderPlanner(); toast('正在重新抓取行情');
@@ -1621,7 +1702,7 @@ let planToken = 0;
 async function renderPlanner() {
   const body = $('planner-body');
   if (document.activeElement !== $('batch')) $('batch').value = ST.batch;   // 輸入中不覆蓋，避免清空欄位時被改回 1
-  if (!DB.ready) { body.innerHTML = '<div class="panel empty">資料庫載入中…</div>'; return; }
+  if (!DB.ready) { body.textContent=bookError||'資料庫載入中…'; return; }
   const id = ST.selected; const rec = id && DB.recipes[id];
   if (!rec) { body.innerHTML = '<div class="panel empty">從排行榜點一列，或在上方搜尋商品。</div>'; return; }
   if (document.activeElement !== $('item-search')) $('item-search').value = DB.names[id] || '';
@@ -2887,7 +2968,8 @@ $('clear-cache').addEventListener('click', async () => { await clearCache(); res
 $('reset-all').addEventListener('click', async () => { if (!confirm('確定清除本機儲存的設定、材料偏好、清單與行情快取？')) return; try { await clearCache(); } catch { } try { localStorage.removeItem(STORE); } catch { } location.reload(); });
 
 const TITLES = {
-  ranking: ['現在製作什麼最值得？', '每種材料自動在市場板、NPC 商店、自採、自製中挑最便宜的，再依銷量與利潤排行。'],
+  book: ['配方圖鑑','點名稱看材料，點「規劃」算成本。收錄有繁中名稱的八職配方，部隊工房除外。'],
+  ranking: ['現在製作什麼最值得？', '選伺服器和職業，開始掃描後點商品看成本。'],
   planner: ['生產規劃工作台', '展開完整材料樹，比較每種材料的各種取得方式，評估真正能實現的利潤。'],
   favorites: ['我的收藏', '成品和材料都能收藏：直接看今天的成交均價，成品另外列出成本與利潤，一鍵加入採購清單。'],
   venture: ['雇員委託收益', '派雇員帶回什麼最賺：直接賣的每趟收益、清倉速度，以及做成哪個成品最划算。'],
@@ -2899,6 +2981,8 @@ const TITLES = {
 function go(tab) {
   if (!TITLES[tab]) tab = 'ranking';
   ST.tab = tab;
+  $('extras').open = !!$('extras').querySelector('[data-tab="'+tab+'"]');
+  if(tab==='book') renderBook();
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('hidden', p.id !== tab));
   document.querySelectorAll('#nav button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); if (on) { b.setAttribute('aria-current', 'page'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else b.removeAttribute('aria-current'); });
   $('page-title').textContent = TITLES[tab][0]; $('page-sub').textContent = TITLES[tab][1];
@@ -2910,7 +2994,7 @@ function go(tab) {
   window.scrollTo({ top: 0 });
 }
 $('nav').addEventListener('click', e => { const b = e.target.closest('button[data-tab]'); if (b) go(b.dataset.tab); });
-const hashTab = () => { const t = location.hash.slice(1); return TITLES[t] ? t : 'ranking'; };
+const hashTab = () => { const t = location.hash.slice(1); return Object.hasOwn(TITLES,t) ? t : 'ranking'; };
 window.addEventListener('hashchange', () => { if (hashTab() !== ST.tab) go(hashTab()); });
 window.addEventListener('popstate', () => { if (hashTab() !== ST.tab) go(hashTab()); });
 /* 鍵盤操作：排行列按 Enter 開啟；按 / 跳到目前分頁的搜尋框 */
