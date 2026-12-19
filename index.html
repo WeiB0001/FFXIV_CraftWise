@@ -250,7 +250,121 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
 #book input{flex:1;min-width:170px}
 #book select{max-width:100%}
 @media(max-width:700px){.nav{display:grid;grid-template-columns:1fr 1fr}.nav button{min-width:0;justify-content:center;font-size:14px}#extras{grid-column:1/-1;text-align:center}#extras summary{padding:6px}.top{flex-wrap:wrap}#book input,.picker{width:100%;min-width:0;flex-basis:100%}.recipe small{line-height:1.6}}
-</style></head><body>
+:root:not([data-theme=light]){--bg:#090f1a;--panel:#121e2e;--panel2:#1a2a40;--line:#293b50;--gold:#f4ce88;--a:#72e0c0;--muted:#a3b5ca;--red:#ff9199}
+body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fixed,var(--bg);font-variant-numeric:tabular-nums}
+.side{background:var(--panel);overflow-y:auto;gap:30px}
+.logo{background:var(--bg);color:var(--gold);border:1px solid var(--gold);border-radius:50%;flex:none}
+.brand strong{font-family:Georgia,serif;font-size:22px;color:var(--gold)}
+.nav button{padding:14px 12px;border-radius:8px}
+.nav button.active{box-shadow:inset 3px 0 var(--gold);color:var(--gold)}
+.nav .ico{display:grid;place-items:center}
+#extras{border-top:1px solid var(--line);padding-top:12px;margin-top:10px}
+.main{min-width:0;padding:32px clamp(18px,3vw,48px) 72px}
+.top{align-items:center}.top h1{font-size:clamp(24px,2.1vw,34px);letter-spacing:.03em}
+.top .sub{line-height:1.7;margin:7px 0 0}
+.eyebrow{font:600 11px Georgia,serif;letter-spacing:.24em;color:var(--gold);margin-bottom:9px}
+.panel,.stat{background:var(--panel);box-shadow:0 6px 22px #0000000c;border-radius:14px}
+.panel-title{flex-wrap:wrap;gap:10px}
+.btn,.input,.chip{border-radius:9px}
+.btn.primary{background:linear-gradient(115deg,#f7da9f,#e4b568);color:#271e12;font-weight:750;border:1px solid #efd29d;box-shadow:none}
+.btn.primary:hover{filter:brightness(1.06)}
+.btn:focus-visible,summary:focus-visible,.pick:focus-visible{outline:2px solid var(--a);outline-offset:3px}
+#scan-panel{border-left:3px solid var(--gold)}
+#scan-sum{white-space:normal;line-height:1.6}
+#spot{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 22px}
+.pick{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:start;text-align:left;gap:9px;padding:20px;background:linear-gradient(115deg,var(--panel),var(--panel2));color:var(--text);border-radius:14px;border:1px solid var(--line);transition:.16s}
+.pick:first-child{background:linear-gradient(110deg,var(--panel),var(--k11));border-color:color-mix(in srgb,var(--a) 34%,var(--line))}
+.pick:hover{border-color:var(--gold);transform:translateY(-2px)}
+.pick>svg{position:absolute;right:-13px;bottom:-20px;width:112px;height:112px;color:var(--gold);opacity:.105;transform:rotate(-12deg);z-index:-1}
+.pick span{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.1em}
+.pick strong{font-size:19px;line-height:1.4;overflow-wrap:anywhere}
+.pick small{font-size:13px;color:var(--muted);margin-top:auto}
+#rank-list .rrow{background:var(--panel);border-radius:0;border:0;border-bottom:1px solid var(--line);box-shadow:none;transform:none}
+#rank-list .rrow:hover,.recipe:hover{background:var(--panel2)}
+#rank-list{gap:0}
+#rank-list .rhead{background:var(--panel2);color:var(--muted);border-radius:8px}
+#rank-list .nm{overflow-wrap:anywhere}
+#rank-list .profit{font-size:18px}
+#rank-list .sellmat{border-left:3px solid var(--gold)}
+#rank-list .rrow .num small:empty{display:none}
+#rank-list.compact :is(.rrow,.rhead){grid-template-columns:32px minmax(145px,2fr) minmax(85px,1fr) minmax(80px,1fr) minmax(88px,1fr) minmax(85px,1fr);gap:10px}
+#rank-list.compact :is(.rrow,.rhead)>:is(:nth-child(5),:nth-child(8)),#rank-list.compact .num small:not([data-keep]),#rank-list.compact .nm small{display:none}
+#rank-list.compact [data-l="每日售出"] small{display:block}
+.glyph{display:inline-grid;place-items:center;background:var(--panel2);border:1px solid var(--line);color:var(--gold);width:31px;height:31px;border-radius:8px;vertical-align:middle;margin-right:9px}
+.glyph img{width:29px;height:29px;object-fit:contain;border-radius:6px}
+.recipe summary{list-style:none}.recipe summary::after{content:' ＋';color:var(--a)}.recipe details[open] summary::after{content:' －'}
+.recipe small,.recipe p{margin-left:40px}
+.recipe details[open]{padding:10px 0}
+#book .controls{gap:10px}
+#book-q{min-height:44px}
+#book-list{margin-bottom:14px}
+.step{display:inline-grid;place-items:center;background:var(--k11);color:var(--a);border-radius:50%;height:26px;width:26px;font-size:14px;margin-right:8px}
+.flow{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:24px 0 14px}
+.flow h2{margin:0;font-size:17px}.flow .btn{margin-left:auto}
+.parts>summary{font-size:13px;color:var(--a);cursor:pointer;padding:10px 0 4px}
+.parts .children{border-left:1px solid var(--a)}
+.stat .num{overflow-wrap:anywhere}
+.rtag.high,.tag.warn{color:var(--gold)}
+@media(min-width:901px) and (max-width:1320px){#rank-list:not(.compact){overflow:auto}#rank-list:not(.compact) :is(.rhead,.rrow){min-width:940px}}
+@media(max-width:1150px){.app{grid-template-columns:185px minmax(0,1fr)}.side{padding:22px 10px}.brand{padding:0;gap:7px}.pick{padding:15px}.pick strong{font-size:17px}}
+@media(max-width:1000px){#rank-list.compact :is(.rrow,.rhead){padding:12px 4px}}
+@media(max-width:900px){#rank-list.compact .rrow{grid-template-columns:28px minmax(0,1fr) auto;grid-template-areas:"st nm pf" "st cr cr" "st c1 c3";gap:8px}#rank-list.compact .rrow>:nth-child(7){text-align:right}#rank-list .rrow{padding:16px 4px}.pick>svg{width:84px;height:84px}.controls>*{max-width:100%}}
+@media(max-width:700px){
+.side{position:static;overflow:visible;padding:12px 16px;display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:5px;height:auto}
+.side-foot{display:block;padding:0;margin:0}#db-state{display:none}.brand .tiny{display:none}.brand strong{font-size:20px}.logo{width:32px;height:32px}
+.nav{position:fixed;inset:auto 0 0;z-index:40;background:var(--panel);grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 3px calc(6px + env(safe-area-inset-bottom));margin:0;border-top:1px solid var(--line);overflow:visible;gap:0;box-shadow:0 -8px 20px #0002}
+.nav>button,.nav #extras summary{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;font-size:11px;padding:6px 0;position:relative;white-space:nowrap}
+.nav>button.active{box-shadow:inset 0 2px var(--gold)}.nav .cnt{position:absolute;right:5px;top:0}
+#extras{grid-column:auto;border:none;padding:0;margin:0}#extras summary{height:100%;list-style:none}#extras summary::-webkit-details-marker{display:none}
+#extras>div{position:absolute;bottom:100%;left:10px;right:10px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 -10px 40px #0005;padding:10px;max-height:65vh;overflow:auto}
+#extras button{justify-content:start;padding:13px}.main{padding:20px 14px calc(108px + env(safe-area-inset-bottom))}.toast{bottom:96px}
+#spot{grid-template-columns:1fr;gap:7px;margin-bottom:16px}.pick{display:grid;grid-template-columns:88px minmax(0,1fr);align-items:center;padding:12px 14px;gap:3px 10px}.pick span{grid-row:1/3;letter-spacing:0}.pick strong{font-size:15px}.pick small{font-size:12px}
+.top{gap:10px;margin-bottom:15px}.top .actions{width:100%;justify-content:space-between}.top .sub{font-size:13px}.panel{padding:14px}.input{font-size:16px}
+#book .controls select{flex:1;min-width:100px}.recipe small,.recipe p{margin-left:0}.recipe .glyph{display:none}.recipe{gap:5px}.recipe .btn{max-width:100px;white-space:normal}
+#rank-list .rrow{grid-template-columns:24px minmax(0,1fr) minmax(78px,auto);gap:5px}#rank-list .glyph{display:none}.overview{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-width:0}.stat .num{font-size:18px}.parts .children{padding-left:6px;margin-left:0}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:700px){#extras summary{min-height:51px}.nav>button{font-size:clamp(10px,2.9vw,12px)}.fbar select{min-width:0;max-width:100%}#spot .pick>svg{width:74px;height:74px}.table-wrap{max-width:100%}}
+#nav{gap:4px}#nav button{padding:11px 10px}
+.vchoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:10px 0 18px}
+.vchoices .pick{display:flex;padding:14px}
+@media(max-width:700px){
+.side{display:grid;grid-template-columns:1fr auto}.side-foot{grid-column:2;grid-row:1}
+#nav{position:static;grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));padding:0;box-shadow:none;border:0}
+#nav button{font-size:12px;flex-direction:row;padding:9px 0;gap:3px}#nav .ico{display:none}#nav .cnt{position:static;margin:0;padding:1px 4px}
+.main{padding-bottom:36px}.toast{bottom:18px}.vchoices{grid-template-columns:1fr 1fr}.vchoices .pick{padding:10px}
+}
+.desk{background:linear-gradient(115deg,var(--panel),var(--k11));border-top:2px solid var(--gold)}
+.desk-search,.desk-tools,.quote-foot,.choice-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.desk-search .picker{min-width:220px}.desk-search .input{width:100%;height:46px;background:var(--bg);font-size:16px}
+.desk-search>.btn{min-height:46px}.desk-tools,.quote-foot,.choice-head{justify-content:space-between}.desk .desk-tools{margin-top:16px}
+#direct-list{display:grid;gap:12px;margin:15px 0}
+.quote{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.quote:hover,.quote[open]{border-color:var(--a)}.quote[open]{box-shadow:var(--shadow)}
+.quote summary{display:grid;grid-template-columns:minmax(170px,1.6fr) minmax(100px,1fr) minmax(88px,.9fr) minmax(74px,.7fr) minmax(100px,1fr) 20px;align-items:center;gap:12px;padding:19px 20px;cursor:pointer;list-style:none}
+.quote summary::-webkit-details-marker{display:none}
+.quote summary:after{content:'⌄';font-size:21px;color:var(--a);text-align:center}.quote[open] summary:after{transform:rotate(180deg)}
+.quote summary:hover{background:var(--panel2)}.quote summary>span{min-width:0;overflow-wrap:anywhere}
+.quote .itemname{display:flex;align-items:center;font-size:16px}.itemname .glyph{flex:none;width:38px;height:38px}.itemname .glyph img{width:36px;height:36px}
+.quote small,.choice-values small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-bottom:5px}
+.quote b{font-size:16px}.quote .lowest b{font-size:21px;color:var(--a)}.quote .loc b{color:var(--gold)}
+.quote .quote-msg{grid-column:2/6;color:var(--muted)}
+.quote-foot{border-top:1px solid var(--line);background:color-mix(in srgb,var(--bg) 38%,transparent);padding:8px 16px;font-size:12px;color:var(--muted)}
+.quote-foot label{cursor:pointer;display:flex;align-items:center;gap:6px}.quote-foot input{accent-color:var(--a);width:16px;height:16px}
+.quote-foot button{background:none;border:0;color:var(--muted);padding:6px}.quote-foot button:hover{color:var(--a)}
+.quote-foot button[data-drop]:hover{color:var(--red)}
+.quote-ranks{margin:0 16px 14px;overflow:auto;border-top:1px solid var(--line)}
+.quote-ranks table{width:100%;white-space:nowrap}.quote-ranks td,.quote-ranks th{padding:10px 8px;text-align:right}.quote-ranks :is(td,th):nth-child(-n+2){text-align:left}
+.quote-ranks tbody tr:first-child{color:var(--a);background:var(--k11)}
+.quote-group{margin:10px 0 0;color:var(--gold);font-size:15px}
+.quote-empty{border:1px dashed var(--line);padding:36px 12px;text-align:center;border-radius:16px;color:var(--muted)}
+.quote-empty h2{color:var(--text);margin-bottom:8px}.quote-empty button{margin-top:12px}
+.choice{border:1px solid var(--k18);background:linear-gradient(110deg,var(--k11),var(--panel));padding:18px 22px;border-radius:15px;margin-bottom:16px}
+.choice-head b{font-size:17px;color:var(--gold)}.choice-values{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 10px}
+.choice-values b{font-size:clamp(18px,2vw,26px);overflow-wrap:anywhere}.choice details{margin-top:10px;overflow:auto}.choice summary{color:var(--muted);font-size:13px;cursor:pointer}
+@media(max-width:1060px){.quote summary{grid-template-columns:1fr 1fr 1fr 1fr;position:relative;gap:14px 8px;padding:16px}.quote summary .itemname{grid-column:1/-1;padding-right:28px}.quote summary:after{position:absolute;right:18px;top:17px}.quote .quote-msg{grid-column:1/-1}}
+@media(max-width:650px){.desk-search .picker{flex-basis:100%}.desk-search>.btn{flex:1}.quote summary{grid-template-columns:1fr 1fr}.quote-foot{gap:5px;padding:7px 12px}.quote-foot>span{order:3;flex-basis:100%}.quote-ranks{margin:0 8px 10px}.quote-ranks td,.quote-ranks th{padding:9px 5px;font-size:12px}.choice{padding:14px}.choice-values{gap:8px}.choice-values small{min-height:35px}.desk .desk-tools select{width:100%}}
+.quote-shell{min-width:0;background:var(--panel);border-radius:14px;overflow:hidden;border:1px solid var(--line)}.quote-shell .quote{border:none;border-radius:0}.quote-shell:has(details[open]),.quote-shell:hover{border-color:var(--a)}.quote-foot{background:var(--panel2)}.quote summary:focus-visible{outline-offset:-3px}</style></head><body>
 <div class="app"><aside class="side">
 <div class="brand"><div class="logo">✦</div><div><strong>CraftWise</strong><div class="tiny">FFXIV 繁中服生產收益</div></div></div>
 <nav class="nav" id="nav">
@@ -258,17 +372,17 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
 <button data-tab="book"><span class="ico">▥</span> 配方圖鑑</button>
 <button data-tab="planner"><span class="ico">◇</span> 生產規劃</button>
 <button data-tab="shopping"><span class="ico">▤</span> 採購清單 <span class="cnt" id="plan-cnt">0</span></button>
-<details id="extras"><summary>更多工具與設定</summary>
+
 <button data-tab="favorites"><span class="ico">★</span> 我的收藏 <span class="cnt" id="fav-cnt">0</span></button>
 <button data-tab="collect"><span class="ico">◈</span> 收藏品</button>
 <button data-tab="venture"><span class="ico">⛏</span> 雇員委託</button>
 <button data-tab="prefs"><span class="ico">⚙</span> 設定</button>
 <button data-tab="settings"><span class="ico">ⓘ</span> 資料與說明</button>
-</details></nav>
+</nav>
 <div class="side-foot"><span class="tiny" id="db-state">資料庫載入中…</span><button class="btn small" id="theme-toggle" title="切換深色／淺色">◐ 主題</button></div>
 </aside>
 <main class="main">
-<header class="top"><div><h1 id="page-title">現在製作什麼最值得？</h1><p class="sub" id="page-sub">選伺服器和職業，開始掃描後點商品看成本。</p></div>
+<header class="top"><div><div class="eyebrow">CRAFTWISE　/　2.3</div><h1 id="page-title">生產商機總覽</h1><p class="sub" id="page-sub">選伺服器和職業，開始掃描後點商品看成本。</p></div>
 <div class="actions"><span class="badge" id="target-badge">陸行鳥（全服）</span><button class="btn" id="export-btn">↓ 匯出排行 CSV</button></div></header>
 
 <!-- ============ 排行榜 ============ -->
@@ -285,12 +399,13 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
 <div class="controls"><button class="btn" id="prev-page">上一頁</button><span id="book-page"></span><button class="btn" id="next-page">下一頁</button></div>
 </div></section>
 <section id="ranking" class="page">
-<div class="controls" style="margin-bottom:14px"><button class="btn" id="browse">查配方與材料 →</button><span class="subtle">排行只看近 7 天有成交且達銷量門檻的商品。</span></div>
+<div id="spot" aria-label="目前篩選中有獲利的商品與快捷工具"></div>
+<div class="controls" style="margin-bottom:14px"><button class="btn small" id="browse">查配方與材料 →</button><span class="subtle">排行限近 7 天成交且達銷量門檻的商品，日利潤潛力＝單件淨利 × 所選市場日銷量，僅供比較。</span></div>
 <div class="panel scanpanel fold" id="scan-panel" data-fold="scan">
  <div class="fhead">
   <button class="ftoggle" data-toggle="scan" aria-expanded="true"><span class="chev">▾</span> 掃描設定</button>
   <span class="fsum" id="scan-sum"></span>
-  <div class="actions"><button class="btn hidden" id="cancel-btn">中止</button><button class="btn primary" id="scan-btn" disabled>▶ 開始掃描</button></div>
+  <div class="actions"><button class="btn hidden" id="cancel-btn">中止</button><button class="btn primary" id="scan-btn" disabled>開始掃描行情</button></div>
  </div>
  <div class="scanbar idle" id="scanbar"><div class="progress"><div class="bar" id="prog"></div></div><span class="tiny" id="prog-text"></span></div>
  <div class="status" id="status"></div>
@@ -316,18 +431,23 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
 </div>
 
 <div class="panel">
- <div class="panel-title"><h2>生產收益排行 <span class="tiny" id="scan-meta"></span></h2></div>
+ <div class="panel-title"><h2>生產收益排行 <span class="tiny" id="scan-meta"></span></h2><button id="density" class="btn small" aria-pressed="false">詳細欄位</button></div>
  <div class="fold folded" data-fold="filt">
  <div class="fbar">
   <input class="input fsearch" id="search" placeholder="🔍 搜尋排行結果…" aria-label="搜尋商品">
-  <select class="input" id="sort" aria-label="排行依據"><option value="rec">排序：推薦（划算度×售出量）</option><option value="score">排序：划算度</option><option value="profit">排序：淨利</option><option value="added">排序：加工增值</option><option value="velocity">排序：每日售出</option><option value="cost">排序：單個成本（低→高）</option><option value="price">排序：單個售價</option><option value="roi">排序：ROI</option></select>
+  <select class="input" id="sort" aria-label="排行依據"><option value="steady">平衡推薦 · 天天成交</option><option value="rec">排序：推薦（划算度×售出量）</option><option value="score">排序：划算度</option><option value="profit">排序：淨利</option><option value="added">排序：加工增值</option><option value="velocity">排序：每日售出</option><option value="cost">排序：單個成本（低→高）</option><option value="price">排序：單個售價</option><option value="roi">排序：ROI</option></select>
   <button class="btn ftoggle fbtn" data-toggle="filt" aria-expanded="false">⚲ 篩選 <span class="fcnt" id="filt-cnt"></span> <span class="chev">▾</span></button>
  </div>
+ <div id="steady-tools" class="hidden box" style="margin:10px 0 15px">
+<div class="controls"><label for="profit-share" id="steady-weight"></label>
+<input id="profit-share" type="range" min="10" max="90" step="5"><button id="verify-days" class="btn small">補查成交紀錄</button></div>
+<p class="subtle">只列出台灣時間前 7 個完整日每天都有成交、材料有價格且淨利為正的商品。淨利和日銷量取對數並標準化後計算加權幾何平均。熱門商品若前 80 筆紀錄不足，可每次補查 50 項。歷史成交不保證未來售出。</p></div>
  <div class="fbody fpanel">
 <div class="controls">  <button class="fbtn" id="rank-new" title="只看這次版本新增的成品，或用到新素材的配方（等同篩選裡的分類）" aria-pressed="false">🆕 新版本</button>
   <button class="fbtn" id="rank-ship" title="只看潛水艇／飛空艇組件會用到的素材（等同篩選裡的分類）" aria-pressed="false">⚓ 艇材</button>
 </div>
   <div class="tgls">
+   <label class="tgl"><input type="checkbox" id="steady-toggle">平衡推薦 · 連續 7 天成交</label>
    <label class="tgl"><input type="checkbox" id="only-profit" checked>只看有利潤</label>
    <label class="tgl" title="自採材料直接拿去賣，不如做成成品賣的才顯示"><input type="checkbox" id="worth-craft">比單賣材料划算</label>
    <label class="tgl"><input type="checkbox" id="no-gather-only">不需自採／雇員</label>
@@ -349,7 +469,7 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
    <p class="wnote">划算度 = 淨利<sup>w₂</sup> × 每日售出<sup>w₁</sup> ÷ 成本基準<sup>w₃</sup>，榜首標準化為 100。成本基準 = 單個成本，但至少取售價的 10%（避免全自採的 0 成本配方無限大）。在「單個成本」與「每日售出數量」之間取平衡：賣得多、本錢小、淨利高的排前面。</p></div>
  </div>
  </div>
- <div class="rlist" id="rank-list">
+ <div class="rlist compact" id="rank-list">
   <div class="rhead"><span></span><span>名稱</span><span>製作</span><span class="sortable num" data-k="cost">單個成本</span><span class="sortable num" data-k="price">單個售價</span><span class="sortable num" data-k="profit">淨利</span><span class="sortable num" data-k="velocity">每日售出</span><span class="sortable" data-k="score">划算度</span></div>
   <div id="rank-body"><div class="empty">資料庫載入後按「開始掃描」。</div></div>
  </div>
@@ -360,14 +480,14 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
 
 <!-- ============ 生產規劃 ============ -->
 <section id="planner" class="page hidden">
-<div class="panel"><div class="panel-title"><h2>製作成本試算</h2><span class="badge" id="plan-badge">逐項最低成本</span></div>
+<div class="panel"><div class="panel-title"><h2><span class="step">1</span>選擇成品與數量</h2><button class="btn small" data-open-book>從圖鑑挑選</button><span class="badge" id="plan-badge">逐項最低成本</span></div>
  <div class="controls">
   <div class="field picker"><label for="item-search">搜尋成品</label><input class="input" id="item-search" placeholder="輸入名稱…" autocomplete="off"><div class="suggest hidden" id="suggest"></div></div>
   <div class="field"><label for="batch">製作數量（成品）</label><input class="input" id="batch" type="number" min="1" max="9999" value="5"></div>
   <div class="field"><span class="flabel">成品品質</span><div class="chips seg" id="pq"><button class="chip" data-pq="all">綜合</button><button class="chip" data-pq="nq">NQ</button><button class="chip" data-pq="hq">HQ</button></div></div>
   <button class="btn" id="refresh-item">↻ 重新抓價</button>
  </div></div>
-<div id="planner-body"><div class="panel empty">從排行榜點一列，或在上方搜尋商品。</div></div>
+<div id="planner-body"><div class="panel empty">搜尋成品或從配方圖鑑挑選，即可查看成本。</div></div>
 </section>
 
 <!-- ============ 我的收藏 ============ -->
@@ -391,11 +511,12 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
 <section id="venture" class="page hidden">
 <div class="panel">
  <div class="panel-title"><h2>雇員委託收益排行 <span class="tiny" id="ven-meta"></span></h2><div class="actions"><button class="btn small" id="ven-refresh">↻ 更新行情</button></div></div>
+ <div class="controls" style="margin-bottom:14px"><label for="ven-weight" id="ven-label">雇員推薦權重</label><input type="range" min="10" max="90" step="5" id="ven-weight"><button class="btn small" id="ven-default">恢復預設</button></div>
  <div class="fold folded" data-fold="venf">
  <div class="fbar">
   <div class="chips seg" id="ven-cat"><button class="chip" data-vc="all">全部</button><button class="chip" data-vc="17">採礦</button><button class="chip" data-vc="18">園藝</button><button class="chip" data-vc="19">捕魚</button><button class="chip" data-vc="34">狩獵</button></div>
   <input class="input fsearch" id="ven-search" placeholder="🔍 搜尋材料…" aria-label="搜尋雇員委託">
-  <select class="input" id="ven-sort" aria-label="排行依據"><option value="bal">排序：平衡（收益÷清倉天數）</option><option value="trip">排序：每趟直接賣</option><option value="clear">排序：清倉最快</option><option value="vel">排序：每日售出</option><option value="price">排序：成交均價</option><option value="vq">排序：每趟數量</option><option value="best">排序：每趟最高收益（依銷量含加工）</option></select>
+  <select class="input" id="ven-sort" aria-label="排行依據"><option value="bal">排序：平衡推薦</option><option value="trip">排序：每趟直接賣</option><option value="clear">排序：清倉最快</option><option value="vel">排序：每日售出</option><option value="price">排序：成交均價</option><option value="vq">排序：每趟數量</option><option value="best">排序：每趟最高收益（依銷量含加工）</option></select>
   <button class="btn ftoggle fbtn" data-toggle="venf" aria-expanded="false">⚲ 篩選 <span class="fcnt" id="venf-cnt"></span> <span class="chev">▾</span></button>
  </div>
  <div class="fbody fpanel">
@@ -405,10 +526,10 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
   <div class="tgls"><label class="tgl"><input type="checkbox" id="ven-nocrys" checked>排除碎晶／水晶</label><label class="tgl" title="只列出依銷量算過後，做成成品仍比直接賣更賺的"><input type="checkbox" id="ven-craftonly">只看建議加工的</label></div>
  </div>
  </div>
- <div class="rlist" id="ven-list"><div class="rhead vhead"><span>材料</span><span>委託</span><span class="sortable num" data-k="vq">每趟</span><span class="sortable num" data-k="price">成交均價</span><span class="sortable num" data-k="trip">每趟直接賣</span><span class="sortable num" data-k="vel">每日售出</span><span class="sortable num" data-k="clear">清倉天數</span><span class="sortable" data-k="best">最佳用途</span></div>
+ <div id="ven-best"></div><div class="rlist" id="ven-list"><div class="rhead vhead"><span>材料</span><span>委託</span><span class="sortable num" data-k="vq">每趟</span><span class="sortable num" data-k="price">成交均價</span><span class="sortable num" data-k="trip">每趟直接賣</span><span class="sortable num" data-k="vel">每日售出</span><span class="sortable num" data-k="clear">清倉天數</span><span class="sortable" data-k="best">最佳用途</span></div>
   <div id="ven-body"><div class="empty">資料庫載入中…</div></div></div>
 </div>
-<details class="note"><summary>計算說明</summary>每趟直接賣 = 滿裝雇員一趟帶回的數量 × 成交均價 × (1−稅) − 探險幣計價。成交均價 = 實際成交（剔除極端成交後）的總金額 ÷ 總件數，依成交數量加權，買 1 個的零星高價不會拉高均價。優先用近 7 天的成交；若近 3 天的成交均價更低（價格正在跌），改用近 3 天，避免用舊的高價高估收益。沒有近期成交的材料不列入。每趟數量依你填的雇員能力計算：採集與捕魚委託看鑑別力、狩獵看平均物品等級，取達到的最高數量階；雇員等級或獲得力不足的委託不會列出。門檻來自遊戲資料（Teamcraft 與繁中客戶端資料一致），例如 Lv100 採礦委託最高階需鑑別力約 5,958～6,102。清倉天數 = 一趟的數量 ÷ 市場每日售出件數（只靠你一個人賣掉一趟要幾天）。平衡排序 = 每趟收益 ÷ max(1, 清倉天數)，兼顧賺得多與賣得快。最佳用途：在已掃描的配方裡，找出用到這個材料的成品，依「每個材料換算價值」（其他自採／雇員材料以市價計算機會成本）和成品銷量一起評估：一趟帶回的材料最多只做成「成品幾天內賣完」（預設 3 天，可在篩選調整）的數量，剩下的材料直接賣；成品每日售出未滿 1 件的不考慮。這樣算出的每趟收益比直接賣多 5% 以上才建議製作，否則顯示「直接賣材料」，避免做了賣不出去。需要先在商機排行榜掃描才會顯示加工用途。</details>
+<details class="note"><summary>計算說明</summary>每趟直接賣 = 滿裝雇員一趟帶回的數量 × 成交均價 × (1−稅) − 探險幣計價。成交均價 = 實際成交（剔除極端成交後）的總金額 ÷ 總件數，依成交數量加權，買 1 個的零星高價不會拉高均價。優先用近 7 天的成交；若近 3 天的成交均價更低（價格正在跌），改用近 3 天，避免用舊的高價高估收益。沒有近期成交的材料不列入。每趟數量依你填的雇員能力計算：採集與捕魚委託看鑑別力、狩獵看平均物品等級，取達到的最高數量階；雇員等級或獲得力不足的委託不會列出。門檻來自遊戲資料（Teamcraft 與繁中客戶端資料一致），例如 Lv100 採礦委託最高階需鑑別力約 5,958～6,102。清倉天數 = 一趟的數量 ÷ 市場每日售出件數（只靠你一個人賣掉一趟要幾天）。平衡排序預設採日銷量 30% 與 NQ 成交均價 70%，兩項取對數並按最高值標準化後計算加權幾何平均。各類推薦單獨評分，只推薦直接出售有淨利的委託。最佳用途：在已掃描的配方裡，找出用到這個材料的成品，依「成品稅後收入扣掉其他用料成本後，每個委託材料的剩餘價值」（其他自採／雇員材料按稅後市值估算）和成品銷量一起評估：一趟帶回的材料最多只做成「成品幾天內賣完」（預設 3 天，可在篩選調整）的數量，剩下的材料直接賣；成品每日售出未滿 1 件的不考慮。這樣算出的每趟收益比直接賣多 5% 以上才建議製作，否則顯示「直接賣材料」，避免做了賣不出去。需要先在商機排行榜掃描才會顯示加工用途。</details>
 </section>
 
 <!-- ============ 收藏品 ============ -->
@@ -451,10 +572,21 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
 
 <!-- ============ 採購清單 ============ -->
 <section id="shopping" class="page hidden">
-<div class="panel"><div class="panel-title"><h2>待生產商品與材料合併清單</h2><div class="actions"><button class="btn small" id="copy-list">複製文字清單</button><button class="btn small" id="csv-list">匯出 CSV</button><button class="btn small" id="clear-list">清空清單</button></div></div>
-<div id="plans-content"></div></div>
+ <div class="panel desk">
+  <div class="desk-search">
+   <div class="picker"><input type="search" class="input fsearch" id="buy-q" placeholder="搜尋物品名稱或 ID，點選加入" aria-label="搜尋可交易物品" autocomplete="off"><div class="suggest hidden" id="buy-hits"></div></div>
+   <button class="btn primary" id="buy-add">＋ 加入比價</button>
+   <button class="btn" id="refresh-quotes">↻ 更新全部</button>
+  </div>
+  <div class="desk-tools">
+   <div id="buy-tabs" class="chips seg"><button class="chip on" data-view="all">全部</button><button class="chip" data-view="pending">待採購</button><button class="chip" data-view="done">已購買</button></div>
+   <select class="input" id="buy-sort" aria-label="採購排序"><option value="recent">最新加入</option><option value="world">依最低價伺服器</option><option value="price">單價低到高</option></select>
+  </div>
+ </div>
+ <div class="desk-tools"><span class="subtle" id="buy-status" role="status"></span><div class="actions"><button class="btn small" id="copy-list">複製比價</button><button class="btn small" id="csv-list">匯出 CSV</button><button class="btn small" id="clear-list">清空</button></div></div>
+ <div id="direct-list"></div>
+ <p class="subtle">每個資料中心最多讀取 100 筆掛單，數量統計以取得的掛單為準。保留極低價，同服可重複。整組金額未含買入稅。行情有更新延遲，請以遊戲內掛單為準。</p>
 </section>
-
 <!-- ============ 設定 ============ -->
 <section id="prefs" class="page hidden">
 <div class="panel">
@@ -507,14 +639,14 @@ td .chk{accent-color:var(--a);width:16px;height:16px;margin-right:8px;vertical-a
  <h3 class="rowtitle">計算方式</h3>
  <div class="subtle">
  <b>材料逐項取最低</b>：每種材料比較 ① 市場（最低掛單或成交均價）② NPC 吉爾商店 ②' 工票／軍票兌換 ③ 自採（市價 × 自採計價 %）④ 自製（遞迴計算它自己的材料，最多 4 層，並除以產出數），自動挑最便宜的；在「生產規劃」可逐項改成指定來源，偏好會套用到所有用到該材料的配方。<br>
- <b>剔除極端值</b>：每個成品與材料都抓近 14 天最多 80 筆成交，用中位數 ± 3 × 1.4826 × MAD（約 3σ）剔除極端成交後取平均（樣本少於 4 筆不剔除；近 14 天沒有成交就不採用舊均價）。最低掛單（NQ、HQ 各自對照同品質成交）若低於中位數 60% 或高於 180% 且超出 3σ 範圍（異常低的釣魚價、異常高的亂掛），或該筆掛單超過設定時數沒有被重新確認，就不採用，改抓前 20 筆掛單找最便宜的合理掛單；都不合理時改用剔除後的成交均價。可在掃描設定關閉。<br>
+ <b>剔除極端值</b>：每個成品與材料都抓近 14 天最多 80 筆成交，用中位數 ± 3 × 1.4826 × MAD（約 3σ）剔除極端成交後按成交件數加權平均（樣本少於 4 筆不剔除；近 14 天沒有成交就不採用舊均價）。最低掛單（NQ、HQ 各自對照同品質成交）若低於中位數 60% 或高於 180% 且超出 3σ 範圍（異常低的釣魚價、異常高的亂掛），或該筆掛單超過設定時數沒有被重新確認，就不採用，改抓前 20 筆掛單找最便宜的合理掛單；都不合理時改用剔除後的成交均價。可在掃描設定關閉。<br>
  <b>時效</b>：每列顯示行情最後上傳時間；超過「掛單資料過期」時數會標紅，預設從排行隱藏。行情來自 Universalis 的玩家上傳，只有有人開啟市場板的物品才會更新。<br>
- <b>掛單深度</b>：材料市價不是只看最低一筆，而是抓前 50 筆掛單，依要買的數量由便宜到貴「整組」購買（遊戲裡一次要買整筆掛單），略過極端值與過期掛單，算出需要的數量平均單價；多買的部分不算進單價，但採購清單會列出要付的整組金額與多買數量。掛單不夠時，不足的部分用剔除後的成交均價估算。排行榜以「估算採購量」（預設 10 件成品）計算，生產規劃用你填的製作數量，收藏品用換 1,000 票所需的數量。<br>
+ <b>掛單深度</b>：材料市價不是只看最低一筆，而是抓前 50 筆掛單，依要買的數量由便宜到貴「整組」購買（遊戲裡一次要買整筆掛單），略過極端值與過期掛單，算出需要的數量平均單價；多買的部分不算進單價，採購清單另列各筆掛單的未稅整組金額，保留極低價。掛單不夠時，不足的部分用剔除後的成交均價估算。排行榜以「估算採購量」（預設 10 件成品）計算，生產規劃用你填的製作數量，收藏品用換 1,000 票所需的數量。<br>
  <b>市場稅</b>：FF14 的市場稅由買方支付，賣方收到完整掛單價。設定頁可分開設定買入稅（預設 5%，自動加進市場材料成本與採購清單）與賣出稅（預設 0%）。<br>
  <b>自填成本</b>：生產規劃的材料樹每項都可填「自填單價」（例如手上已有、或另外用別的價錢取得），填了就優先採用，套用到所有用到這個材料的配方；成品也可直接自填每件成本，覆蓋計算值。清空就回到自動。<br>
  <b>工票／軍票</b>：特殊商店與大國防聯軍商店可用巧手橙票、巧手紫票、大地橙票、大地紫票、軍票兌換的材料，成本 = 張數 × 設定頁填的每張價值（沒填的貨幣不參與比價）。材料樹會列出兌換所需張數，並算出「每張低於多少 G 就比市場划算」；採購清單另列需要的張數。軍票商店有軍階限制。<br>
  <b>每日售出</b>：用成交明細自己計算 = 近 7 天成交件數 ÷ 7，近 7 天沒有成交就是 0；成交非常頻繁的物品改用明細實際涵蓋的時間計算。不直接採用 Universalis 的日銷量，因為冷門物品沒人上傳行情時那個數字會停在舊值，造成好幾天沒成交卻顯示有銷量。<br>
- <b>用票換什麼最划算</b>：每張票換得 = 成交均價 × (1−賣出稅) ÷ 所需張數。排名以「要花的票數」（預設 1,000 張）能換到的數量為上限，再用每日售出 × 天數（預設 3 天）限制賣得掉的量，依這段期間能變現的金額排序，避免換了賣不掉；表格另有「推薦」排序（預設）：每張換 G 與每日成交額（售出量 × 價格）各自換算成 0–1（成交額取對數）後取幾何平均 × 100，再乘最近成交折扣（同生產排行的推薦）；近 14 天成交少於 3 筆的物品均價不可靠，不列入排名。收藏品內頁用同樣方式算出每張票實際值多少，和「不做收藏品」比較：自採／雇員原料（含自製中間材用到的）直接賣掉的稅後收入，加上省下的買材料錢，推薦較划算的一方。<br>
+ <b>用票換什麼最划算</b>：每張票換得 = 成交均價 × (1−賣出稅) ÷ 所需張數。排名以「要花的票數」（預設 1,000 張）能換到的數量為上限，再用每日售出 × 天數（預設 3 天）限制賣得掉的量，依日銷量 70% 及每張稅後價值 30% 排序。兩項取對數並按最高值標準化後計算加權幾何平均。近 14 天成交少於 3 筆的物品均價不可靠，不列入排名。收藏品內頁用同樣方式算出每張票實際值多少，和「不做收藏品」比較：自採／雇員原料（含自製中間材用到的）直接賣掉的稅後收入，加上省下的買材料錢，推薦較划算的一方。<br>
  <b>雇員</b>：有雇員委託的材料可選「雇員」來源，每個成本 = 探險幣數 × 雇員計價 ÷ 每趟數量（預設計價 0）。每趟數量依「雇員委託」分頁填的雇員等級、獲得力、鑑別力計算，派不了的委託不會當作來源。成本相同時優先用雇員（比自己採省事）。<br>
  <b>行情快取</b>：行情存在瀏覽器（IndexedDB），重新整理不必重掃；超過設定分鐘數的物品在用到時會自動重抓，按「開始掃描」一律抓最新。<br>
  <b>競爭風險</b>：四個訊號各給 0／1／2 分──在售量 ÷ 日銷量（市場上已排了幾天的貨，&gt;3 天 1 分、&gt;7 天 2 分）、同品質最低掛單比 14 天成交中位數低多少（&gt;8% 1 分、&gt;20% 2 分）、近 3 天或 7 天成交均價跌幅（&gt;5% 1 分、&gt;15% 2 分）；物品頁再加上你填的製作數量削價上架要賣幾天（&gt;1 天 1 分、&gt;3 天 2 分）。排行榜只看市場本身的三個訊號。合計 ≥4 為高、2–3 為中，划算度分別乘 0.55、0.8（可關閉）。物品頁建議一次製作量：市場擁擠（在售 &gt;3 天銷量）時約 1 天銷量，否則約 2 天。在售量取全服前 100 筆掛單並排除關服伺服器。<br>
@@ -670,11 +802,13 @@ if (saved.cfg && !('buyTax' in saved.cfg)) { CFG.buyTax = saved.cfg.tax ?? 5; CF
 if (CFG.retG === 3600 && CFG.retP === 4000) { CFG.retG = 3277; CFG.retP = 4965; }
 const COL_BANDS = [[1, 100, '全部'], [50, 59, '50–59'], [60, 69, '60–69'], [70, 79, '70–79'], [80, 89, '80–89'], [90, 99, '90–99'], [100, 100, '100']];
 // 舊版設定：划算度公式已改，不認得的排序鍵改回划算度
-if (!['rec', 'score', 'profit', 'added', 'velocity', 'cost', 'price', 'roi'].includes(CFG.sort)) { CFG.sort = 'rec'; CFG.desc = true; }
+if(!Number.isFinite(CFG.profitShare)||CFG.profitShare<10||CFG.profitShare>90)CFG.profitShare=65;
+if (!['steady','rec', 'score', 'profit', 'added', 'velocity', 'cost', 'price', 'roi'].includes(CFG.sort)) { CFG.sort = 'rec'; CFG.desc = true; }
 const ST = {
   tab: 'ranking', selected: saved.selected || null, batch: saved.batch || 5,
   ov: saved.ov && typeof saved.ov === 'object' ? saved.ov : {},          // 材料 id -> 指定來源
-  plans: Array.isArray(saved.plans) ? saved.plans : [],
+  direct: Array.isArray(saved.direct)?saved.direct:[],
+
   pq: ['all', 'nq', 'hq'].includes(saved.pq) ? saved.pq : 'all',
   myPrice: saved.myPrice && typeof saved.myPrice === 'object' ? saved.myPrice : {},
   myCost: saved.myCost && typeof saved.myCost === 'object' ? saved.myCost : {},       // 材料 id -> 自填單價
@@ -682,10 +816,10 @@ const ST = {
   ven: Object.assign({ cat: 'all', sort: 'bal', desc: true, lvl: 100, minVel: 1, horizon: 3, noCrys: true, craftOnly: false, mid: false }, saved.ven || {}),
   weekly: saved.weekly && typeof saved.weekly === 'object' ? saved.weekly : null,                   // [{id, qty}]
   fav: Array.isArray(saved.fav) ? saved.fav.filter(Number.isInteger) : [], // 收藏的成品 id
-  ui: Object.assign({ scan: false, filt: true, colf: true, venf: true }, saved.ui || {}),   // true = 收合
+  ui: Object.assign({ scan: true, filt: true, colf: true, venf: true }, saved.ui || {}),   // true = 收合
   xch: Object.assign({ cur: 41784, n: 1000, h: 3, all: false, sort: 'recm', desc: true, cat: '', minVel: 0, pick: {}, tier: 'high' }, saved.xch || {}),   // 用票換什麼最划算
   col: Object.assign({ cur: 41784, tier: 'high', sort: 'cps', desc: false, myJobs: true, hideMiss: true, noInt: false, lvMin: 1, lvMax: 100, jobs: [] }, saved.col || {}),
-  done: saved.done && typeof saved.done === 'object' ? saved.done : {},                              // 採購清單已備妥的材料
+
   rows: [], scanned: [], scanMeta: '', shown: 100, abort: null,
 };
 if (!Array.isArray(ST.col.jobs)) ST.col.jobs = [];
@@ -695,7 +829,7 @@ if (saved.col && !saved.col.v2) { ST.col.tier = 'high'; ST.col.v2 = true; }
 if (!ST.col.v3) { if (ST.col.sort === 'ops' || ST.col.sort === 'cps') { ST.col.sort = 'cps'; ST.col.desc = false; } ST.col.v3 = true; }   // 每票成本改為材料按市價計（舊的「自採按市價」併入）
 if (!['cps', 'zps', 'cost', 'scrip'].includes(ST.col.sort)) ST.col.sort = 'cps';   // 收藏價值一律預設最高檔（舊設定重設一次）
 ST.col.v2 = true;
-const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ cfg: CFG, selected: ST.selected, batch: ST.batch, ov: ST.ov, plans: ST.plans, fav: ST.fav, col: ST.col, ui: ST.ui, pq: ST.pq, weekly: ST.weekly, ven: ST.ven, myPrice: ST.myPrice, done: ST.done, xch: ST.xch, myCost: ST.myCost, prodCost: ST.prodCost })); } catch { if (!save.warned) { save.warned = true; setTimeout(() => toast('無法寫入瀏覽器儲存空間（可能是無痕模式或空間已滿），這次的設定關閉頁面後不會保留'), 0); } } };
+const save = () => { try { localStorage.setItem(STORE, JSON.stringify({ cfg: CFG, selected: ST.selected, batch: ST.batch, ov: ST.ov, plans: saved.plans||[], direct: ST.direct, fav: ST.fav, col: ST.col, ui: ST.ui, pq: ST.pq, weekly: ST.weekly, ven: ST.ven, myPrice: ST.myPrice, done: saved.done||{}, xch: ST.xch, myCost: ST.myCost, prodCost: ST.prodCost })); } catch { if (!save.warned) { save.warned = true; setTimeout(() => toast('無法寫入瀏覽器儲存空間（可能是無痕模式或空間已滿），這次的設定關閉頁面後不會保留'), 0); } } };
 
 const variants = new Map();
 let bookRows=[], bookPage=0, bookError='', bookLoaded=false;
@@ -722,7 +856,7 @@ function renderBook(){
  const base=DB.recipes[r.id];
  const status=!DB.marketable?'交易狀態未知':DB.marketable.has(r.id)?'可交易':'未列入市場';
  const mats=r.ing.map(x=>esc(DB.names[x.id]||'#'+x.id)+' × '+x.amount).join('、');
- return `<div class="recipe"><details><summary>${esc(DB.names[r.id])} × ${r.yields}<small>${JOBS[r.job]} Lv.${r.lvl} ${'★'.repeat(r.stars)} · ${status} · #${r.id}</small></summary><p>${mats}</p></details>${DB.ready?'<button class="btn small" data-plan-id="'+r.id+'">'+(base===r?'規劃':'以'+JOBS[base.job]+' Lv.'+base.lvl+' 規劃')+'</button>':''}</div>`;
+ return `<div class="recipe"><details><summary>${itemGlyph(r.id)}${esc(DB.names[r.id])} × ${r.yields}<small>${r.hq?'NQ / HQ':'NQ'} · ${JOBS[r.job]} Lv.${r.lvl} ${'★'.repeat(r.stars)} · ${status} · #${r.id}</small></summary><p>${mats}</p></details>${DB.ready?'<button class="btn small" data-plan-id="'+r.id+'">'+(base===r?'規劃':'以'+JOBS[base.job]+' Lv.'+base.lvl+' 規劃')+'</button>':''}</div>`;
  }).join('');
 }
 for(const [id,label] of Object.entries(JOBS)) $('book-job').add(new Option(label,id));
@@ -765,7 +899,12 @@ async function loadDB() {
     renderServerChips();
     // 物品名稱（只收有繁中名稱的 = 繁中服已實裝）
     const tw = decodeMsgpack(twBuf);
-    for (const k in tw) if (tw[k] && tw[k].tw) DB.names[k] = tw[k].tw;
+    DB.icons={};
+    for (const k in tw) if (tw[k] && tw[k].tw) {
+      DB.names[k]=tw[k].tw;
+      const n=Number(tw[k].icon ?? tw[k].iconId);
+      if(Number.isSafeInteger(n)&&n>0&&n<1000000)DB.icons[k]=n;
+    }
     const cat = decodeMsgpack(catBuf);
     DB.cat = cat.itemIdToCategory || {};
     const tc = cat.twItemUICategories || {};
@@ -1033,7 +1172,7 @@ async function fetchHist(ids, signal, conc, onProg) {
       const b = batches[next++];
       try {
         const d = await fetchJSON(`${UNI}/history/${t}/${b.join(',')}?entriesToReturn=${HIST_N}&entriesWithin=${HIST_DAYS * 86400}`, { signal });
-        b.forEach(id => { H[id] = []; });
+        b.forEach(id => { H[id] = []; for(const mode of ['nq','hq','mat','all'])RB.delete(id+'|'+mode); });
         for (const it of normItems(d)) H[it.itemID] = (it.entries || [])
           .filter(e => e && e.pricePerUnit > 0 && !EXCL.has(e.worldID))
           .map(e => ({ p: e.pricePerUnit, q: e.quantity || 1, hq: !!e.hq, t: e.timestamp * 1000 }));
@@ -1045,8 +1184,8 @@ async function fetchHist(ids, signal, conc, onProg) {
   RB.clear();
   return failed;
 }
-function resetMarket() { for (const k in P) delete P[k]; for (const k in H) delete H[k]; for (const k in L) delete L[k]; for (const k in SK) delete SK[k]; RB.clear(); priceTarget = CFG.target; }
-const forget = id => { delete P[id]; delete H[id]; delete L[id]; delete SK[id]; };
+function resetMarket() { verifiedDays.clear(); for (const k in P) delete P[k]; for (const k in H) delete H[k]; for (const k in L) delete L[k]; for (const k in SK) delete SK[k]; RB.clear(); priceTarget = CFG.target; }
+const forget = id => { verifiedDays.delete(id); delete P[id]; delete H[id]; delete L[id]; delete SK[id]; };
 /* 最低掛單被判定為極端值或過期時，抓前 20 筆掛單，改用其中最便宜的合理掛單 */
 async function fetchListings(ids, signal, conc, onProg) {
   const t = encodeURIComponent(CFG.target), tw = targetWorldId();
@@ -1153,7 +1292,7 @@ function compRisk(id, q, vel, minL, Q) {
   let qq = q;
   if (q === 'all') { const n = e.filter(x => !x.hq).length, h = e.filter(x => x.hq).length; qq = h > n ? 'hq' : 'nq'; }
   let list = e.filter(x => qq === 'hq' ? x.hq : !x.hq);
-  const rs = robustStats(list.map(x => x.p)); if (rs && rs.lo != null) list = list.filter(x => x.p >= rs.lo && x.p <= rs.hi);
+  const rs = robustStats(list.map(x => x.p)); if (rs && rs.dropped) list = list.filter(x => x.p >= rs.lo && x.p <= rs.hi);
   const a3 = vwapWin(list, 0, 3), b3 = vwapWin(list, 3, 14), a7 = vwapWin(list, 0, 7), b7 = vwapWin(list, 7, 14);
   const chg3 = a3 && b3 ? a3 / b3 - 1 : null, chg7 = a7 && b7 ? a7 / b7 - 1 : null;
   const ref = rs ? rs.med : vwapWin(list, 0, 14);   // 用 14 天成交中位數當基準，不受短期暴漲暴跌影響
@@ -1240,7 +1379,11 @@ function histStats(id, mode) {
   if (e && e.length) {
     let list = mode === 'nq' ? e.filter(x => !x.hq) : mode === 'hq' ? e.filter(x => x.hq) : e;
     if (mode === 'mat') { const nq = e.filter(x => !x.hq); list = nq.length >= 4 ? nq : e; }
-    if (list.length) { r = robustStats(list.map(x => x.p)); r.last = Math.max(...list.map(x => x.t)); }
+    if (list.length) { r = robustStats(list.map(x => x.p));
+      const kept=r.dropped?list.filter(x=>x.p>=r.lo&&x.p<=r.hi):list;
+      r.units=kept.reduce((n,x)=>n+(x.q||1),0);
+      r.avg=kept.reduce((n,x)=>n+x.p*(x.q||1),0)/r.units;
+      r.last = Math.max(...kept.map(x => x.t)); }
   }
   RB.set(key, r); return r;
 }
@@ -1373,7 +1516,7 @@ function resolve(id, memo, depth = 0, stack = new Set(), need = 1) {
   gi = gatherInfo(id);
   const want = ST.ov[id] || CFG.catRule[DB.cat[id]] || null;   // 個別物品 ＞ 類別規則 ＞ 自動
   if (!gi && giAll && want === 'gather') gi = giAll;
-  if (CFG.src.gather && gi) opts.gather = ((mi && mi.value) || 0) * CFG.gPct / 100;
+  if (CFG.src.gather && gi && (+CFG.gPct===0 || mi?.value!=null)) opts.gather = ((mi && mi.value) || 0) * CFG.gPct / 100;
   const rec = DB.recipes[id];
   let kids = null;
   if (CFG.src.craft && depth < MAXD && craftable(rec) && !stack.has(id)) {
@@ -1382,7 +1525,7 @@ function resolve(id, memo, depth = 0, stack = new Set(), need = 1) {
     const times = Math.ceil(need / rec.yields);
     for (const x of rec.ing) { const r = resolve(x.id, memo, depth + 1, stack, x.amount * times); kids.push(r); if (r.unit == null) ok = false; else sum += r.unit * x.amount; }
     stack.delete(id);
-    if (ok) opts.craft = sum / rec.yields;
+    if (ok) opts.craft = sum * times / need;
   }
   let src = null, unit = null;
   for (const k in opts) if (unit == null || opts[k] < unit) { unit = opts[k]; src = k; }
@@ -1391,7 +1534,7 @@ function resolve(id, memo, depth = 0, stack = new Set(), need = 1) {
   // gv：這 1 個材料裡「自己採集的部分」拿去市場賣的市值；gc：其中自採計價的成本（用來和現金成本分開）
   let gv = 0, gc = 0;
   if (SELF(src)) { gv = (mi && mi.value) || 0; gc = unit || 0; }
-  else if (src === 'craft' && kids) { rec.ing.forEach((x, i) => { gv += (kids[i].gv || 0) * x.amount; gc += (kids[i].gc || 0) * x.amount; }); gv /= rec.yields; gc /= rec.yields; }
+  else if (src === 'craft' && kids) { rec.ing.forEach((x, i) => { gv += (kids[i].gv || 0) * x.amount; gc += (kids[i].gc || 0) * x.amount; }); const factor=Math.ceil(need/rec.yields)/need; gv *= factor; gc *= factor; }
   const out = { id, need, unit, src, best, opts, gi, giAll, mi, bp, vi, gv, gc, sc, ex, rec: opts.craft != null ? rec : null, kids: opts.craft != null ? kids : null };
   memo.set(key, out);
   return out;
@@ -1425,7 +1568,7 @@ function sellInfo(id, q = 'all') {
   let st = sN || sH, ravg = st ? st.avg : null;
   if (sN && sH) {
     const wn = vN || 0, wh = vH || 0, tot = wn + wh;
-    ravg = tot > 0 ? (sN.avg * wn + sH.avg * wh) / tot : (sN.avg * sN.n + sH.avg * sH.n) / (sN.n + sH.n);
+    ravg = tot > 0 ? (sN.avg * wn + sH.avg * wh) / tot : (sN.avg * sN.units + sH.avg * sH.units) / (sN.units + sH.units);
     st = { n: sN.n + sH.n, dropped: sN.dropped + sH.dropped, small: sN.small && sH.small, last: Math.max(sN.last, sH.last),
       med: tot > 0 ? (sN.med * wn + sH.med * wh) / tot : (sN.med + sH.med) / 2, split: true };
   }
@@ -1494,7 +1637,7 @@ function gatherLeaves(ings, yields) {
       if (SELF(x.src)) {
         const o = acc.get(x.id) || { id: x.id, qty: 0, unit: (x.mi && x.mi.value) || 0, mi: x.mi };
         o.qty += m; acc.set(x.id, o);
-      } else if (x.src === 'craft' && x.rec && x.kids) walk(x.kids.map((k, i) => [k, x.rec.ing[i].amount]), m / x.rec.yields);
+      } else if (x.src === 'craft' && x.rec && x.kids) walk(x.kids.map((k, i) => [k, x.rec.ing[i].amount]), m * Math.ceil(x.need/x.rec.yields) / x.need);
     }
   };
   walk(ings.map(x => [x, x.amount]), 1 / yields);
@@ -1596,12 +1739,12 @@ function rowHTML(r, i, maxScore, opts = {}) {
     : craftWin ? `<span class="vtag craft" title="製成成品較划算｜自採材料直接賣：${fmt(r.matSell)} G／件（稅後）｜做成成品：${fmt(r.craftNet)} G／件">✓ +${fmt(r.added)} G／件</span>` : '';
   return `<div class="rrow${sellMat ? ' sellmat' : ''}" data-id="${r.id}" tabindex="0" role="link" aria-label="${esc(r.name)}：開啟生產規劃">
    <div>${starBtn(r.id)}</div>
-   <div class="nm">${opts.rank === false ? '' : `<span class="rk">#${i + 1}</span>`}<b>${esc(r.name)}</b><small>${isInter(r.id) ? `<span class="tag" title="半成品：會被 ${DB.useCnt[r.id]} 個配方當材料用到">半成品</span>` : ''}${isNew(r.id) ? `<span class="tag new">${newLabel()}</span>` : usesNew(r) ? `<span class="tag new" title="用到 ${esc(r.rec.ing.filter(x => isNew(x.id)).map(x => DB.names[x.id]).join('、'))}">用新素材</span>` : ''}${esc(r.catName)}${isShip(r.id) ? ` · <span class="tag ship" title="${DB.shipMats.get(r.id)} 種潛水艇／飛空艇組件會用到">⚓ 艇材</span>` : ''} · <span class="${ageCls(r.up)}">更新 ${ago(r.up)}</span></small>${verdict}${opts.actions ? `<div class="fa"><button class="btn small" data-open="${r.id}">規劃</button><button class="btn small" data-addfav="${r.id}">＋清單</button></div>` : ''}</div>
+   <div class="nm">${opts.rank === false ? '' : `<span class="rk">#${i + 1}</span>`}${itemGlyph(r.id)}<b>${esc(r.name)}</b><small>${isInter(r.id) ? `<span class="tag" title="半成品：會被 ${DB.useCnt[r.id]} 個配方當材料用到">半成品</span>` : ''}${isNew(r.id) ? `<span class="tag new">${newLabel()}</span>` : usesNew(r) ? `<span class="tag new" title="用到 ${esc(r.rec.ing.filter(x => isNew(x.id)).map(x => DB.names[x.id]).join('、'))}">用新素材</span>` : ''}${esc(r.catName)}${isShip(r.id) ? ` · <span class="tag ship" title="${DB.shipMats.get(r.id)} 種潛水艇／飛空艇組件會用到">⚓ 艇材</span>` : ''} · <span class="${ageCls(r.up)}">更新 ${ago(r.up)}</span></small>${verdict}${opts.actions ? `<div class="fa"><button class="btn small" data-open="${r.id}">規劃</button><button class="btn small" data-addfav="${r.id}">＋比價</button></div>` : ''}</div>
    <div class="cr" data-l="製作"><span class="tag craft">${JOBS[r.rec.job]} Lv${r.rec.lvl}${r.rec.stars ? ' ' + '★'.repeat(r.rec.stars) : ''}</span>${r.rec.yields > 1 ? `<span class="tag">×${r.rec.yields}</span>` : ''}${opts.actions && !craftable(r.rec) ? '<span class="tag warn">職業／等級不符</span>' : ''}</div>
    <div class="num" data-l="單個成本"><span class="val">${r.missing ? `<span class="tag warn">缺價 ${r.missing}</span>` : fmt(r.cost)}</span><small>${mixTags(r.mix)}</small></div>
    <div class="num" data-l="單個售價" title="${tip}"><span class="val">${fmt(r.price)}</span><small>${priceSub}</small></div>
    <div class="num" data-l="淨利"><div class="profit ${r.profit > 0 ? 'positive' : 'negative'}">${r.profit != null ? sgn(r.profit) + fmt(r.profit) : '—'}</div>${r.gv > 0 && r.added != null ? `<small class="${r.added > 0 ? 'positive' : 'negative'}" title="自採材料直接賣：${fmt(r.matSell)} G（稅後）｜做成成品：${fmt(r.craftNet)} G">比單賣材料 ${sgn(r.added)}${fmt(r.added)}</small>` : `<small>ROI ${r.cost === 0 && r.profit > 0 ? '∞' : pct(r.roi)}</small>`}</div>
-   <div class="num" data-l="每日售出"><span class="val">${fmt1(r.vel)}</span><small>件／日${riskTag(r.risk)}</small></div>
+   <div class="num" data-l="每日售出"><span class="val">${fmt1(r.vel)}</span><small>${CFG.sort==='steady'&&!opts.actions&&r.steady!=null?'7/7 天 · 平衡 '+fmt1(r.steady):'件／日'}${riskTag(r.risk)}</small></div>
    <div class="sc" data-l="划算度"><span>${sc.toFixed(1)}${r.recm != null ? `<small style="display:inline;margin-left:6px;font-weight:600;color:var(--muted)" title="推薦分數：划算度與售出量的平衡">推薦 ${r.recm.toFixed(0)}</small>` : ''}</span><div class="track"><div class="scorebar" style="width:${Math.max(2, sc)}%"></div></div></div>
   </div>`;
 }
@@ -1615,13 +1758,145 @@ function withRec(rows) {
   rows.forEach(r => { r.recm = (r.score > 0 && r.vel > 0) ? 100 * Math.sqrt((r.score / ms) * (Math.log1p(r.vel) / mv)) * (H[r.id] ? freshF(lastSale(r.id)) : 1) : 0; });
   return rows;
 }
+function emblem(path,size=21){
+ return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+}
+const marks=[
+'M3 20V13H7V20ZM10 20V4H14V20ZM17 20V9H21V20Z',
+'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',
+'M3 18L14 7L17 10L6 21H3ZM10 5L13 2L22 11L19 14Z',
+'M4 8H20L22 21H2ZM8 10V6A4 4 0 0 1 16 6V10',
+'M4 12H5M11 12H12M18 12H19',
+'M12 2L15 9L22 12L15 15L12 22L9 15L2 12L9 9ZM12 7V17M7 12H17',
+'M3 20L21 20M4 16L10 10L14 14L21 5M15 5H21V11',
+'M3 7L8 2H16L21 7L12 22ZM3 7H21M8 7L12 22L16 7M8 7L12 2L16 7'
+];
+document.querySelectorAll('#nav>button .ico').forEach((el,i)=>{if(i<4)el.innerHTML=emblem(marks[i])});
+document.querySelector('.logo').innerHTML=emblem(marks[5],26);
+function itemGlyph(id){
+ const n=DB.icons?.[id];
+ const fallback=emblem(marks[7],18);
+ if(!n)return '<span class="glyph">'+fallback+'</span>';
+ const path=String(1000*Math.floor(n/1000)).padStart(6,'0')+'/'+String(n).padStart(6,'0')+'.png';
+ return `<span class="glyph"><img alt="" loading="lazy" src="https://xivapi.com/i/${path}" referrerpolicy="no-referrer"></span>`;
+}
+document.addEventListener('error',e=>{if(e.target.matches?.('.glyph img'))e.target.parentElement.innerHTML=emblem(marks[7],18)},true);
+function drawSpot(rows){
+ const picks=[null,null,null];
+ for(const r of rows){
+  if(r.missing||r.profit==null||r.profit<=0)continue;
+  const dayPotential=r.profit*r.vel;
+  if(dayPotential>0&&(!picks[1]||dayPotential>picks[1].profit*picks[1].vel))picks[1]=r;
+  for(const [i,k] of [[0,'recm'],[2,'vel']]){
+   if(r[k]>0&&(!picks[i]||r[k]>picks[i][k]))picks[i]=r;
+  }
+ }
+ const shortcuts=[['配方圖鑑','查詢配方','用成品或材料名稱搜尋','book',1],['生產規劃','試算製作成本','比較自製、採集與購買','planner',2],['採購清單','跨服比價','查看最低價、伺服器與掛單','shopping',3]];
+ $('spot').innerHTML=shortcuts.map(([tag,title,note,tab,icon],i)=>{
+  const r=picks[i];
+  if(r){
+   tag=['綜合推薦','日利潤潛力','每日銷量最高'][i];title=r.name;icon=[5,7,6][i];
+   note=i===1?'市場潛力 '+fmt(r.profit*r.vel)+' G／日': '+'+fmt(r.profit)+' G／件 · '+fmt1(r.vel)+' 件／日';
+  }
+  return `<button class="pick" data-dest="${r?'planner':tab}" data-item="${r?r.id:''}">${emblem(marks[icon])}<span>${tag}</span><strong>${esc(title)}</strong><small>${esc(note)} ↗</small></button>`;
+ }).join('');
+}
+$('spot').onclick=e=>{
+ const btn=e.target.closest('[data-dest]');if(!btn)return;
+ if(btn.dataset.item)selectItem(+btn.dataset.item);
+ go(btn.dataset.dest);
+};
+$('density').onclick=()=>{
+ const compact=$('rank-list').classList.toggle('compact');
+ $('density').textContent=compact?'詳細欄位':'精簡欄位';
+ $('density').setAttribute('aria-pressed',String(!compact));
+};
+document.addEventListener('click',e=>{
+ if(e.target.closest('[data-open-book]'))openBook();
+ if(e.target.closest('[data-jump-tree]'))document.querySelector('#planner .tree')?.scrollIntoView({block:'start'});
+});
+
+const verifiedDays=new Map();
+const taipeiDay=t=>Math.floor((t+8*3600000)/86400000);
+function activity7(entries,now=Date.now()){
+ const end=taipeiDay(now),days=new Set();
+ for(const e of entries||[]){
+  const age=end-taipeiDay(e.t);
+  if(age>=1&&age<=7&&e.p>0&&e.q>0)days.add(age);
+ }
+ return days.size;
+}
+function dayEvidence(id){
+ const h=H[id]||[],day=taipeiDay(Date.now()),extra=verifiedDays.get(id);
+ if(extra&&extra.day===day&&extra.target===CFG.target&&extra.original===h)return extra;
+ const count=activity7(h);
+ return {count,pending:count<7&&h.length>=HIST_N&&h.every(x=>taipeiDay(x.t)>=day-7)};
+}
+let toVerify=[],verifying=false;
+function marketRank(){
+ const rows=withRec(filteredRows());
+ if(CFG.sort!=='steady')return sortRows(rows,CFG.sort,CFG.desc);
+ const eligible=[];toVerify=[];
+ for(const r of rows){
+  if(!(r.profit>0&&r.vel>0)||r.missing)continue;
+  const status=dayEvidence(r.id);
+  if(status.count===7)eligible.push(r);
+  else if(status.pending)toVerify.push(r.id);
+ }
+ demandScores(eligible,'profit',1-CFG.profitShare/100,'steady');
+ return eligible.sort((a,b)=>b.steady-a.steady||b.profit-a.profit);
+}
+function steadyUI(){
+ const on=CFG.sort==='steady';
+ $('steady-toggle').checked=on;
+ $('steady-tools').classList.toggle('hidden',!on);
+ if(!on)return;
+ $('profit-share').value=CFG.profitShare;
+ $('steady-weight').textContent='單件淨利 '+CFG.profitShare+'% · 日銷量 '+(100-CFG.profitShare)+'%';
+ $('verify-days').disabled=verifying||!toVerify.length;
+ $('verify-days').textContent=verifying?'查詢中…':'補查成交紀錄（'+toVerify.length+'）';
+}
+$('steady-toggle').onchange=e=>{
+ CFG.sort=e.target.checked?'steady':'rec';CFG.desc=true;$('sort').value=CFG.sort;
+ ST.shown=100;save();updateSummary();renderRanking();
+};
+$('profit-share').oninput=e=>{CFG.profitShare=+e.target.value;save();renderRanking()};
+$('verify-days').onclick=async()=>{
+ if(verifying)return;
+ const target=CFG.target,day=taipeiDay(Date.now()),ids=toVerify.slice(0,50);
+ verifying=true;steadyUI();let fail=0,limited=0;
+ try{
+  for(let i=0;i<ids.length;i+=10){
+   if(CFG.target!==target||CFG.sort!=='steady'||day!==taipeiDay(Date.now()))break;
+   const batch=ids.slice(i,i+10),initial=batch.map(id=>H[id]);
+   try{
+    const d=await fetchJSON(UNI+'/history/'+encodeURIComponent(target)+'/'+batch.join(',')+'?entriesToReturn=1800&entriesWithin=691200');
+    const byId=new Map(normItems(d).map(it=>[+it.itemID,it.entries]));
+    batch.forEach((id,j)=>{
+     if(CFG.target!==target||H[id]!==initial[j])return;
+     const raw=byId.get(id);
+     if(!Array.isArray(raw)||!raw.length){fail++;return}
+     const entries=raw.filter(x=>x.pricePerUnit>0&&!EXCL.has(+x.worldID)).map(x=>({t:x.timestamp*1000,p:x.pricePerUnit,q:x.quantity||1}));
+     const count=activity7([...entries,...initial[j]]);
+     if(count<7&&raw.length>=1800)limited++;
+     verifiedDays.set(id,{count,target,day,original:initial[j]});
+    });
+   }catch{fail+=batch.length}
+  }
+ }finally{
+  verifying=false;renderRanking();
+  toast('補查結束'+(fail?' · '+fail+' 項未取得資料，可重試':'')+(limited?' · '+limited+' 項仍無法確認每日成交':''));
+ }
+};
+
 function renderRanking() {
-  const rows = sortRows(withRec(filteredRows()), CFG.sort, CFG.desc);
+  const rows = marketRank();
   const maxScore = rows.reduce((m, r) => Math.max(m, r.score || 0), 0) || 1;
+  steadyUI();drawSpot(rows);
   $('scan-meta').textContent = metaText();
   markHead(document.querySelector('#rank-list .rhead'), CFG.sort, CFG.desc);
   const body = $('rank-body');
-  if (!rows.length) { body.innerHTML = `<div class="empty">${ST.rows.length ? '沒有符合條件的配方，放寬篩選試試。' : DB.ready ? (ST.scanTs?'沒有達到門檻的商品，請調低銷量門檻後重新掃描或查看配方圖鑑。':'按「開始掃描」抓取即時行情。') : esc(bookError||'資料庫載入中…')}</div>`; $('count').textContent = ''; $('more-btn').classList.add('hidden'); return; }
+  if (!rows.length) { body.innerHTML = `<div class="empty">${ST.rows.length ? (CFG.sort==='steady'?'尚無符合條件且已確認連續 7 天成交的商品。可補查紀錄或放寬其他篩選。':'沒有符合條件的配方，放寬篩選試試。') : DB.ready ? (ST.scanTs?'沒有達到門檻的商品，請調低銷量門檻後重新掃描或查看配方圖鑑。':'按「開始掃描」抓取即時行情。') : esc(bookError||'資料庫載入中…')}</div>`; $('count').textContent = ''; $('more-btn').classList.add('hidden'); return; }
   body.innerHTML = rows.slice(0, ST.shown).map((r, i) => rowHTML(r, i, maxScore)).join('');
   $('count').textContent = `顯示 ${Math.min(ST.shown, rows.length).toLocaleString()} / ${rows.length.toLocaleString()} 筆（已比價 ${ST.rows.length.toLocaleString()} 個成品）。點擊任一列進入生產規劃。`;
   $('more-btn').classList.toggle('hidden', rows.length <= ST.shown);
@@ -1634,12 +1909,13 @@ document.querySelector('#rank-list .rhead').addEventListener('click', e => {
 });
 $('rank-body').addEventListener('click', e => { const sb = e.target.closest('[data-fav]'); if (sb) { e.stopPropagation(); toggleFav(+sb.dataset.fav); renderRanking(); return; } const tr = e.target.closest('.rrow[data-id]'); if (!tr) return; selectItem(+tr.dataset.id); go('planner'); });
 $('export-btn').addEventListener('click', () => {
-  const rows = sortRows(withRec(filteredRows()), CFG.sort, CFG.desc); if (!rows.length) { toast('尚無排行資料'); return; }
+  const rows = marketRank(); if (!rows.length) { toast('尚無排行資料'); return; }
   const maxScore = rows.reduce((m, r) => Math.max(m, r.score || 0), 0) || 1;
   const head = ['物品ID', '物品', '類型', '分類', '職業', '等級', '產出數', '單個成本', '單個售價', '淨利', 'ROI%', '每日售出', '划算度', '推薦', '自採材料市值', '單賣材料稅後', '加工增值', '最低掛單', '材料來源', '材料明細', '成交樣本', '剔除筆數', '原始均價', '行情更新時間'];
-  const lines = rows.map(r => [r.id, r.name, isInter(r.id) ? '半成品' : '成品', r.catName, JOBS[r.rec.job], r.rec.lvl, r.rec.yields, r.cost != null ? Math.round(r.cost) : '缺價', Math.round(r.price || 0), r.profit != null ? Math.round(r.profit) : '', r.roi != null ? (r.roi * 100).toFixed(1) : '', r.vel != null ? r.vel.toFixed(2) : '', ((r.score || 0) / maxScore * 100).toFixed(1), (r.recm || 0).toFixed(1), r.gv != null ? Math.round(r.gv) : '', r.matSell != null ? Math.round(r.matSell) : '', r.added != null ? Math.round(r.added) : '', r.minL ?? '',
+  const lines = rows.map(r => [r.id, r.name, isInter(r.id) ? '半成品' : '成品', r.catName, JOBS[r.rec.job], r.rec.lvl, r.rec.yields, r.cost != null ? Math.round(r.cost) : '缺價', r.price>0?Math.round(r.price):'', r.profit != null ? Math.round(r.profit) : '', r.roi != null ? (r.roi * 100).toFixed(1) : '', r.vel != null ? r.vel.toFixed(2) : '', ((r.score || 0) / maxScore * 100).toFixed(1), (r.recm || 0).toFixed(1), r.gv != null ? Math.round(r.gv) : '', r.matSell != null ? Math.round(r.matSell) : '', r.added != null ? Math.round(r.added) : '', r.minL ?? '',
     mixTags(r.mix), r.ings.map(x => `${DB.names[x.id] || x.id}×${x.amount}(${SRC[x.src] || '缺價'} ${fmt(x.unit)})`).join('；'),
     r.st ? r.st.n : 0, r.st ? r.st.dropped : '', r.rawAvg != null ? Math.round(r.rawAvg) : '', r.up ? new Date(r.up).toLocaleString('zh-TW') : '']);
+  if(CFG.sort==='steady'){head.push('成交日數','平衡分數');lines.forEach((line,i)=>line.push(7,rows[i].steady.toFixed(2)))}
   download(toCSV([head, ...lines]), 'text/csv;charset=utf-8', `craftwise_排行_${CFG.target}.csv`); toast('CSV 已匯出');
 });
 
@@ -1704,7 +1980,7 @@ async function renderPlanner() {
   if (document.activeElement !== $('batch')) $('batch').value = ST.batch;   // 輸入中不覆蓋，避免清空欄位時被改回 1
   if (!DB.ready) { body.textContent=bookError||'資料庫載入中…'; return; }
   const id = ST.selected; const rec = id && DB.recipes[id];
-  if (!rec) { body.innerHTML = '<div class="panel empty">從排行榜點一列，或在上方搜尋商品。</div>'; return; }
+  if (!rec) { body.innerHTML = '<div class="panel empty">搜尋成品或從配方圖鑑挑選，即可查看成本。</div>'; return; }
   if (document.activeElement !== $('item-search')) $('item-search').value = DB.names[id] || '';
   const tok = ++planToken;
   const ids = [id, ...closure([id])];
@@ -1718,17 +1994,18 @@ async function renderPlanner() {
   const rN = evalItem(id, new Map(), ST.batch, 'nq'), rH = evalItem(id, new Map(), ST.batch, 'hq');
   const crafts = Math.ceil(ST.batch / rec.yields), made = crafts * rec.yields;
   const totalCost = r.cost != null ? r.cost * rec.yields * crafts : null;
-  const gross = (r.price || 0) * made, fee = gross * CFG.tax / 100, net = totalCost != null ? gross - fee - totalCost : null;
-  body.innerHTML = `<div class="overview">
+  const gross = (r.price || 0) * made, fee = gross * CFG.tax / 100, net = totalCost != null && r.price>0 ? gross - fee - totalCost : null;
+  body.innerHTML = `<div class="flow"><h2><span class="step">2</span>${esc(r.name)} · 收益試算</h2><button class="btn small" data-jump-tree>查看材料 ↓</button></div>${compareGather(r,made)}<div class="overview">
     <div class="stat"><div class="label">每件材料成本${r.customCost != null ? ' <span class="tag scrip">自填</span>' : ''}</div><div class="num">${r.cost != null ? fmt(r.cost) + ' G' : '缺價'}</div>
      <div class="hint" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">自填 <input class="input" id="prod-cost" type="number" min="0" step="1" inputmode="numeric" placeholder="每件成本" value="${r.customCost ?? ''}" style="width:110px;height:28px" aria-label="自填每件成本"> G${r.customCost != null ? `<button class="btn small" id="prod-cost-clr">清除</button><span>計算值 ${r.calcCost != null ? fmt(r.calcCost) : '缺價'} G</span>` : '<span>逐項依目前來源</span>'}</div></div>
     <div class="stat"><div class="label">每件淨利</div><div class="num ${r.profit > 0 ? 'positive' : 'negative'}">${r.profit != null ? sgn(r.profit) + fmt(r.profit) + ' G' : '—'}</div><div class="hint">售價 ${fmt(r.price)} G${CFG.tax ? ` 扣 ${CFG.tax}% 賣出稅` : ''}、扣材料（含 ${CFG.buyTax}% 買入稅）｜ROI ${r.cost === 0 && r.profit > 0 ? '∞（材料全自採）' : pct(r.roi)}${ST.myPrice[id] > 0 ? `｜照我的上架價 ${fmt(ST.myPrice[id])} G：<b class="${ST.myPrice[id] * (1 - CFG.tax / 100) - (r.cost || 0) > 0 ? 'positive' : 'negative'}">${r.cost != null ? sgn(ST.myPrice[id] * (1 - CFG.tax / 100) - r.cost) + fmt(ST.myPrice[id] * (1 - CFG.tax / 100) - r.cost) : '—'} G</b>` : ''}</div></div>
     <div class="stat"><div class="label">製作 ${made} 件所需本金</div><div class="num">${totalCost != null ? fmt(totalCost) + ' G' : '—'}</div><div class="hint">${crafts} 次製作${rec.yields > 1 ? `，每次產出 ${rec.yields}` : ''}</div></div>
     <div class="stat"><div class="label">整批理論淨利</div><div class="num ${net > 0 ? 'positive' : 'negative'}">${net != null ? sgn(net) + fmt(net) + ' G' : '—'}</div><div class="hint">假設全部以售價賣出</div></div></div>
+   <div class="flow"><h2><span class="step">3</span>確認材料與採購</h2><button class="btn primary" id="add-market">＋ 加入需購買的市場材料</button></div>
    ${priceBox(id, r, made)}
    <div class="two"><div class="panel"><div class="panel-title"><h2>${starBtn(id)} <button class="copyname" data-copy="${esc(r.name)}" title="點一下複製名稱">${esc(r.name)}<span class="ci">⧉</span></button> · 材料樹</h2><div class="actions"><span class="tag craft">${JOBS[rec.job]} Lv${rec.lvl}</span><button class="btn small" id="reset-ov">重設為逐項最低</button></div></div>
      <div class="tree">${r.ings.map(x => nodeHTML(x, x.amount * crafts, memo, 1)).join('')}</div>
-     <div class="divider"></div><div class="subtle">每種材料列出所有可用來源的單價，<b style="color:var(--k74)">框線</b>為最低、<b style="color:var(--k44)">底色</b>為目前採用。下拉選單可指定來源（套用到所有用到這個材料的配方）。選「自製」時會展開它的材料。</div></div>
+     <div class="divider"></div><div class="subtle">自製中間材按整批用料計價，剩餘不折抵。市場材料按耗用量估價，採購清單另列各筆整組金額。每種材料列出所有可用來源的單價，<b style="color:var(--k74)">框線</b>為最低、<b style="color:var(--k44)">底色</b>為目前採用。下拉選單可指定來源（套用到所有用到這個材料的配方）。選「自製」時會展開它的材料。</div></div>
     <div class="panel"><div class="panel-title"><h2>${DB.marketable.has(id) ? '市場行情' : DB.coll && DB.coll[id] ? '收藏品換票' : '市場行情'}</h2><a class="tiny" href="${SITE}/item/${id}" target="_blank" rel="noopener">在市場小屋查看 ↗</a></div>
      ${DB.marketable.has(id) ? `
      <div class="line"><span>每日售出（${ST.pq === 'all' ? '綜合' : ST.pq.toUpperCase()}）</span><strong>${fmt1(r.vel)} 件</strong></div>
@@ -1743,14 +2020,7 @@ async function renderPlanner() {
      ` : '<div class="subtle" style="margin-bottom:6px">這個物品無法在市場交易，沒有行情。</div>'}
      <div id="detail-box"><div class="subtle">讀取在售掛單…</div></div>
      ${DB.marketable.has(id) ? `<div class="box" style="margin-top:12px"><div class="tiny">本批 ${made} 件佔市場每日售出量</div><div class="metric">${r.vel > 0 ? fmt1(made / r.vel * 100) + '%' : '—'}</div><div class="tiny">${r.vel > 0 ? (made / r.vel <= 0.2 ? '量很小，市場吃得下' : made / r.vel <= 1 ? '約一天內的市場成交量，建議分批上架' : `超過 ${fmt1(made / r.vel)} 天的市場成交量，小心滯銷`) : '近期沒有成交資料'}</div></div>` : ''}
-     ${r.gv > 0 && r.added != null ? `<div class="box cmp" style="margin-top:12px"><div class="tiny">自採材料：單賣 vs 製成成品（${made} 件）</div>
-       <div class="line"><span>直接賣掉自採材料（稅後）</span><strong>${fmt(r.matSell * made)} G</strong></div>
-       <div class="line"><span>做成成品賣（稅後，扣掉買材料 ${fmt(r.cash * made)} G）</span><strong>${fmt(r.craftNet * made)} G</strong></div>
-       <div class="metric ${r.added > 0 ? 'positive' : 'negative'}">${sgn(r.added)}${fmt(r.added * made)} G</div>
-       <div class="tiny">${r.added > 0 ? `做成成品比較划算，加工增值 ${fmt(r.added)} G／件（${r.matSell > 0 ? '+' + fmt1(r.added / r.matSell * 100) + '%' : '材料本身賣不了錢'}）` : `直接賣材料比較划算，做成成品每件少賺 ${fmt(-r.added)} G`}</div></div>
-     ${leafTable(r, made)}` : ''}
-     <div class="divider"></div><button class="btn primary" style="width:100%" id="add-plan">＋ 加入採購清單（${made} 件）</button>
-     <p class="subtle" style="margin-bottom:0">可加入多個商品，會合併同名材料與中間材需求。</p></div></div>
+    </div></div>
    <div class="panel"><div class="panel-title"><h2>價格趨勢與上架時機</h2><span class="tiny">最多近 28 天成交・${ST.pq === 'all' ? '綜合（取成交較多的品質）' : ST.pq.toUpperCase()}</span></div><div id="trend-box"><div class="subtle">讀取近 28 天成交紀錄…</div></div></div>`;
   renderTrend(id, r);
   updateMyPrice();
@@ -1817,7 +2087,7 @@ function collAdviceRender() {
       <div class="tiny" style="margin:2px 0 6px;line-height:1.7">${top}${w.plan.length > 3 ? ' 等' : ''}，${fmt1(H3)} 天內賣掉，平均每張 ${fmt1(w.perScrip)} G${w.used < totalScrip ? `；市場只吃得下 ${fmt(w.used)} 張的量，其餘 ${fmt(totalScrip - w.used)} 張未計價` : ''}</div>`;
   }
   const craftNet = revenue - buy, diff = craftNet - sellRaw, win = diff > 0;
-  const opts = rows.slice().sort((a, b) => b.realized - a.realized || b.perScrip - a.perScrip);
+  const opts = rows.slice();
   el.innerHTML = `<div class="advbox"><div class="tiny">換票 vs 賣材料（做 ${made} 個）</div>
     <div class="controls" style="margin:8px 0 4px;gap:8px">
      <select class="input" id="ca-tier" aria-label="收藏價值檔位" style="min-width:150px">${tiers.map(x => `<option value="${x.t}" ${x.t === tier.t ? 'selected' : ''}>${TIER[x.t]}檔・${x.scrip} 張（≥ ${fmt(x.rating)}）</option>`).join('')}</select>
@@ -1955,9 +2225,19 @@ function qualBox(rec, rN, rH) {
    <table class="mini"><thead><tr><th>品質</th><th class="num">售價</th><th class="num">每日售出</th><th class="num">淨利/件</th><th class="num">樣本</th></tr></thead><tbody>${row('NQ', rN, ST.pq === 'nq')}${row('HQ', rH, ST.pq === 'hq')}</tbody></table>
    <div class="tiny" style="margin-top:8px;line-height:1.7">${advice}</div></div>`;
 }
+function compareGather(r,made){
+ if(!(r.gv>0))return '';
+ const diff=r.added==null?null:Math.round(r.added*made);
+ const text=diff==null?'缺少售價，暫時無法比較':diff===0?'兩種方式收益相同':(diff>0?'加工多賺 ':'直接賣多賺 ')+fmt(Math.abs(diff))+' G';
+ const sell=r.matSell??r.gv*(1-CFG.tax/100);
+ return `<section class="choice"><div class="choice-head"><span>自採材料收益比較 · ${made} 件成品</span><b>${text}</b></div>
+ <div class="choice-values"><div><small>直接賣掉自採材料 · 稅後</small><b class="${diff<0?'positive':''}">${fmt(sell*made)} G</b></div>
+ <div><small>製成成品 · 稅後扣除其他成本</small><b class="${diff>0?'positive':''}">${r.craftNet==null?'缺售價':fmt(r.craftNet*made)+' G'}</b></div></div>
+ ${r.leaves?.length?'<details><summary>查看自採與雇員材料的市值明細</summary>'+leafTable(r,made)+'</details>':''}</section>`;
+}
 function leafTable(r, made) {
   if (!r.leaves || !r.leaves.length) return '';
-  const lose = r.added <= 0, top = r.leaves[0];
+  const lose = r.added < 0, top = r.leaves[0];
   const riseTxt = x => x.rise == null ? '—' : `<span class="${x.rise > 0.1 ? 'negative' : x.rise < -0.1 ? 'positive' : ''}">${x.rise > 0 ? '↑' : x.rise < 0 ? '↓' : ''}${Math.abs(Math.round(x.rise * 100))}%</span>`;
   const advice = lose ? `<div class="advice">主要是 <b>${esc(DB.names[top.id] || '')}</b> 佔自採材料市值 ${Math.round(top.share * 100)}%${top.rise != null ? `，現價 ${fmt(top.unit)} G${top.rise > 0.05 ? `比 14 天中位數 ${fmt(top.med)} G 高 ${Math.round(top.rise * 100)}%` : top.rise < -0.05 ? `（比中位數 ${fmt(top.med)} G 低，不是漲價造成，而是這個材料本身就值錢）` : '（與中位數相近，這個材料本身就值錢）'}` : ''}。建議把 ${fmt(top.qty * made)} 個 ${esc(DB.names[top.id] || '')} 直接上架，稅後約 ${fmt(top.value * made * (1 - CFG.tax / 100))} G。</div>` : '';
   return `<div class="box leafbox" style="margin-top:10px"><div class="tiny">自採材料市值拆解（每件成品）${lose ? '・<span class="negative">為什麼賣材料比較好</span>' : ''}</div>
@@ -2000,7 +2280,7 @@ function nodeHTML(x, need, memo, depth) {
     const crafts = Math.ceil(need / x.rec.yields);
     // 子材料要用這個深度重新解析，確保與成本計算一致
     const sub = x.rec.ing.map(c => ({ ...resolve(c.id, new Map(), depth + 1, new Set([x.id]), c.amount * crafts), amount: c.amount }));
-    kids = `<div class="children"><div class="tiny">製作 ${crafts} 次${x.rec.yields > 1 ? `（每次 ${x.rec.yields} 個）` : ''}</div>${sub.map(c => nodeHTML(c, c.amount * crafts, memo, depth + 1)).join('')}</div>`;
+    kids = `<details class="parts"><summary>自製 ${crafts} 次 · 展開子材料（${sub.length} 種）</summary><div class="children"><div class="tiny">製作 ${crafts} 次${x.rec.yields > 1 ? `（每次 ${x.rec.yields} 個）` : ''}</div>${sub.map(c => nodeHTML(c, c.amount * crafts, memo, depth + 1)).join('')}</div></details>`;
   }
   return `<div class="node"><div class="head"><div>${starBtn(x.id)}<button class="copyname name" data-copy="${esc(name)}" title="點一下複製名稱">${esc(name)}</button>${isNew(x.id) ? ` <span class="tag new">${newLabel()}</span>` : ''} <span class="tag">× ${fmt(need)}</span>${x.unit == null ? ' <span class="tag warn">缺價</span>' : ''}</div><strong>${x.unit != null ? fmt(x.unit * need) + ' G' : '—'}${SELF(x.src) && x.gv > 0 ? `<small style="display:block;font-size:11px;color:var(--muted);font-weight:500">單賣值 ${fmt(x.gv * need)} G</small>` : ''}</strong>${sel}</div><div class="opts">${opts || (extraChip || scripChip ? '' : '<span class="opt">沒有任何來源的價格</span>')}${extraChip}${scripChip}${myc}</div>${kids}</div>`;
 }
@@ -2034,11 +2314,7 @@ $('planner-body').addEventListener('click', e => {
   const mq = e.target.closest('[data-myp]'); if (mq) { const v = +mq.dataset.myp; if (v > 0) ST.myPrice[ST.selected] = v; else delete ST.myPrice[ST.selected]; save(); const i = $('my-price'); if (i) i.value = v > 0 ? v : ''; updateMyPrice(); return; }
   if (e.target.id === 'prod-cost-clr') { delete ST.prodCost[ST.selected]; save(); renderPlanner(); if (ST.scanned.length) computeAll(); toast('已改回計算值'); return; }
   if (e.target.id === 'reset-ov') { ST.ov = {}; ST.myCost = {}; save(); renderPlanner(); if (ST.scanned.length) computeAll(); toast('材料來源已重設為逐項最低'); }
-  if (e.target.id === 'add-plan') {
-    const rec = DB.recipes[ST.selected]; const qty = Math.ceil(ST.batch / rec.yields) * rec.yields;
-    const ex = ST.plans.find(p => p.id === ST.selected); if (ex) ex.qty += qty; else ST.plans.push({ id: ST.selected, qty });
-    save(); updateCount(); toast('已加入採購清單'); go('shopping');
-  }
+  if(e.target.id==='add-market')addMarketLeaves();
 });
 
 /* ================= 我的收藏 ================= */
@@ -2143,7 +2419,7 @@ async function renderFavorites() {
   const memo = new Map();
   const rows = ST.fav.map(id => DB.recipes[id] ? evalItem(id, memo) : null).filter(Boolean);
   if (!rows.length) { box.innerHTML = '<div class="empty">目前收藏的都是材料。收藏可製作的成品後，這裡會列出成本與利潤。</div>'; $('fav-meta').textContent = ''; return; }
-  sortRows(withRec(rows), CFG.sort, CFG.desc);
+  sortRows(withRec(rows), CFG.sort==='steady'?'rec':CFG.sort, CFG.desc);
   const maxScore = rows.reduce((m, r) => Math.max(m, r.score || 0), 0) || 1;
   $('fav-meta').textContent = `｜${CFG.isDC ? CFG.target + '全服' : CFG.target}・點欄位排序`;
   box.innerHTML = `<div class="rlist"><div class="rhead" id="fav-head"><span></span><span>名稱</span><span>製作</span><span class="sortable num" data-k="cost">單個成本</span><span class="sortable num" data-k="price">單個售價</span><span class="sortable num" data-k="profit">淨利</span><span class="sortable num" data-k="velocity">每日售出</span><span class="sortable" data-k="score">划算度</span></div>
@@ -2154,7 +2430,7 @@ async function renderFavorites() {
 $('fav-content').addEventListener('click', e => {
   const sb = e.target.closest('[data-fav]'); if (sb) { toggleFav(+sb.dataset.fav); renderFavorites(); return; }
   const hd = e.target.closest('#fav-head .sortable'); if (hd) { const k = hd.dataset.k; if (CFG.sort === k) CFG.desc = !CFG.desc; else { CFG.sort = k; CFG.desc = k !== 'cost'; } $('sort').value = k; save(); renderFavorites(); return; }
-  const ad = e.target.closest('[data-addfav]'); if (ad) { const id = +ad.dataset.addfav, y = DB.recipes[id].yields; const ex = ST.plans.find(p => p.id === id); if (ex) ex.qty += y; else ST.plans.push({ id, qty: y }); save(); updateCount(); toast(`已加入採購清單（${DB.names[id]} ×${y}）`); return; }
+  const ad=e.target.closest('[data-addfav]');if(ad){toast(rememberItems([+ad.dataset.addfav])?'已加入採購比價':'此物品無法在市場交易');return}
   const op = e.target.closest('.rrow[data-id]'); if (op) { selectItem(+op.dataset.id); go('planner'); }
 });
 $('fav-market').addEventListener('click', e => {
@@ -2182,6 +2458,12 @@ $('fav-refresh').addEventListener('click', () => {
    每種可兌換、可交易的物品：每張票換得 = 成交均價 × (1−賣出稅) ÷ 所需張數。
    但換太多賣不掉就沒有意義，所以用「每日售出 × 天數」限制可賣量：花 N 張票最多換到 N ÷ 張數 個，只算 H 天內賣得掉的部分。
    排名 = 這 N 張票在 H 天內實際能變現的金額（= 可賣數量 × 均價 × (1−稅)），也就是每日售出 × 價格 決定市場吃得下多少。 */
+// 兩項指標均取對數後按同組最大值標準化，再按權重計算幾何平均。
+function demandScores(rows,key,weight,score){
+ let v=0,p=0;
+ for(const x of rows){v=Math.max(v,x.vel);p=Math.max(p,x[key])}
+ for(const x of rows)x[score]=100*(Math.log1p(x.vel)/Math.log1p(v))**weight*(Math.log1p(x[key])/Math.log1p(p))**(1-weight);
+}
 function exchangeRows(cur, N = ST.xch.n, days = ST.xch.h) {   // name 欄位排序用名稱的字典序號
   const tax = 1 - CFG.tax / 100, out = [];
   for (const x of (DB.byCur && DB.byCur[cur]) || []) {
@@ -2195,16 +2477,14 @@ function exchangeRows(cur, N = ST.xch.n, days = ST.xch.h) {   // name 欄位排�
     const last = s.last, lastDays = last ? (Date.now() - last) / 864e5 : null;
     out.push({ ...x, avg: ta.avg, n: ta.n, win: ta.win, n14, thin, last, lastDays, vel, perScrip, turnover: vel * ta.avg, canGet, sellable: thin ? 0 : sellable, cash: thin ? 0 : cash, used: thin ? 0 : used, realized: !thin && used > 0 ? cash / used : 0, days: vel > 0 ? canGet / vel : null });
   }
-  // 推薦：每張換 G 與每日成交額（售出量 × 價格）取平衡。各自換算成 0–1（成交額取對數），取幾何平均 × 100；樣本少的為 0
-  const ok = out.filter(r => !r.thin && r.vel > 0 && r.perScrip > 0);
-  const mp = ok.reduce((m, r) => Math.max(m, r.perScrip), 0) || 1, mt = Math.log1p(ok.reduce((m, r) => Math.max(m, r.turnover), 0)) || 1;
-  out.forEach(r => { r.recm = !r.thin && r.vel > 0 && r.perScrip > 0 ? 100 * Math.sqrt((r.perScrip / mp) * (Math.log1p(r.turnover) / mt)) * freshF(r.last) : 0; });
+  out.forEach(r=>r.recm=0);
+  demandScores(out.filter(r=>r.sellable>0&&r.perScrip>0),'perScrip',0.7,'recm');
   out.sort((a, b) => DB.names[a.id].localeCompare(DB.names[b.id], 'zh-Hant')).forEach((r, i) => r.name = i);
-  return out.sort((a, b) => b.cash - a.cash || b.perScrip - a.perScrip);
+  return out.sort((a, b) => b.recm - a.recm || b.cash - a.cash || b.perScrip - a.perScrip);
 }
 /* 一張票實際值多少 G：從排名第一往下，依序把 N 張票花在「H 天內賣得掉」的量上，算平均每張票變現多少 */
 function scripWorth(cur, N = ST.xch.n) {
-  const rows = exchangeRows(cur, N).filter(r => r.sellable > 0).sort((a, b) => b.realized - a.realized);
+  const rows = exchangeRows(cur, N).filter(r => r.sellable > 0);
   let left = N, cash = 0; const plan = [];
   for (const r of rows) { if (left <= 0) break; const q = Math.min(r.sellable, Math.floor(left / r.amt)); if (q < 1) continue; left -= q * r.amt; cash += q * r.avg * (1 - CFG.tax / 100); plan.push({ id: r.id, q, amt: r.amt }); }
   const used = N - left; return used > 0 ? { perScrip: cash / used, used, plan, top: rows[0] || null } : null;
@@ -2223,23 +2503,24 @@ async function renderExchange() {
     if (tok !== xTok) return;
   }
   const q = $('x-search').value.trim().toLowerCase();
-  const all = exchangeRows(cur), top = all.filter(r => r.cash > 0).slice(0, 5);
-  // 表格：分類、每日售出篩選，欄位排序（前五名固定依可變現金額，不受影響）
+  const all = exchangeRows(cur);
+  // 表格：分類、每日售出篩選，欄位排序（前五名固定依推薦分數，不受影響）
   const cats = [...new Set(all.map(r => DB.cat[r.id]).filter(c => c != null && DB.catNames[c]))].sort((a, b) => DB.catNames[a].localeCompare(DB.catNames[b], 'zh-Hant'));
   if (X.cat && !cats.some(c => String(c) === String(X.cat))) X.cat = '';
   const rows = sortRows(all.filter(r => (!q || DB.names[r.id].toLowerCase().includes(q)) && (!X.cat || String(DB.cat[r.id]) === String(X.cat)) && r.vel >= (X.minVel || 0)), X.sort, X.desc);
+  const top=rows.filter(r=>r.recm>0).sort((a,b)=>b.recm-a.recm||b.cash-a.cash).slice(0,5);
   const filtered = !!(q || X.cat || X.minVel > 0);
   const w = scripWorth(cur);
   $('x-meta').textContent = `｜${CURS[cur]}・${items.length} 種可交易兌換品・${CFG.isDC ? CFG.target + '全服' : CFG.target}`;
   const card = (r, i) => `<div class="xcard ${i === 0 ? 'first' : ''}" data-xid="${r.id}" title="${esc(DB.names[r.id])}｜${fmt(r.amt)} 張換 1 個・均價 ${fmt(r.avg)} G・每日成交 ${fmt(r.turnover)} G・可換 ${fmt(r.canGet)} 個、${fmt1(X.h)} 天賣得掉 ${fmt(r.sellable)} 個"><span class="rk">${i + 1}</span><b>${esc(DB.names[r.id])}</b>
     <span class="big positive">${fmt(r.cash)} G</span><small>每張 ${fmt1(r.perScrip)} G・日售 ${fmt1(r.vel)}${r.sellable < r.canGet ? '・<span class="gold">賣不完</span>' : ''}</small></div>`;
-  const tr = r => `<tr data-xid="${r.id}" title="${esc(DB.catNames[DB.cat[r.id]] || '')}・成交均價取近 ${r.win} 天 ${r.n} 筆・近 14 天共 ${r.n14} 筆成交${r.rank ? `・需軍階 ${r.rank}` : ''}"><td>${starBtn(r.id)}</td><td><strong>${esc(DB.names[r.id])}</strong></td><td class="num">${fmt(r.amt)}</td><td class="num">${fmt(r.avg)}</td><td class="num">${fmt1(r.perScrip)}</td><td class="num">${fmt1(r.vel)}</td><td class="num">${fmt(r.turnover)}</td><td class="num ${r.lastDays > 3 ? 'negative' : ''}">${r.last ? ago(r.last) : '—'}</td><td class="num">${r.thin ? '<span class="tag warn" title="近 14 天成交少於 3 筆，均價不可靠，不列入排名">樣本少</span>' : `${fmt(r.sellable)} / ${fmt(r.canGet)}`}</td><td class="num"><b class="${r.cash > 0 ? 'positive' : ''}">${fmt(r.cash)}</b></td><td class="num" title="每張換 G 與每日成交額（售出量 × 價格）的平衡分數">${r.recm > 0 ? r.recm.toFixed(0) : '—'}</td></tr>`;
+  const tr = r => `<tr data-xid="${r.id}" title="${esc(DB.catNames[DB.cat[r.id]] || '')}・成交均價取近 ${r.win} 天 ${r.n} 筆・近 14 天共 ${r.n14} 筆成交${r.rank ? `・需軍階 ${r.rank}` : ''}"><td>${starBtn(r.id)}</td><td><strong>${esc(DB.names[r.id])}</strong></td><td class="num">${fmt(r.amt)}</td><td class="num">${fmt(r.avg)}</td><td class="num">${fmt1(r.perScrip)}</td><td class="num">${fmt1(r.vel)}</td><td class="num">${fmt(r.turnover)}</td><td class="num ${r.lastDays > 3 ? 'negative' : ''}">${r.last ? ago(r.last) : '—'}</td><td class="num">${r.thin ? '<span class="tag warn" title="近 14 天成交少於 3 筆，均價不可靠，不列入排名">樣本少</span>' : `${fmt(r.sellable)} / ${fmt(r.canGet)}`}</td><td class="num"><b class="${r.cash > 0 ? 'positive' : ''}">${fmt(r.cash)}</b></td><td class="num" title="日銷量 70% ＋ 每張稅後價值 30%">${r.recm > 0 ? r.recm.toFixed(0) : '—'}</td></tr>`;
   const shown = X.all || filtered ? rows : rows.slice(0, 8);
-  body.innerHTML = (top.length ? `<div class="tiny" style="margin-bottom:6px">前五名・${fmt(X.n)} 張票 ${fmt1(X.h)} 天內可變現（依每日售出 × 價格限制可賣量）</div><div class="xtop">${top.map(card).join('')}</div>` : '<div class="empty">近期沒有賣得掉的兌換品。</div>')
+  body.innerHTML = (top.length ? `<div class="tiny" style="margin-bottom:6px">推薦前五名 · 日銷量 70% ＋ 每張稅後價值 30% · ${fmt(X.n)} 張票在 ${fmt1(X.h)} 天內可變現金額</div><div class="xtop">${top.map(card).join('')}</div>` : '<div class="empty">近期沒有賣得掉的兌換品。</div>')
     + (w ? `<div class="tiny" style="margin-bottom:10px">目前 <b style="color:var(--text)">1 張${CURS[cur]} ≈ ${fmt1(w.perScrip)} G</b>（收藏品內頁用這個判斷換票是否划算）${CFG.curG[cur] == null ? `・<a href="#prefs" data-xset="${cur}">填入工票價值</a>` : ''}</div>` : '')
     + `<div class="fbar" style="margin-bottom:8px"><select class="input" id="x-cat" aria-label="分類" style="min-width:150px"><option value="">全部分類（${all.length}）</option>${cats.map(c => `<option value="${c}" ${String(c) === String(X.cat) ? 'selected' : ''}>${esc(DB.catNames[c])}（${all.filter(r => DB.cat[r.id] === c).length}）</option>`).join('')}</select>
       <label class="lvin" title="每日售出低於這個數量的不列出">每日售出 ≥ <input class="input" id="x-minvel" type="number" min="0" step="1" value="${X.minVel || 0}"></label>
-      <span class="tiny">點欄位標題排序，再點一次反向；「推薦」= 每張換 G × 每日成交額的平衡，久未成交會打折・${rows.length} 筆${filtered ? `・<a href="#" id="x-clear">清除篩選</a>` : ''}</span></div>
+      <span class="tiny">點欄位標題排序，再點一次反向；「推薦」= 日銷量 70% ＋ 每張稅後價值 30%・${rows.length} 筆${filtered ? `・<a href="#" id="x-clear">清除篩選</a>` : ''}</span></div>
     <div class="table-wrap" style="max-height:none"><table class="favt xt"><thead><tr><th></th>${[['name', '物品', ''], ['amt', '張數', 'num'], ['avg', '成交均價', 'num'], ['perScrip', '每張換 G', 'num'], ['vel', '每日售出', 'num'], ['turnover', '每日成交額', 'num'], ['lastDays', '最後成交', 'num'], ['sellable', '可賣／可換', 'num'], ['cash', '可變現 G', 'num'], ['recm', '推薦', 'num']].map(([k, l, c]) => `<th class="sortable ${c}" data-xk="${k}">${l}${X.sort === k ? `<span class="arrow">${X.desc ? '▼' : '▲'}</span>` : ''}</th>`).join('')}</tr></thead><tbody>${shown.map(tr).join('')}</tbody></table></div>`
     + (shown.length < rows.length ? `<div style="margin-top:10px"><button class="btn small" id="x-all">顯示全部 ${rows.length} 種</button></div>` : '');
 }
@@ -2358,136 +2639,163 @@ $('col-body').addEventListener('click', e => { const r = e.target.closest('.rrow
 $('col-refresh').addEventListener('click', () => { Object.keys(DB.coll).forEach(k => closure([+k]).forEach(forget)); RB.clear(); renderCollect(); toast('正在更新收藏品材料行情'); });
 
 /* ================= 採購清單 ================= */
-function updateCount() { $('plan-cnt').textContent = ST.plans.length; }
-/* 依拓撲順序展開：中間材跨計畫先合併需求，再一次算製作次數 */
-function expandPlans() {
-  const memo = new Map();
-  const choice = id => resolve(id, memo, 1, new Set());
-  const order = [], seen = new Set();
-  const visit = (id, d) => {
-    if (seen.has(id)) return; seen.add(id);
-    const rec = DB.recipes[id];
-    const isTop = d === 0;
-    if (rec && (isTop || choice(id).src === 'craft')) for (const x of rec.ing) visit(x.id, d + 1);
-    order.push(id);
-  };
-  ST.plans.forEach(p => DB.recipes[p.id] && visit(p.id, 0));
-  order.reverse();
-  const demand = {}; ST.plans.forEach(p => { if (DB.recipes[p.id]) demand[p.id] = (demand[p.id] || 0) + p.qty; });
-  const tops = new Set(ST.plans.map(p => p.id));
-  const crafts = [], leaves = {};
-  for (const id of order) {
-    const need = demand[id]; if (!need) continue;
-    const rec = DB.recipes[id]; const c = tops.has(id) ? null : choice(id);
-    if (tops.has(id) || (c && c.src === 'craft' && rec)) {
-      const n = Math.ceil(need / rec.yields);
-      crafts.push({ id, need, times: n, rec, top: tops.has(id) });
-      for (const x of rec.ing) demand[x.id] = (demand[x.id] || 0) + x.amount * n;
-    } else {
-      // 葉節點以實際總需求重新試算（掛單深度依數量變化），來源沿用結構判斷時的選擇
-      const r = resolve(id, new Map(), 1, new Set(), need);
-      const src = c ? (c.src === 'craft' ? r.src : c.src) : null;
-      const unit = src && r.opts[src] != null ? r.opts[src] : (c ? c.unit : null);
-      leaves[id] = { id, qty: need, src, unit, gi: r.gi || (c && c.gi), vi: r.vi, sc: r.sc || (c && c.sc), bp: src === 'mkt' ? r.bp : null };
+const quoteBook=new Map(), quoteOpen=new Set();
+let buyView='all';
+function updateCount(){$('plan-cnt').textContent=ST.direct.filter(x=>!x.done).length}
+const worldLabel=x=>DB.worlds[x.worldID]||x.worldName||'未知';
+function rememberItems(ids){
+ const unique=[...new Set(ids.map(Number))].filter(id=>DB.marketable?.has(id));
+ if(!unique.length)return 0;
+ const old=new Map(ST.direct.map(p=>[p.id,p]));
+ for(const id of unique)old.delete(id);
+ ST.direct=[...unique.map(id=>({id,qty:1,done:false})),...old.values()];
+ buyView='all';save();updateCount();return unique.length;
+}
+function addDirect(id){
+ if(!rememberItems([id]))return;
+ $('buy-q').value='';$('buy-hits').classList.add('hidden');renderShopping();
+}
+function addMarketLeaves(){
+ const r=evalItem(ST.selected,new Map(),ST.batch,ST.pq,true);
+ const ids=[];
+ function walk(x){if(x.src==='mkt')ids.push(x.id);else if(x.src==='craft')x.kids?.forEach(walk)}
+ r?.ings.forEach(walk);
+ const n=rememberItems(ids);
+ if(!n)return toast('目前選擇的材料來源不需要從市場購買。');
+ go('shopping');toast('已加入 '+n+' 種市場材料');
+}
+function quoteTable(hits){
+ if(!hits.length)return '';
+ return `<div class="quote-ranks"><table><thead><tr><th>排名</th><th>伺服器</th><th>品質</th><th>單價 G</th><th>件數</th><th>整組 G</th></tr></thead><tbody>${hits.map((x,i)=>`<tr><td>${i+1}</td><td>${esc(worldLabel(x))}</td><td>${x.hq?'HQ':'NQ'}</td><td>${fmt(x.pricePerUnit)}</td><td>${fmt(x.quantity)}</td><td>${fmt(x.quantity*x.pricePerUnit)}</td></tr>`).join('')}</tbody></table></div>`;
+}
+function quoteCard(p){
+ const q=quoteBook.get(p.id),x=q?.hits?.[0],name=esc(DB.names[p.id]||'#'+p.id);
+ const status=q?.busy?'正在更新…':q?.error?'查價失敗，請重試':!q?'等候查價':'目前沒有掛單';
+ const at=q?.at?new Date(q.at).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false}):'';
+ const meta=q?.busy?'正在更新…':q?.error?(x?'更新失敗，保留上次結果':'請重新查價'):(q?.partial?'部分伺服器未回應 · ':'')+(at?'查詢於 '+at:'');
+ return `<article class="quote-shell" data-direct="${p.id}"><details class="quote" ${quoteOpen.has(p.id)?'open':''}><summary>
+ <span class="itemname">${itemGlyph(p.id)}<strong>${name}<small>${x?(x.hq?'HQ':'NQ')+' · 點開看前 '+q.hits.length+' 筆':'#'+p.id}</small></strong></span>
+ ${x?`<span class="lowest"><small>最低單價</small><b>${fmt(x.pricePerUnit)} G</b></span><span class="loc"><small>伺服器</small><b>${esc(worldLabel(x))}</b></span><span><small>該筆掛單</small><b>${fmt(x.quantity)} 件</b></span><span><small>整組金額</small><b>${fmt(x.pricePerUnit*x.quantity)} G</b></span>`:`<span class="quote-msg">${status}</span>`}</summary>
+ ${x?quoteTable(q.hits):'<div class="quote-ranks">'+status+'</div>'}</details>
+ <div class="quote-foot"><label><input type="checkbox" ${p.done?'checked':''}>已購買</label><span class="${q?.error||q?.partial?'gold':''}">${x?'同服同價 '+q.stacks+' 組 / '+fmt(q.units)+' 件 · ':''}${meta}</span><div><button data-refresh ${q?.busy?'disabled':''}>↻ 更新</button><button data-drop>移除</button></div></div></article>`;
+}
+function visibleBuys(){
+ const rows=ST.direct.filter(p=>buyView==='all'||!!p.done===(buyView==='done'));
+ const first=p=>quoteBook.get(p.id)?.hits?.[0];
+ const sort=$('buy-sort').value;
+ if(sort==='world'||sort==='price')rows.sort((a,b)=>{
+  const x=first(a),y=first(b);if(!x||!y)return Number(!x)-Number(!y);
+  return (sort==='world'?worldLabel(x).localeCompare(worldLabel(y),'zh-Hant'):0)||x.pricePerUnit-y.pricePerUnit;
+ });
+ return rows;
+}
+function showDirect(){
+ updateCount();
+ const done=ST.direct.filter(p=>p.done).length,n=ST.direct.length,rows=visibleBuys();
+ const counts={all:n,done,pending:n-done},labels={all:'全部',done:'已購買',pending:'待採購'};
+ for(const b of $('buy-tabs').querySelectorAll('[data-view]')){
+  const k=b.dataset.view;b.textContent=labels[k]+' '+counts[k];b.classList.toggle('on',k===buyView);b.setAttribute('aria-pressed',String(k===buyView));
+ }
+ const busy=ST.direct.some(p=>quoteBook.get(p.id)?.busy);
+ $('buy-status').textContent=busy?'正在查詢跨服掛單…':'繁中全服 · '+(n-done)+' 項待採購';
+ $('refresh-quotes').disabled=!n||busy||!DB.ready;
+ for(const id of ['copy-list','csv-list'])$(id).disabled=!rows.length;
+ $('clear-list').disabled=!n;
+ let group='';
+ $('direct-list').innerHTML=rows.length?rows.map(p=>{
+  let header='';
+  if($('buy-sort').value==='world'){
+   const x=quoteBook.get(p.id)?.hits?.[0],w=x?worldLabel(x):'尚無報價';
+   if(w!==group){group=w;header='<h3 class="quote-group">'+esc(w)+'</h3>'}
+  }
+  return header+quoteCard(p);
+ }).join(''):`<div class="quote-empty"><h2>${n?'此分類沒有物品':'先找一件想買的物品'}</h2>${n?'切回全部查看清單。':'輸入名稱直接加入，或從生產規劃帶入市場材料。'}<br><button class="btn" id="buy-start">${n?'查看全部':'搜尋物品'}</button></div>`;
+}
+async function refreshQuotes(ids){
+ const queue=ids.filter(id=>!quoteBook.get(id)?.busy);
+ for(const id of queue)quoteBook.set(id,{...quoteBook.get(id),busy:true});
+ showDirect();
+ async function worker(){
+  while(queue.length){
+   const batch=queue.splice(0,12);
+   const parts=await Promise.allSettled(DB.dcs.map(async dc=>{
+    const data=await fetchJSON(UNI+'/'+encodeURIComponent(dc.name)+'/'+batch.join(',')+'?listings=100&entries=0');
+    return batch.length===1?{[batch[0]]:data}:data.items;
+   }));
+   for(const id of batch){
+    const lists=parts.map(x=>x.value?.[id]?.listings).filter(Array.isArray);
+    if(!lists.length)quoteBook.set(id,{...quoteBook.get(id),busy:false,error:true});
+    else{
+     const valid=lists.flat().filter(x=>x.pricePerUnit>0&&x.quantity>0&&!EXCL.has(+x.worldID));
+     const hits=cheapestRaw(valid);
+     const same=valid.filter(x=>+x.pricePerUnit===+hits[0]?.pricePerUnit&&worldLabel(x)===worldLabel(hits[0]));
+     quoteBook.set(id,{hits,stacks:same.length,units:same.reduce((n,x)=>n+Number(x.quantity),0),at:Date.now(),partial:lists.length<parts.length});
     }
+   }
+   showDirect();
   }
-  return { crafts, leaves: Object.values(leaves) };
+ }
+ await Promise.all([worker(),worker()]);
 }
-/* 跨服購買路線：依伺服器整理要買的掛單，花最多錢的伺服器排前面 */
-function routeHTML(list) {
-  const by = new Map();
-  for (const l of list) if (l.bp) for (const t of l.bp.take) {
-    const w = by.get(t.w) || { w: t.w, items: [], sum: 0 }; w.items.push({ id: l.id, q: t.q, p: t.p, hq: t.hq }); w.sum += t.q * t.p; by.set(t.w, w);
-  }
-  if (!by.size) return '';
-  const ws = [...by.values()].sort((a, b) => b.sum - a.sum);
-  return `<h3 class="rowtitle">跨服購買路線（${ws.length} 台伺服器・金額含 ${CFG.buyTax}% 買入稅）</h3><div class="route">${ws.map((w, i) => `<div class="rstop"><div class="rhd"><b>${i + 1}. ${esc(wName(w.w) || '—')}</b><span>${fmt(w.sum * (1 + CFG.buyTax / 100))} G</span></div>${w.items.map(it => `<div class="ritem"><span>${esc(DB.names[it.id] || '#' + it.id)}${it.hq ? ' <span class="tag">HQ</span>' : ''}</span><span>${it.q} 個 × ${fmt(it.p)}</span></div>`).join('')}</div>`).join('')}</div>`;
+function renderShopping(){
+ $('buy-q').disabled=$('buy-add').disabled=!DB.ready;
+ $('buy-q').placeholder=DB.ready?'輸入物品名稱或 ID，點選加入':bookError||'正在載入物品…';
+ if(!DB.ready){showDirect();return}
+ return refreshQuotes(ST.direct.filter(p=>{const q=quoteBook.get(p.id);return !q||q.error||q.partial||Date.now()-q.at>120000}).map(p=>p.id));
 }
-let shopToken = 0;
-async function renderShopping() {
-  updateCount();
-  const box = $('plans-content');
-  if (!ST.plans.length) { box.innerHTML = '<div class="empty">目前沒有生產計畫。到「生產規劃」選商品並按「加入採購清單」。<br><br><button class="btn primary" id="go-plan">前往生產規劃 →</button></div>'; return; }
-  if (!DB.ready) { box.innerHTML = '<div class="empty">資料庫載入中…</div>'; return; }
-  const ids = ST.plans.flatMap(p => [p.id, ...closure([p.id])]);
-  if (ids.some(x => (!P[x] || !H[x]) && DB.marketable.has(+x)) || priceTarget !== CFG.target) { box.innerHTML = '<div class="empty">抓取清單材料的即時行情中…</div>'; const tok = ++shopToken; try { await fetchPrices(ids, { label: '清單行情' }); } catch { } if (tok !== shopToken || ST.tab !== 'shopping') return; }
-  const memo = new Map();
-  const evals = ST.plans.map(p => ({ p, r: DB.recipes[p.id] ? evalItem(p.id, memo) : null }));
-  const { crafts, leaves } = expandPlans();
-  const payOf = l => l.src === 'mkt' && l.bp ? l.bp.total * (1 + CFG.buyTax / 100) : (l.unit || 0) * l.qty;   // 市場整組購買＋買入稅   // 市場要整組買，付的是整組金額
-  const totalBuy = leaves.reduce((a, l) => a + (l.unit != null && !SELF(l.src) && l.src !== 'scrip' ? payOf(l) : 0), 0);
-  const scripVal = leaves.reduce((a, l) => a + (l.src === 'scrip' && l.unit ? l.unit * l.qty : 0), 0);
-  const scripNeed = {}; leaves.forEach(l => { if (l.src === 'scrip' && l.sc) scripNeed[l.sc.k] = (scripNeed[l.sc.k] || 0) + Math.ceil(l.sc.amt * l.qty); });
-  const revenue = evals.reduce((a, { p, r }) => a + (r && r.price ? r.price * p.qty * (1 - CFG.tax / 100) : 0), 0);
-  const gatherVal = leaves.reduce((a, l) => a + (SELF(l.src) && l.unit ? l.unit * l.qty : 0), 0);
-  const groups = { mkt: [], npc: [], scrip: [], custom: [], venture: [], gather: [], none: [] };
-  leaves.forEach(l => (groups[l.src] || groups.none).push(l));
-  const nm = id => esc(DB.names[id] || '#' + id);
-  // 已備妥的勾選只保留清單裡還有的材料
-  const live = new Set(leaves.map(l => String(l.id))); for (const k in ST.done) if (!live.has(k)) delete ST.done[k];
-  const nDone = leaves.filter(l => ST.done[l.id]).length;
-  const tick = l => `<input type="checkbox" class="chk" data-done="${l.id}" ${ST.done[l.id] ? 'checked' : ''} aria-label="已備妥 ${nm(l.id)}">`;
-  const trOpen = l => `<tr class="${ST.done[l.id] ? 'isdone' : ''}">`;
-  const section = (key, title, cols) => groups[key].length ? `<h3 class="rowtitle">${title}（${groups[key].length} 種）</h3><div class="table-wrap" style="margin-bottom:18px;max-height:none"><table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${groups[key].sort((a, b) => (DB.names[a.id] || '').localeCompare(DB.names[b.id] || '', 'zh-Hant')).map(l => rowFor(key, l)).join('')}</tbody></table></div>` : '';
-  const rowFor = (key, l) => key === 'mkt' ? `${trOpen(l)}<td>${tick(l)}<strong>${nm(l.id)}</strong></td><td class="num">${fmt(l.qty)}</td><td class="num">${fmt(l.unit)}</td><td class="num">${fmt(payOf(l))}${l.bp && l.bp.surplus ? `<small>多買 ${fmt(l.bp.surplus)} 個</small>` : ''}</td><td>${l.bp ? `${l.bp.worlds.length} 台伺服器・${l.bp.take.length} 筆掛單・${fmt(l.bp.take[0].p)}～${fmt(l.bp.take[l.bp.take.length - 1].p)} G<small>${esc(l.bp.worlds.map(wName).join('、'))}</small>` + (l.bp.short ? `<small class="negative">掛單不足 ${fmt(l.bp.short)} 個，已用均價估算</small>` : '') : esc(marketWorld(l.id) || '—')}</td></tr>`
-    : key === 'venture' ? `${trOpen(l)}<td>${tick(l)}<strong>${nm(l.id)}</strong></td><td class="num">${fmt(l.qty)}</td><td>${l.vi ? `${VEN_CAT[l.vi.cat] || ''}委託 Lv${l.vi.lvl}` : '—'}</td><td class="num">${l.vi ? l.vi.qty : '—'}</td><td class="num">${l.vi ? Math.ceil(l.qty / l.vi.qty) * l.vi.cost : '—'}</td></tr>`
-    : key === 'scrip' ? `${trOpen(l)}<td>${tick(l)}<strong>${nm(l.id)}</strong></td><td class="num">${fmt(l.qty)}</td><td>${l.sc ? CURS[l.sc.k] + (l.sc.rank ? `<small>需軍階 ${l.sc.rank}</small>` : '') : '—'}</td><td class="num">${l.sc ? fmtN(l.sc.amt) : '—'}</td><td class="num">${l.sc ? fmt(Math.ceil(l.sc.amt * l.qty)) : '—'}</td><td class="num">${fmt(l.unit * l.qty)}</td></tr>`
-    : key === 'custom' ? `${trOpen(l)}<td>${tick(l)}<strong>${nm(l.id)}</strong></td><td class="num">${fmt(l.qty)}</td><td class="num">${fmt(l.unit)}</td><td class="num">${fmt(l.unit * l.qty)}</td></tr>`
-    : key === 'npc' ? `${trOpen(l)}<td>${tick(l)}<strong>${nm(l.id)}</strong></td><td class="num">${fmt(l.qty)}</td><td class="num">${fmt(l.unit)}</td><td class="num">${fmt(l.unit * l.qty)}</td></tr>`
-    : key === 'gather' ? `${trOpen(l)}<td>${tick(l)}<strong>${nm(l.id)}</strong></td><td class="num">${fmt(l.qty)}</td><td>${l.gi ? l.gi.jobs.map(j => GJOB[j]).join(' / ') + ' Lv' + l.gi.lvl : '—'}</td><td class="num">${fmt(marketMat(l.id))}</td></tr>`
-    : `${trOpen(l)}<td>${tick(l)}<strong>${nm(l.id)}</strong></td><td class="num">${fmt(l.qty)}</td><td><span class="tag warn">四種來源都沒有價格</span></td></tr>`;
-  box.innerHTML = `<div class="overview">
-     <div class="stat"><div class="label">計畫品項</div><div class="num">${ST.plans.length}</div><div class="hint">合計 ${ST.plans.reduce((a, p) => a + p.qty, 0)} 件成品${leaves.length ? `・材料已備妥 <span id="done-cnt">${nDone}</span> / ${leaves.length}` : ''}</div></div>
-     <div class="stat"><div class="label">需購買金額</div><div class="num">${fmt(totalBuy)} G</div><div class="hint">市場 + NPC${scripVal ? `；工票 ${Object.entries(scripNeed).map(([k, n]) => `${CURS[k]} ${fmt(n)} 張`).join('、')}（折 ${fmt(scripVal)} G）` : ''}${gatherVal ? `；自採估值 ${fmt(gatherVal)} G` : ''}</div></div>
-     <div class="stat"><div class="label">預估稅後收入</div><div class="num">${fmt(revenue)} G</div><div class="hint">全部以售價賣出</div></div>
-     <div class="stat"><div class="label">理論淨利</div><div class="num ${revenue - totalBuy - gatherVal - scripVal > 0 ? 'positive' : 'negative'}">${fmt(revenue - totalBuy - gatherVal - scripVal)} G</div><div class="hint">收入 − 購買 − 工票折算 − 自採估值</div></div></div>
-   <h3 class="rowtitle">生產佇列</h3><div class="table-wrap" style="margin-bottom:18px;max-height:none"><table><thead><tr><th>商品</th><th class="num">件數</th><th class="num">每件淨利</th><th class="num">售價</th><th>操作</th></tr></thead><tbody>
-   ${evals.map(({ p, r }, i) => `<tr><td><strong>${nm(p.id)}</strong>${r ? `<small>${JOBS[r.rec.job]} Lv${r.rec.lvl}</small>` : ''}</td><td class="num"><input class="input" type="number" min="1" max="9999" value="${p.qty}" data-qty="${i}" style="width:84px;height:30px"></td><td class="num ${r && r.profit > 0 ? 'positive' : 'negative'}">${r && r.profit != null ? sgn(r.profit) + fmt(r.profit) : '—'}</td><td class="num">${fmt(r && r.price)}</td><td><button class="btn small" data-open="${p.id}">規劃</button> <button class="btn small" data-rm="${i}">移除</button></td></tr>`).join('')}
-   </tbody></table></div>
-   ${crafts.filter(c => !c.top).length ? `<h3 class="rowtitle">需先自製的中間材</h3><div class="table-wrap" style="margin-bottom:18px;max-height:none"><table><thead><tr><th>中間材</th><th class="num">需要</th><th class="num">製作次數</th><th>職業</th></tr></thead><tbody>${crafts.filter(c => !c.top).map(c => `<tr><td><strong>${nm(c.id)}</strong></td><td class="num">${fmt(c.need)}</td><td class="num">${c.times}</td><td>${JOBS[c.rec.job]} Lv${c.rec.lvl}</td></tr>`).join('')}</tbody></table></div>` : ''}
-   ${routeHTML(groups.mkt)}
-   ${section('mkt', '市場板購買', ['材料', '數量', '平均單價', '需付（整組）', '掛單（詳見上方購買路線）'])}
-   ${section('npc', 'NPC 商店購買', ['材料', '數量', '單價', '小計'])}
-   ${section('custom', '自填成本（已有或另外取得）', ['材料', '數量', '自填單價', '小計'])}
-   ${section('scrip', '工票／軍票兌換', ['材料', '數量', '貨幣', '每個張數', '合計張數', '折算 G'])}
-   ${section('venture', '派雇員採集', ['材料', '數量', '委託', '每趟數量', '需探險幣'])}
-   ${section('gather', '自行採集', ['材料', '數量', '採集職業', '市價參考'])}
-   ${section('none', '缺價材料', ['材料', '數量', '備註'])}
-   <p class="subtle">市場價依掃描當下的掛單深度試算：由便宜到貴整組購買，略過極端值與過期掛單；實際購買前掛單可能已變動。買好或採好的材料可以打勾，勾選會記在這個瀏覽器。</p>`;
+$('refresh-quotes').onclick=()=>refreshQuotes(ST.direct.map(p=>p.id));
+$('buy-tabs').onclick=e=>{const b=e.target.closest('[data-view]');if(b){buyView=b.dataset.view;showDirect()}};
+$('buy-sort').onchange=showDirect;
+$('direct-list').addEventListener('toggle',e=>{
+ if(!e.target.matches('details.quote'))return;
+ const card=e.target.closest('[data-direct]');if(!card)return;
+ const id=+card.dataset.direct;
+ if(e.target.open)quoteOpen.add(id);else quoteOpen.delete(id);
+},true);
+$('direct-list').onchange=e=>{
+ const p=ST.direct.find(x=>x.id===+e.target.closest('[data-direct]')?.dataset.direct);
+ if(p){p.done=e.target.checked;save();showDirect()}
+};
+$('direct-list').onclick=e=>{
+ if(e.target.id==='buy-start'){buyView='all';showDirect();$('buy-q').focus();return}
+ const id=+e.target.closest('[data-direct]')?.dataset.direct;
+ if(e.target.closest('.quote-foot')&&!e.target.closest('button,input,label')){
+  const d=e.target.closest('[data-direct]').querySelector('details');d.open=!d.open;return
+ }
+ if(e.target.closest('[data-refresh]'))refreshQuotes([id]);
+ if(e.target.closest('[data-drop]')){ST.direct=ST.direct.filter(x=>x.id!==id);quoteOpen.delete(id);save();showDirect()}
+};
+$('clear-list').onclick=()=>{if(confirm('要清空所有採購比價卡片嗎？')){ST.direct=[];quoteOpen.clear();buyView='all';save();showDirect()}};
+function quoteExport(){
+ return [['物品','最低單價 G','伺服器','品質','掛單件數','整組未稅 G','狀態','查詢時間','行情狀態'],...visibleBuys().map(p=>{
+  const q=quoteBook.get(p.id),x=q?.hits?.[0];
+  return [DB.names[p.id]||p.id,x?.pricePerUnit??'',x?worldLabel(x):'',x?(x.hq?'HQ':'NQ'):'',x?.quantity??'',x?x.pricePerUnit*x.quantity:'',p.done?'已購買':'待採購',q?.at?new Date(q.at).toLocaleString('zh-TW'):'',q?.busy?'更新中':q?.error?'查價失敗':q?.partial?'部分報價':x?'已查價':'無掛單'];
+ })];
 }
-$('plans-content').addEventListener('click', e => {
-  if (e.target.id === 'go-plan') return go('planner');
-  const rm = e.target.closest('[data-rm]'); if (rm) { ST.plans.splice(+rm.dataset.rm, 1); save(); renderShopping(); return; }
-  const op = e.target.closest('[data-open]'); if (op) { selectItem(+op.dataset.open); go('planner'); }
-});
-$('plans-content').addEventListener('change', e => {
-  const dn = e.target.closest('[data-done]');
-  if (dn) { if (dn.checked) ST.done[dn.dataset.done] = 1; else delete ST.done[dn.dataset.done]; save(); dn.closest('tr').classList.toggle('isdone', dn.checked); const c = $('done-cnt'); if (c) c.textContent = Object.keys(ST.done).length; return; }
-  const q = e.target.closest('[data-qty]'); if (!q) return;
-  ST.plans[+q.dataset.qty].qty = Math.min(9999, Math.max(1, Math.floor(+q.value) || 1)); save(); renderShopping();
-});
-$('clear-list').addEventListener('click', () => { if (!ST.plans.length || !confirm('確定清空全部生產計畫？')) return; ST.plans = []; ST.done = {}; save(); renderShopping(); toast('已清空清單'); });
-function listText() {
-  if (!ST.plans.length) return '目前沒有生產計畫';
-  const { crafts, leaves } = expandPlans(); const nm = id => DB.names[id] || '#' + id;
-  const L = [`CraftWise 生產清單（${CFG.target}）`, '', '【成品】', ...ST.plans.map(p => `${nm(p.id)} × ${p.qty}`)];
-  const mid = crafts.filter(c => !c.top); if (mid.length) L.push('', '【先自製】', ...mid.map(c => `${nm(c.id)} × ${c.need}（${JOBS[c.rec.job]} 製作 ${c.times} 次）`));
-  for (const [k, t] of [['mkt', '市場購買'], ['npc', 'NPC 購買'], ['scrip', '工票／軍票兌換'], ['custom', '自填成本'], ['venture', '派雇員'], ['gather', '自行採集']]) {
-    const g = leaves.filter(l => l.src === k); if (!g.length) continue;
-    L.push('', `【${t}】`, ...g.map(l => `${nm(l.id)} × ${l.qty}` + (k === 'mkt' ? `（均 ${fmt(l.unit)} G${l.bp ? '・' + l.bp.take.map(t => wName(t.w) + ' ' + t.q + '×' + fmt(t.p)).join('、') : marketWorld(l.id) ? '・' + marketWorld(l.id) : ''}）` : k === 'venture' ? (l.vi ? `（${VEN_CAT[l.vi.cat] || ''}委託 ${Math.ceil(l.qty / l.vi.qty)} 趟）` : '') : k === 'scrip' ? (l.sc ? `（${CURS[l.sc.k]} ${fmt(Math.ceil(l.sc.amt * l.qty))} 張）` : '') : k === 'npc' ? `（${fmt(l.unit)} G）` : l.gi ? `（${l.gi.jobs.map(j => GJOB[j]).join('/')}）` : '')));
-  }
-  return L.join('\n');
+$('copy-list').onclick=()=>copyText(quoteExport().map(r=>r.join(' · ')).join('\n'),'已複製比價清單');
+$('csv-list').onclick=()=>download(toCSV(quoteExport()),'text/csv;charset=utf-8','CraftWise-採購比價.csv');
+function findBuy(){
+ const q=norm($('buy-q').value),box=$('buy-hits');
+ if(!q||!DB.ready){box.classList.add('hidden');return []}
+ const hits=[];
+ for(const id of DB.marketable){
+  if(!DB.names[id])continue;
+  const n=norm(DB.names[id]);
+  if(String(id)===q||n.includes(q))hits.push({id,rank:String(id)===q?0:n===q?1:n.startsWith(q)?2:3,len:n.length});
+ }
+ hits.sort((a,b)=>a.rank-b.rank||a.len-b.len);
+ box.innerHTML=hits.slice(0,60).map(x=>`<button data-buy="${x.id}">${esc(DB.names[x.id])}<small>#${x.id} · 加入</small></button>`).join('')+(hits.length>60?'<div>請輸入更多字縮小範圍</div>':hits.length?'':'<div class="empty">查無可交易物品</div>');
+ box.classList.remove('hidden');return hits;
 }
-$('copy-list').addEventListener('click', () => copyText(listText(), '已複製清單'));
-$('csv-list').addEventListener('click', () => {
-  if (!ST.plans.length) return toast('清單是空的');
-  const { crafts, leaves } = expandPlans(); const nm = id => DB.names[id] || '#' + id;
-  const rows = [['類型', '物品ID', '物品', '數量', '來源', '單價', '小計', '備註']];
-  ST.plans.forEach(p => rows.push(['成品', p.id, nm(p.id), p.qty, '製作', '', '', '']));
-  crafts.filter(c => !c.top).forEach(c => rows.push(['中間材', c.id, nm(c.id), c.need, '自製', '', '', `${JOBS[c.rec.job]} ${c.times} 次`]));
-  leaves.forEach(l => rows.push(['材料', l.id, nm(l.id), l.qty, SRC[l.src] || '缺價', l.unit != null ? Math.round(l.unit) : '', l.unit != null ? Math.round(l.unit * l.qty) : '', l.src === 'mkt' ? (l.bp ? l.bp.take.map(t => wName(t.w) + ' ' + t.q + '×' + Math.round(t.p)).join('；') : marketWorld(l.id)) : l.src === 'scrip' && l.sc ? `${CURS[l.sc.k]} ${Math.ceil(l.sc.amt * l.qty)} 張` : l.src === 'venture' && l.vi ? `${VEN_CAT[l.vi.cat] || ''}委託 ${Math.ceil(l.qty / l.vi.qty)} 趟` : l.gi ? l.gi.jobs.map(j => GJOB[j]).join('/') : '']));
-  download(toCSV(rows), 'text/csv;charset=utf-8', 'craftwise_採購清單.csv'); toast('CSV 已匯出');
-});
+$('buy-q').oninput=findBuy;
+$('buy-q').onfocus=findBuy;
+$('buy-q').onkeydown=e=>{if(e.isComposing||e.keyCode===229)return;if(e.key==='Enter'){e.preventDefault();addDirect(findBuy()[0]?.id)}if(e.key==='Escape')$('buy-hits').classList.add('hidden')};
+$('buy-hits').onclick=e=>addDirect(+e.target.closest('[data-buy]')?.dataset.buy);
+$('buy-add').onclick=()=>{const hits=findBuy();if(hits.length===1||hits[0]?.rank<=1)addDirect(hits[0].id);else $('buy-q').focus()};
+function cheapestRaw(listings){
+ return listings.filter(x=>x.pricePerUnit>0&&x.quantity>0&&!EXCL.has(+x.worldID))
+ .sort((a,b)=>a.pricePerUnit-b.pricePerUnit||a.quantity-b.quantity).slice(0,10);
+}
 
 /* ================= 設定：類別與個別材料來源 ================= */
 const SRC_OPTS = [['', '自動（最低）'], ['mkt', '市場'], ['npc', 'NPC'], ['scrip', '工票'], ['venture', '雇員'], ['gather', '自採'], ['craft', '自製']];
@@ -2588,7 +2896,7 @@ function tradeAvg(id, q = 'nqpref') {
   let list = q === 'nq' ? nq : q === 'hq' ? e.filter(x => x.hq) : q === 'all' ? e : (nq.length >= 4 ? nq : e);
   if (!list.length) return null;
   if (q === 'all') {   // NQ、HQ 價差大，各自剔除極端值後再合併
-    const f = l => { const rs = robustStats(l.map(x => x.p)); return rs && rs.lo != null ? l.filter(x => x.p >= rs.lo && x.p <= rs.hi) : l; };
+    const f = l => { const rs = robustStats(l.map(x => x.p)); return rs && rs.dropped ? l.filter(x => x.p >= rs.lo && x.p <= rs.hi) : l; };
     list = [...f(list.filter(x => !x.hq)), ...f(list.filter(x => x.hq))];
   } else {
     const rs = robustStats(list.map(x => x.p));
@@ -2603,25 +2911,25 @@ function tradeAvg(id, q = 'nqpref') {
   if (pick) pick.avg14 = d14 ? d14.avg : null;
   return pick;
 }
-/* 從已掃描的配方找出每種雇員材料「做成成品後每個值多少」。
-   加工倍率 = 成品稅後收入 ÷ 所有材料的市值（自採／雇員材料以市價計）；這個材料做成成品後每個值 = 自己的市值 × 加工倍率。
-   也就是把加工增值依市值比例分攤給每種材料，不會把整個成品的利潤都算在單一材料上。 */
+/* 將一趟雇員材料投入單一配方，先扣除其他材料的成本。 */
 function ventureUses() {
-  const best = new Map(), tax = 1 - CFG.tax / 100;
-  for (const r of ST.rows) {
-    if (!(r.price > 0) || r.missing) continue;
-    const rev = r.price * tax * r.rec.yields;
-    const mv = y => SELF(y.src) ? (y.gv || 0) : (y.unit || 0);
-    const tot = r.ings.reduce((a, y) => a + mv(y) * y.amount, 0);
-    if (!(tot > 0)) continue;
-    const mult = rev / tot;
-    for (const x of r.ings) {
-      if (!ventInfo(x.id) || !(x.amount > 0)) continue;
-      const ta = tradeAvg(x.id);
-      const base = (ta && ta.avg) || (x.mi && x.mi.value) || mv(x); if (!(base > 0)) continue;
-      const perX = base * mult;
+  const best=new Map(),tax=1-CFG.tax/100;
+  for(const r of ST.rows){
+    if(!(r.price>0)||r.missing||r.customCost!=null)continue;
+    const rev=r.price*tax*r.rec.yields;
+    for(const x of r.ings){
+      if(!ventInfo(x.id)||!(x.amount>0))continue;
+      let other=0;
+      for(const y of r.ings){
+        if(y===x)continue;
+        const cost=SELF(y.src)?y.mi?.value*tax:y.unit;
+        if(!Number.isFinite(cost)){other=Infinity;break}
+        other+=cost*y.amount;
+      }
+      const perX=(rev-other)/x.amount;
+      if(!(perX>0))continue;
       // 每種材料保留所有用得到它的成品，之後依「一趟的量 + 成品銷量」挑出實際最賺的那一個
-      (best.get(x.id) || best.set(x.id, []).get(x.id)).push({ pid: r.id, perX, mult, vel: r.vel || 0, amount: x.amount, yields: r.rec.yields });
+      (best.get(x.id) || best.set(x.id, []).get(x.id)).push({ pid: r.id, perX, vel: r.vel || 0, amount: x.amount, yields: r.rec.yields });
     }
   }
   return best;
@@ -2649,11 +2957,11 @@ function venRows() {
     const id = +k, vi = ventInfo(id), name = DB.names[k];
     if (!vi) continue;                          // 雇員等級／獲得力不夠，派不了
     if (!name || !DB.marketable.has(id)) continue;
-    if (V.cat !== 'all' && String(vi.cat) !== String(V.cat)) continue;
+
     if (V.noCrys && id >= 2 && id <= 19) continue;
     if (q && !name.toLowerCase().includes(q)) continue;
     const s = sellInfo(id, 'nq') || {};
-    const ta = tradeAvg(id);                     // 只用實際成交的數量加權均價；沒有近期成交就不列入
+    const ta = tradeAvg(id,'nq');                     // 只用實際成交的數量加權均價；沒有近期成交就不列入
     const price = ta ? ta.avg : null, vel = s.vel;
     if (!(price > 0) || (vel || 0) < V.minVel) continue;
     const vq = vi.qty;                            // 依鑑別力（狩獵為物品等級）達到的數量階
@@ -2661,20 +2969,39 @@ function venRows() {
     const trip = vq * price * tax - vcost;
     const clear = vel > 0 ? vq / vel : null;
     const cands = uses.get(id), u = pickUse(cands, vq, price, tax, vcost);
-    const craft = !!(u && u.trip > trip * 1.05 && u.trip - trip >= 1);   // 依銷量算過後仍明顯比直接賣好，才建議製作
+    const craft = !!(u && u.trip > 0 && u.trip > trip * 1.05 && u.trip - trip >= 1);   // 依銷量算過後仍明顯比直接賣好，才建議製作
     if (V.craftOnly && !craft) continue;
     out.push({ id, name, vi, vq, price, vel, trip, clear, u, craft, cands: cands ? cands.length : 0, trend: trendFor(id, 'nq'), st: s.st, ta,
-      bal: clear != null ? trip / Math.max(1, clear) : 0, best: craft ? u.trip : trip });
+      bal: 0, best: craft ? u.trip : trip });
   }
   return out;
 }
+if(!Number.isFinite(ST.ven.share)||ST.ven.share<10||ST.ven.share>90)ST.ven.share=30;
+function venWeights(){
+ $('ven-weight').value=ST.ven.share;
+ $('ven-label').textContent='日銷量 '+ST.ven.share+'% · NQ 成交單價 '+(100-ST.ven.share)+'%';
+}
+$('ven-weight').oninput=e=>{ST.ven.share=+e.target.value;venWeights()};
+$('ven-weight').onchange=()=>{ST.ven.sort='bal';ST.ven.desc=true;save();renderVenture()};
+$('ven-default').onclick=()=>{ST.ven.share=30;$('ven-weight').onchange()};
+function bestVentures(rows){
+ const cards=[];
+ for(const [cat,label] of Object.entries(VEN_CAT)){
+  const group=rows.filter(x=>String(x.vi.cat)===cat&&x.trip>0&&x.vel>0);
+  demandScores(group,'price',ST.ven.share/100,'catScore');
+  const best=group.sort((a,b)=>b.catScore-a.catScore||b.trip-a.trip)[0];
+  cards.push(`<button class="pick" data-vtop="${cat}" ${best?'':'disabled'}><span>${label}推薦</span><strong>${best?esc(best.name):'無合適委託'}</strong><small>${best?fmt1(best.vel)+' 件／日 · '+fmt(best.price)+' G／件<br>直接賣淨利 '+fmt(best.trip)+' G／趟':'請檢查條件或行情'}</small></button>`);
+ }
+ $('ven-best').innerHTML='<p class="subtle">各類首選 · 依上方權重計算，點選查看該類排行</p><div class="vchoices">'+cards.join('')+'</div>';
+}
+$('ven-best').onclick=e=>{const b=e.target.closest('[data-vtop]');if(!b)return;Object.assign(ST.ven,{cat:b.dataset.vtop,sort:'bal',desc:true});save();renderVenture()};
 let venToken = 0;
 async function renderVenture() {
-  const V = ST.ven; updateSummary();
+  const V = ST.ven; venWeights();updateSummary();
   [...$('ven-cat').children].forEach(b => b.classList.toggle('on', b.dataset.vc === String(V.cat)));
   $('ven-sort').value = V.sort; $('ven-minvel').value = V.minVel; $('ven-horizon').value = V.horizon; $('ven-nocrys').checked = V.noCrys; $('ven-craftonly').checked = V.craftOnly;
   for (const [id, k] of [['ven-lvl', 'retLv'], ['ven-g', 'retG'], ['ven-p', 'retP'], ['ven-i', 'retI']]) if (document.activeElement !== $(id)) $(id).value = CFG[k];
-  const body = $('ven-body');
+  const body = $('ven-body'); $('ven-best').innerHTML='';
   if (!DB.ready) { body.innerHTML = '<div class="empty">資料庫載入中…</div>'; return; }
   const tok = ++venToken;
   const ids = Object.keys(DB.vent).map(Number).filter(id => DB.marketable.has(id) && DB.names[id]);
@@ -2683,7 +3010,10 @@ async function renderVenture() {
     try { await fetchPrices(ids, { label: '雇員材料' }); } catch { }
     if (tok !== venToken) return;
   }
-  let rows = venRows();
+  const pool=venRows();
+  bestVentures(pool);
+  let rows=pool.filter(x=>V.cat==='all'||String(x.vi.cat)===String(V.cat));
+  demandScores(rows.filter(x=>x.vel>0&&x.trip>0),'price',ST.ven.share/100,'bal');
   const k = V.sort, desc = V.desc !== false;
   rows = sortRows(rows, k, desc);
   markHead(document.querySelector('#ven-list .vhead'), k, desc);
@@ -2700,8 +3030,8 @@ async function renderVenture() {
      <div class="nm">${starBtn(r.id)}<span class="rk">#${i + 1}</span><b style="display:inline">${esc(r.name)}</b><small>${esc(DB.catNames[DB.cat[r.id]] || '')}・近 ${r.ta.win} 天 ${r.ta.n} 筆／${fmt(r.ta.units)} 件成交${trendTag(r.trend)}</small></div>
      <div data-l="委託"><span class="tag venture">${VEN_CAT[r.vi.cat] || '委託'} Lv${r.vi.lvl}</span></div>
      <div class="num" data-l="每趟" title="${r.vi.next ? `下一階 ${r.vi.next.q} 個需要${r.vi.hunt ? '平均物品等級' : '鑑別力'} ${fmt(r.vi.next.v)}` : '已達最高數量階'}"><span class="val">${r.vq}</span><small>${r.vi.next ? `第 ${r.vi.tier}/${r.vi.tiers} 階・下階需 ${fmt(r.vi.next.v)}` : '最高階'}${r.vi.cost > 1 ? `・${r.vi.cost} 張幣` : ''}</small></div>
-     <div class="num" data-l="成交均價" title="依成交數量加權的實際成交均價（已剔除極端成交）${r.st ? `｜每筆平均 ${fmt(r.st.avg)} G` : ''}"><span class="val">${fmt(r.price)}</span><small>G${r.ta.avg14 && r.ta.avg14 > r.price * 1.05 ? `・14 天 ${fmt(r.ta.avg14)}` : ''}</small></div>
-     <div class="num" data-l="每趟直接賣"><div class="profit positive">${fmt(r.trip)}</div><small>G／趟</small></div>
+     <div class="num" data-l="成交均價" title="依成交數量加權的實際成交均價（已剔除極端成交）${r.st ? `｜每件均價 ${fmt(r.st.avg)} G` : ''}"><span class="val">${fmt(r.price)}</span><small>G${r.ta.avg14 && r.ta.avg14 > r.price * 1.05 ? `・14 天 ${fmt(r.ta.avg14)}` : ''}</small></div>
+     <div class="num" data-l="每趟直接賣"><div class="profit ${r.trip>0?'positive':'negative'}">${fmt(r.trip)}</div><small>G／趟 · 評分 ${fmt1(r.bal)}</small></div>
      <div class="num" data-l="每日售出"><span class="val">${fmt1(r.vel)}</span><small>件／日</small></div>
      <div class="num" data-l="清倉天數"><span class="val ${r.clear > 3 ? 'negative' : r.clear <= 1 ? 'positive' : ''}">${r.clear != null ? fmt1(r.clear) : '—'}</span><small>天／趟</small></div>
      <div class="best" data-l="最佳用途">${bestHTML}</div>
@@ -2931,7 +3261,7 @@ function updateSummary() {
   const jobs = CFG.jobs.length === 8 ? '全部 8 職業' : CFG.jobs.length ? CFG.jobs.map(j => JOBS[j]).join('、') : '未選職業';
   $('scan-sum').textContent = `${CFG.isDC ? CFG.target + '（全服）' : CFG.target} · ${jobs} · Lv≤${CFG.cLvl} · 材料：${srcs}${CFG.robust ? ' · 剔除極端值' : ''}`;
   // 篩選數量：和預設不同的項目
-  let n = 0;
+  let n = CFG.sort==='steady'?1:0;
   if ($('cat').value) n++; if (CFG.maxCost > 0) n++; if (CFG.kind !== 'all') n++;
   for (const k of ['worthCraft', 'noGatherOnly', 'favOnly']) if (CFG[k]) n++;
   for (const k of ['onlyProfit', 'hideMissing', 'hideStale']) if (!CFG[k]) n++;
@@ -2943,6 +3273,7 @@ function updateSummary() {
   $('venf-cnt').textContent = v || '';
 }
 $('filt-reset').addEventListener('click', () => {
+  if(CFG.sort==='steady'){CFG.sort='rec';CFG.desc=true}CFG.profitShare=65;
   Object.assign(CFG, { kind: 'all', onlyProfit: true, hideMissing: true, hideStale: true, worthCraft: false, noGatherOnly: false, favOnly: false, maxCost: 0, wv: DEF.wv, wa: DEF.wa, wc: DEF.wc, riskAdj: true });
   $('cat').value = ''; $('search').value = ''; syncShipBtn(); syncInputs(); save(); recompute(); toast('篩選已重設');
 });
@@ -2950,7 +3281,7 @@ $('filt-reset').addEventListener('click', () => {
 /* ================= 匯出入與其他 ================= */
 function toCSV(rows) { return '﻿' + rows.map(r => r.map(x => '"' + String(x ?? '').replaceAll('"', '""') + '"').join(',')).join('\r\n'); }
 function download(content, type, name) { const u = URL.createObjectURL(new Blob([content], { type })), a = document.createElement('a'); a.href = u; a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 1000); }
-$('download-json').addEventListener('click', () => download(JSON.stringify({ version: 2, plans: ST.plans, ov: ST.ov, fav: ST.fav, catRule: CFG.catRule }, null, 2), 'application/json', 'craftwise_plan.json'));
+$('download-json').addEventListener('click', () => download(JSON.stringify({ version: 2, plans: [], direct: ST.direct, ov: ST.ov, fav: ST.fav, catRule: CFG.catRule }, null, 2), 'application/json', 'craftwise_plan.json'));
 $('upload-json').addEventListener('change', async e => {
   const f = e.target.files && e.target.files[0]; if (!f) return;
   try {
@@ -2958,7 +3289,11 @@ $('upload-json').addEventListener('change', async e => {
     const okPlan = p => p && Number.isInteger(p.id) && Number.isInteger(p.qty) && p.qty >= 1 && p.qty <= 99999;
     if (d.version !== 2 || !Array.isArray(d.plans) || d.plans.length > 300 || !d.plans.every(okPlan)) throw new Error();
     const ov = {}; if (d.ov && typeof d.ov === 'object') for (const k in d.ov) if (SRC[d.ov[k]] && /^\d+$/.test(k)) ov[k] = d.ov[k];
-    ST.plans = d.plans.map(p => ({ id: p.id, qty: p.qty })); ST.ov = ov; if (d.catRule && typeof d.catRule === 'object') { CFG.catRule = {}; for (const k in d.catRule) if (SRC[d.catRule[k]] && /^\d+$/.test(k)) CFG.catRule[k] = d.catRule[k]; }
+    if(d.direct!=null){
+      if(!Array.isArray(d.direct)||!d.direct.every(x=>okPlan(x)&&x.id>0))throw Error();
+      ST.direct=Array.from(new Map(d.direct.map(x=>[x.id,{id:x.id,qty:1,done:!!x.done}])).values());
+    }
+    buyView="all"; ST.ov = ov; if (d.catRule && typeof d.catRule === 'object') { CFG.catRule = {}; for (const k in d.catRule) if (SRC[d.catRule[k]] && /^\d+$/.test(k)) CFG.catRule[k] = d.catRule[k]; }
     if (Array.isArray(d.fav)) { ST.fav = d.fav.filter(Number.isInteger).slice(0, 1000); $('fav-cnt').textContent = ST.fav.length; }
     save(); toast('匯入成功'); go('shopping');
   } catch { toast('無法匯入：請確認檔案格式'); }
@@ -2969,19 +3304,18 @@ $('reset-all').addEventListener('click', async () => { if (!confirm('確定清�
 
 const TITLES = {
   book: ['配方圖鑑','點名稱看材料，點「規劃」算成本。收錄有繁中名稱的八職配方，部隊工房除外。'],
-  ranking: ['現在製作什麼最值得？', '選伺服器和職業，開始掃描後點商品看成本。'],
-  planner: ['生產規劃工作台', '展開完整材料樹，比較每種材料的各種取得方式，評估真正能實現的利潤。'],
+  ranking: ['生產商機總覽', '選伺服器和職業，開始掃描後點商品看成本。'],
+  planner: ['生產規劃', '選好成品與數量，比較單賣和加工收益，再把要買的材料加入清單。'],
   favorites: ['我的收藏', '成品和材料都能收藏：直接看今天的成交均價，成品另外列出成本與利潤，一鍵加入採購清單。'],
   venture: ['雇員委託收益', '派雇員帶回什麼最賺：直接賣的每趟收益、清倉速度，以及做成哪個成品最划算。'],
   collect: ['收藏品換票', '票能換什麼最好賣，以及製作收藏品換巧手橙票／紫票的成本，找出每張票最便宜的做法。'],
-  shopping: ['材料採購與生產清單', '合併多個商品的材料需求，依市場（含跨服購買路線）、NPC、雇員、自採分開列出。'],
+  shopping: ['採購清單', '搜尋物品就能跨服比價。點卡片展開最低價前 10 筆掛單。'],
   settings: ['資料與說明', '資料來源、計算方式與本機資料管理。'],
   prefs: ['設定', '市場稅率、工票／軍票價值，以及批量指定材料一律用市場、NPC、工票、自採或自製。'],
 };
 function go(tab) {
   if (!TITLES[tab]) tab = 'ranking';
   ST.tab = tab;
-  $('extras').open = !!$('extras').querySelector('[data-tab="'+tab+'"]');
   if(tab==='book') renderBook();
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('hidden', p.id !== tab));
   document.querySelectorAll('#nav button').forEach(b => { const on = b.dataset.tab === tab; b.classList.toggle('active', on); if (on) { b.setAttribute('aria-current', 'page'); b.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else b.removeAttribute('aria-current'); });
