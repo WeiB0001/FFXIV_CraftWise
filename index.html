@@ -489,6 +489,11 @@ body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fi
 #materials .tiny{line-height:1.7}
 [data-buy-copy]{max-width:100%;text-align:left;overflow-wrap:anywhere}
 @media(max-width:1120px){#materials .mat-row{grid-template-columns:repeat(5,1fr);gap:7px;font-size:13px}.mat-name{grid-column:1/4}.mat-actions{grid-row:1;grid-column:4/6;justify-content:end}.mat-row>span{text-align:left;overflow-wrap:anywhere}}
+#quality-dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:16px;padding:20px;max-width:94vw}
+#quality-dialog::backdrop{background:#030911ae}
+#quality-dialog .actions{margin-top:16px;flex-wrap:wrap}
+.desk-search #buy-quality{width:auto;min-width:82px}
+.quote-foot .quality-select{padding:4px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px;font-size:12px;cursor:pointer}
 </style></head><body>
 <div class="app"><aside class="side">
 <div class="brand"><div class="logo">✦</div><div><strong>CraftWise</strong><div class="tiny">FFXIV 繁中服生產收益</div></div></div>
@@ -508,7 +513,7 @@ body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fi
 <div class="side-foot"><span class="tiny" id="db-state">資料庫載入中…</span><button class="btn small" id="theme-toggle" title="切換深色／淺色">◐ 主題</button></div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">CRAFTWISE　/　2.9.1</div><h1 id="page-title">生產商機總覽</h1><p class="sub" id="page-sub">選伺服器和職業，開始掃描後點商品看成本。</p></div>
+<header class="top"><div><div class="eyebrow">CRAFTWISE　/　2.9.2</div><h1 id="page-title">生產商機總覽</h1><p class="sub" id="page-sub">選伺服器和職業，開始掃描後點商品看成本。</p></div>
 <div class="actions"><span class="badge" id="target-badge">陸行鳥（全服）</span><button class="btn" id="export-btn">↓ 匯出排行 CSV</button></div></header>
 
 <!-- ============ 排行榜 ============ -->
@@ -732,15 +737,18 @@ body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fi
 </section>
 
 <!-- ============ 採購清單 ============ -->
+<dialog id="quality-dialog" aria-labelledby="quality-title"><strong id="quality-title"></strong>
+<form method="dialog" class="actions"><button class="btn primary" value="all">不分品質</button><button class="btn" value="hq">HQ</button><button class="btn" value="nq">NQ</button><button class="btn" value="cancel">取消</button></form></dialog>
 <section id="shopping" class="page hidden">
  <div class="panel desk">
   <div class="desk-search">
    <div class="picker"><input type="search" class="input fsearch" id="buy-q" placeholder="搜尋物品名稱或 ID，點選加入" aria-label="搜尋可交易物品" autocomplete="off"><div class="suggest hidden" id="buy-hits"></div></div>
+   <select id="buy-quality" aria-label="加入採購的品質" class="input"><option value="all">不分品質</option><option value="hq">HQ</option><option value="nq">NQ</option></select>
    <button class="btn primary" id="buy-add">＋ 加入比價</button>
    <button class="btn" id="refresh-quotes">↻ 更新全部</button>
   </div>
   <div class="desk-tools">
-   <span class="subtle">點卡片看前 10 筆掛單</span><select class="input" id="buy-sort" aria-label="採購排序"><option value="spread">價差機會優先</option><option value="recent">最新加入</option><option value="world">依最低價伺服器</option><option value="price">單價低到高</option></select>
+   <span class="subtle">先選品質再加入，同物品會更新品質</span><select class="input" id="buy-sort" aria-label="採購排序"><option value="spread">價差機會優先</option><option value="recent">最新加入</option><option value="world">依最低價伺服器</option><option value="price">單價低到高</option></select>
   </div>
  <div class="flip-tools">
  <div class="controls"><label>轉賣市場　<select id="flip-world" class="input"></select></label><span class="tiny">選自己的掛板服可核對當前最低價</span></div>
@@ -2112,7 +2120,7 @@ $('mat-results').onclick=e=>{
  if(b.hasAttribute('data-mcopy'))copyText(DB.names[id]);
  if(b.hasAttribute('data-fav')){toggleFav(id);b.outerHTML=starBtn(id)}
  if(b.hasAttribute('data-mplan')){selectItem(id);go('planner')}
- if(b.hasAttribute('data-mbuy')){rememberItems([id]);toast('已加入採購清單')}
+ if(b.hasAttribute('data-mbuy')){chooseBuy([id])}
 };
 let matTimer;
 $('mat-find').oninput=()=>{clearTimeout(matTimer);matTimer=setTimeout(()=>drawMaterials(),100)};
@@ -2877,7 +2885,7 @@ $('fav-market').onclick=e=>{
  if(d.reloadId)return updateBoard(true,+d.reloadId);
  if(d.fav){toggleFav(+d.fav);renderFavorites();return}
  if(d.open){selectItem(+d.open);go('planner');return}
- if(d.addfav&&rememberItems([+d.addfav]))toast('已加入採購比價');
+ if(d.addfav)chooseBuy([+d.addfav]);
 };
 
 /* 收藏頁的特殊清單：⚓ 潛水艇／飛空艇素材、🆕 新版本物品。只列近期每日售出達門檻的，依每日售出由多到少排 */
@@ -2963,7 +2971,7 @@ async function renderFavorites() {
 $('fav-content').addEventListener('click', e => {
   const sb = e.target.closest('[data-fav]'); if (sb) { toggleFav(+sb.dataset.fav); renderFavorites(); return; }
   const hd = e.target.closest('#fav-head .sortable'); if (hd) { const k = hd.dataset.k; favSort.desc=favSort.key===k?!favSort.desc:k!=='cost';favSort.key=k; renderFavorites(); return; }
-  const ad=e.target.closest('[data-addfav]');if(ad){toast(rememberItems([+ad.dataset.addfav])?'已加入採購比價':'此物品無法在市場交易');return}
+  const ad=e.target.closest('[data-addfav]');if(ad){chooseBuy([+ad.dataset.addfav]);return}
   const op = e.target.closest('.rrow[data-id]'); if (op) { selectItem(+op.dataset.id); go('planner'); }
 });
 $('fav-profit').ontoggle=()=>{if($('fav-profit').open)renderFavorites()};
@@ -3168,16 +3176,37 @@ const quoteBook=new Map(), quoteOpen=new Set();
 
 function updateCount(){$('plan-cnt').textContent=ST.direct.length}
 const worldLabel=x=>DB.worlds[x.worldID]||x.worldName||'未知';
-function rememberItems(ids){
+const buyQuality=q=>q==='hq'||q==='nq'?q:'all';
+const qualityLabel=q=>({all:'不分',hq:'HQ',nq:'NQ'})[buyQuality(q)];
+function qualityPicker(p){
+ return '<select class="quality-select" aria-label="變更採購品質">'+['all','hq','nq'].map(k=>'<option value="'+k+'"'+(buyQuality(p.quality)===k?' selected':'')+'>'+qualityLabel(k)+'</option>').join('')+'</select>';
+}
+function chooseBuy(ids,batch=false){
+ ids=[...new Set(ids.filter(id=>DB.marketable.has(id)))];
+ if(!ids.length)return toast(batch?'目前選擇的材料來源不需要從市場購買。':'此物品無法在市場交易');
+ const dialog=$('quality-dialog');
+ function add(q){
+  const n=rememberItems(ids,q);
+  if(batch)go('shopping');
+  toast('已加入採購清單 · '+n+' 種 · '+qualityLabel(q));
+ }
+ if(!dialog.showModal)return add('all');
+ $('quality-title').textContent=(batch?ids.length+' 種材料':DB.names[ids[0]])+' · 選擇採購品質';
+ dialog.returnValue='';
+ dialog.onclose=()=>{if(['all','hq','nq'].includes(dialog.returnValue))add(dialog.returnValue)};
+ dialog.showModal();
+}
+function rememberItems(ids,quality='all'){
+ quality=buyQuality(quality);
  const unique=[...new Set(ids.map(Number))].filter(id=>DB.marketable?.has(id));
  if(!unique.length)return 0;
  const old=new Map(ST.direct.map(p=>[p.id,p]));
- for(const id of unique)old.delete(id);
- ST.direct=[...unique.map(id=>({id,qty:1})),...old.values()];
+ for(const id of unique){if(buyQuality(old.get(id)?.quality)!==quality||quoteBook.get(id)&&buyQuality(quoteBook.get(id).quality)!==quality)quoteBook.delete(id);old.delete(id)}
+ ST.direct=[...unique.map(id=>({id,qty:1,quality})),...old.values()];
  save();updateCount();return unique.length;
 }
 function addDirect(id){
- if(!rememberItems([id]))return;
+ if(!rememberItems([id],$("buy-quality").value))return;
  $('buy-q').value='';$('buy-hits').classList.add('hidden');renderShopping();
 }
 function addMarketLeaves(){
@@ -3185,9 +3214,7 @@ function addMarketLeaves(){
  const ids=[];
  function walk(x){if(x.src==='mkt')ids.push(x.id);else if(x.src==='craft')x.kids?.forEach(walk)}
  r?.ings.forEach(walk);
- const n=rememberItems(ids);
- if(!n)return toast('目前選擇的材料來源不需要從市場購買。');
- go('shopping');toast('已加入 '+n+' 種市場材料');
+ chooseBuy(ids,true);
 }
 const flipCfg=CFG.flipCfg??={buy:5,sell:5,buffer:3,roi:10,target:''};
 const flipStats=new Map();
@@ -3314,14 +3341,14 @@ function quoteTable(hits,id){
 function quoteCard(p){
  const q=quoteBook.get(p.id),x=q?.hits?.[0],name=esc(DB.names[p.id]||'#'+p.id);
  const extra=q?.hits?.findIndex((z,i)=>i>0&&assessFlip(p.id,z)?.good);
- const status=q?.busy?'正在更新…':q?.error?'查價失敗，請重試':!q?'等候查價':'目前沒有掛單';
+ const status=q?.busy?'正在更新…':q?.error?'查價失敗，請重試':!q?'等候查價':buyQuality(p.quality)==='all'?'目前沒有掛單':'目前沒有 '+qualityLabel(p.quality)+' 掛單';
  const at=q?.at?new Date(q.at).toLocaleTimeString('zh-TW',{hour:'2-digit',minute:'2-digit',hour12:false}):'';
  const meta=q?.busy?'正在更新…':q?.error?(x?'更新失敗，保留上次結果':'請重新查價'):(q?.partial?'部分伺服器未回應 · ':'')+(at?'查詢於 '+at:'');
  return `<article class="quote-shell" data-direct="${p.id}"><details class="quote" ${quoteOpen.has(p.id)?'open':''}><summary>
  <span class="itemname">${itemGlyph(p.id,true)}<strong><button type="button" class="copyname" title="複製物品名稱" data-buy-copy="${p.id}">${name}</button><small>${x?(x.hq?'HQ':'NQ')+' · 點開看前 '+q.hits.length+' 筆':'#'+p.id}</small></strong></span>
  ${x?`<span class="lowest"><small>最低單價</small><b>${fmt(x.pricePerUnit)} G</b></span><span class="loc"><small>伺服器</small><b>${esc(worldLabel(x))}</b></span><span><small>該筆掛單</small><b>${fmt(x.quantity)} 件</b></span><span><small>整組金額</small><b>${fmt(x.pricePerUnit*x.quantity)} G</b></span>`:`<span class="quote-msg">${status}</span>`}${flipBadge(p.id,x)}${extra>0&&!assessFlip(p.id,x)?.good?'<span class="flip-note deal">◆ 第 '+(extra+1)+' 筆有價差機會</span>':''}</summary>
  ${x?flipDetail(p.id,x)+quoteTable(q.hits,p.id):'<div class="quote-ranks">'+status+'</div>'}</details>
- <div class="quote-foot"><span class="${q?.error||q?.partial?'gold':''}">${x?'同服同價 '+q.stacks+' 組 / '+fmt(q.units)+' 件<br>':''}${meta}</span><div><button data-refresh ${q?.busy?'disabled':''}>↻ 更新</button><button data-drop>移除</button></div></div></article>`;
+ <div class="quote-foot"><span class="${q?.error||q?.partial?'gold':''}">${x?'同服同價 '+q.stacks+' 組 / '+fmt(q.units)+' 件<br>':''}${meta}</span><div>${qualityPicker(p)}<button data-refresh ${q?.busy?'disabled':''}>↻ 更新</button><button data-drop>移除</button></div></div></article>`;
 }
 function visibleBuys(){
  const rows=ST.direct.slice();
@@ -3357,26 +3384,38 @@ function showDirect(){
  }).join(''):`<div class="quote-empty"><h2>先找一件想買的物品</h2>搜尋名稱加入，或從生產規劃帶入市場材料。<br><button class="btn" id="buy-start">搜尋物品</button></div>`;
 }
 async function refreshQuotes(ids){
+ const filters=new Map(ST.direct.map(p=>[p.id,buyQuality(p.quality)]));
+ const groups=new Map();
+ for(const id of new Set(ids)){
+  const key=filters.get(id)||'all';
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(id);
+ }
+ await Promise.all([...groups].map(([quality,list])=>refreshQuality(list,quality)));
+}
+async function refreshQuality(ids,quality){
+ const request={};
  const queue=ids.filter(id=>!quoteBook.get(id)?.busy);
- for(const id of queue)quoteBook.set(id,{...quoteBook.get(id),busy:true});
+ for(const id of queue)quoteBook.set(id,{...quoteBook.get(id),quality,request,busy:true});
  showDirect();
  async function worker(){
   while(queue.length){
    const batch=queue.splice(0,12);
    const historyTask=loadFlips(batch,flipCfg.target).catch(()=>batch.forEach(id=>flipStats.delete(id)));
    const parts=await Promise.allSettled(DB.dcs.map(async dc=>{
-    const data=await fetchJSON(UNI+'/'+encodeURIComponent(dc.name)+'/'+batch.join(',')+'?listings=100&entries=0');
+    const data=await fetchJSON(UNI+'/'+encodeURIComponent(dc.name)+'/'+batch.join(',')+'?listings=100&entries=0'+(quality==='all'?'':'&hq='+(quality==='hq')));
     return batch.length===1?{[batch[0]]:data}:data.items;
    }));
    await historyTask;
    for(const id of batch){
+    if(quoteBook.get(id)?.request!==request)continue;
     const lists=parts.map(x=>x.value?.[id]?.listings).filter(Array.isArray);
     if(!lists.length)quoteBook.set(id,{...quoteBook.get(id),busy:false,error:true});
     else{
-     const valid=lists.flat().filter(x=>x.pricePerUnit>0&&x.quantity>0&&!EXCL.has(+x.worldID));
+     const valid=lists.flat().filter(x=>(quality==="all"||!!x.hq===(quality==="hq"))&&x.pricePerUnit>0&&x.quantity>0&&!EXCL.has(+x.worldID));
      const hits=cheapestRaw(valid);
      const same=valid.filter(x=>+x.pricePerUnit===+hits[0]?.pricePerUnit&&worldLabel(x)===worldLabel(hits[0]));
-     quoteBook.set(id,{hits,stacks:same.length,units:same.reduce((n,x)=>n+Number(x.quantity),0),at:Date.now(),partial:lists.length<parts.length});
+     quoteBook.set(id,{quality,hits,stacks:same.length,units:same.reduce((n,x)=>n+Number(x.quantity),0),at:Date.now(),partial:lists.length<parts.length});
     }
    }
    showDirect();
@@ -3399,9 +3438,16 @@ $('direct-list').addEventListener('toggle',e=>{
  const id=+card.dataset.direct;
  if(e.target.open)quoteOpen.add(id);else quoteOpen.delete(id);
 },true);
+$('direct-list').onchange=e=>{
+ if(!e.target.matches('.quality-select'))return;
+ const id=+e.target.closest('[data-direct]').dataset.direct;
+ const p=ST.direct.find(x=>x.id===id);if(!p)return;
+ p.quality=buyQuality(e.target.value);quoteBook.delete(id);save();refreshQuotes([id]);
+};
 $('direct-list').onclick=e=>{
  const copy=e.target.closest('[data-buy-copy]');
  if(copy){e.preventDefault();e.stopPropagation();const key=copy.dataset.buyCopy;copyText(DB.names[key]||'#'+key,'已複製物品名稱');return}
+ if(e.target.closest('select,option'))return;
  if(e.target.id==='buy-start'){showDirect();$('buy-q').focus();return}
  const id=+e.target.closest('[data-direct]')?.dataset.direct;
  if(e.target.closest('.quote-foot')&&!e.target.closest('button,input,label')){
@@ -3412,10 +3458,10 @@ $('direct-list').onclick=e=>{
 };
 $('clear-list').onclick=()=>{if(confirm('要清空所有採購比價卡片嗎？')){ST.direct=[];quoteOpen.clear();save();showDirect()}};
 function quoteExport(){
- return [['物品','最低單價 G','伺服器','品質','掛單件數','整組未稅 G','查詢時間','行情狀態','轉賣市場','7日均價','整組含費成本','保本價','預估掛價','整組估淨利','報酬率%','提示'],...visibleBuys().map(p=>{
+ return [['物品','最低單價 G','伺服器','品質','掛單件數','整組未稅 G','查詢時間','行情狀態','轉賣市場','7日均價','整組含費成本','保本價','預估掛價','整組估淨利','報酬率%','提示','指定品質'],...visibleBuys().map(p=>{
   const q=quoteBook.get(p.id),x=q?.hits?.[0];
   const f=assessFlip(p.id,x);
-  return [DB.names[p.id]||p.id,x?.pricePerUnit??'',x?worldLabel(x):'',x?(x.hq?'HQ':'NQ'):'',x?.quantity??'',x?x.pricePerUnit*x.quantity:'',q?.at?new Date(q.at).toLocaleString('zh-TW'):'',q?.busy?'更新中':q?.error?'查價失敗':q?.partial?'部分報價':x?'已查價':'無掛單',flipCfg.target,f?.avg?.toFixed(2),f?.cost,f?.breakeven,f?.sellPrice,f?.gain,f?.roi?.toFixed(2),f?.good?'價差機會':f?.warn||f?.message||''];
+  return [DB.names[p.id]||p.id,x?.pricePerUnit??'',x?worldLabel(x):'',x?(x.hq?'HQ':'NQ'):'',x?.quantity??'',x?x.pricePerUnit*x.quantity:'',q?.at?new Date(q.at).toLocaleString('zh-TW'):'',q?.busy?'更新中':q?.error?'查價失敗':q?.partial?'部分報價':x?'已查價':'無掛單',flipCfg.target,f?.avg?.toFixed(2),f?.cost,f?.breakeven,f?.sellPrice,f?.gain,f?.roi?.toFixed(2),f?.good?'價差機會':f?.warn||f?.message||'',qualityLabel(p.quality)];
  })];
 }
 $('copy-list').onclick=()=>copyText(quoteExport().map(r=>r.join(' · ')).join('\n'),'已複製比價清單');
@@ -3937,7 +3983,7 @@ $('upload-json').addEventListener('change', async e => {
     const ov = {}; if (d.ov && typeof d.ov === 'object') for (const k in d.ov) if (SRC[d.ov[k]] && /^\d+$/.test(k)) ov[k] = d.ov[k];
     if(d.direct!=null){
       if(!Array.isArray(d.direct)||!d.direct.every(x=>okPlan(x)&&x.id>0))throw Error();
-      ST.direct=Array.from(new Map(d.direct.map(x=>[x.id,{id:x.id,qty:1}])).values());
+      quoteBook.clear();ST.direct=Array.from(new Map(d.direct.map(x=>[x.id,{id:x.id,qty:1,quality:buyQuality(x.quality)}])).values());
     }
      ST.ov = ov; if (d.catRule && typeof d.catRule === 'object') { CFG.catRule = {}; for (const k in d.catRule) if (SRC[d.catRule[k]] && /^\d+$/.test(k)) CFG.catRule[k] = d.catRule[k]; }
     if (Array.isArray(d.fav)) { ST.fav = d.fav.filter(Number.isInteger).slice(0, 1000); $('fav-cnt').textContent = ST.fav.length; }
