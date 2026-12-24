@@ -508,6 +508,71 @@ body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fi
 #venture .ven-score i{height:100%;display:block;background:var(--gold)}
 #venture .ven-tip{line-height:1.65;margin:0 0 10px}
 @media(min-width:901px) and (max-width:1280px){#ven-list{overflow-x:auto}#ven-list .vrow,#ven-list .vhead{min-width:970px}}
+#deals{--ink:var(--a);font-variant-numeric:tabular-nums}
+#deals .panel{padding:16px 18px;margin-bottom:14px}
+.d36top,.d36tools,.d36tabs,.d36head,.d36foot,.d36gain,.d36dialog header,.d36dialog footer{display:flex;align-items:center;gap:8px}
+.d36top,.d36tools,.d36tabs{flex-wrap:wrap}
+.d36top,.d36gain,.d36dialog header,.d36dialog footer{justify-content:space-between}
+.d36top strong{font-size:16px}.d36top small{display:inline-block;margin-left:6px}
+.d36setup{display:grid;grid-template-columns:repeat(3,minmax(110px,1fr)) minmax(125px,1.2fr) auto;gap:9px;align-items:end;margin:12px 0}
+.d36setup label{color:var(--muted);font-size:12px;min-width:0}
+#deals .d36setup .input,#deals .d36setup button{width:100%;margin-top:5px;min-height:42px;font-size:14px}
+#deal-run[data-busy="yes"]{background:var(--panel2);color:var(--red);border-color:var(--red)}
+.d36tools{margin:12px 0}.d36tools .input{min-width:0;max-width:100%;width:auto;font-size:13px}
+.d36tools input[type=search]{flex:1 1 185px}
+.d36tools label{font-size:13px;cursor:pointer;display:flex;align-items:center;gap:4px}
+#deal-summary{font-size:14px;font-weight:650;line-height:1.7}
+.d36status{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+.d36status progress{width:110px;height:6px;accent-color:var(--a)}
+#deals .d36tabs{gap:5px;margin:12px 0}
+.d36tabs button,.d36link{border:0;background:transparent;color:var(--muted);padding:8px 10px;font-weight:600;font-size:13px;border-radius:9px}
+.d36tabs button[aria-pressed=true]{background:var(--k11);color:var(--a);box-shadow:inset 0 0 0 1px var(--a)}
+.d36link:hover,.d36tabs button:hover{background:var(--panel2);color:var(--text)}
+.d36tabs button span{margin-left:5px;font-size:11px}
+#deal-list,#watch-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,315px),1fr));gap:12px;align-items:stretch}
+.d36card{position:relative;isolation:isolate;display:flex;flex-direction:column;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;gap:12px;transition:border-color .15s,box-shadow .15s}
+.d36card:hover,.d36card:focus-within{border-color:var(--a);box-shadow:0 5px 20px var(--k10)}
+.d36card button:not(.d36open){position:relative;z-index:2}
+.d36open{border:0;background:transparent;padding:5px 0;font-size:13px;color:var(--a);font-weight:650}
+.d36open:after{content:"";position:absolute;inset:0;z-index:1;border-radius:16px}
+.d36open:focus-visible:after{outline:2px solid var(--a)}
+.d36head .glyph{display:grid;place-items:center;width:40px;height:40px;flex:none;background:var(--bg);border-radius:10px;margin:0}
+.d36head .glyph img{width:36px;height:36px}
+.d36title{min-width:0;flex:1}
+.d36title .copyname{font-size:16px;line-height:1.4;font-weight:700;text-align:left;overflow-wrap:anywhere;max-width:100%}
+.d36tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px;color:var(--muted);font-size:12px;margin-bottom:3px}
+.d36tags b{color:var(--a)}.d36tags b.local{color:var(--gold)}
+.d36tags em{font-style:normal;letter-spacing:.03em;font-size:11px;background:var(--panel2);border-radius:5px;padding:2px 5px}
+.d36gain{margin-top:auto;align-items:end}
+.d36gain strong{font-size:clamp(21px,2vw,27px);line-height:1.3;letter-spacing:-.035em;color:var(--a)}
+.d36gain>div:last-child,.d36route>div:last-child{text-align:right}
+.d36route{display:grid;align-items:center;grid-template-columns:1fr auto 1fr;gap:7px;background:var(--panel2);padding:10px 12px;border-radius:10px;font-size:14px}
+.d36route b,.d36gain b,.d36gain strong,.d36facts b{overflow-wrap:anywhere}
+.d36route i{font-style:normal;color:var(--muted)}
+.d36facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;font-size:14px}
+.d36facts>div+div{border-left:1px solid var(--line);padding-left:9px}
+.d36card small,.d36dialog small{color:var(--muted);display:block;font-size:12px;line-height:1.6}
+.d36foot{border-top:1px solid var(--line);padding-top:10px;justify-content:space-between}
+.d36foot .btn.added{color:var(--a);background:var(--k11);border:1px solid var(--line)}
+.d36foot .btn{min-height:34px}
+.d36empty{grid-column:1/-1;text-align:center;padding:40px 15px;background:var(--panel);border-radius:14px;border:1px dashed var(--line)}
+#watch33{margin-top:15px}#watch33 summary{padding:10px 0;color:var(--muted);font-size:14px}
+#deal-more{margin:16px auto;display:block}
+.d36dialog{width:min(560px,95vw);max-height:90dvh;overflow:auto;padding:0;border:1px solid var(--line);border-radius:18px;color:var(--text);background:var(--panel);box-shadow:var(--shadow);font-variant-numeric:tabular-nums}
+.d36dialog::backdrop{background:#030c19ac}
+.d36dialog header,.d36dialog footer{background:var(--panel);padding:12px 18px;position:sticky;z-index:3;flex-wrap:wrap}
+.d36dialog header{top:0;border-bottom:1px solid var(--line);flex-wrap:nowrap}
+.d36dialog footer{bottom:0;border-top:1px solid var(--line)}
+.d36dialog #d36body{padding:16px 18px;display:grid;gap:14px}
+.d36dialog table{border-collapse:collapse;width:100%;font-size:13px}
+.d36dialog td,.d36dialog th{text-align:right;padding:8px 2px;border-bottom:1px solid var(--line)}
+.d36dialog td:first-child,.d36dialog th:first-child{text-align:left}
+.d36chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center;align-items:end;color:var(--muted);font-size:11px}
+.d36chart i{display:block;background:var(--a);opacity:.64;margin:4px auto;width:70%;max-width:32px;border-radius:4px 4px 0 0}
+.d36chart span:last-child i{opacity:1}
+.d36chart span{overflow-wrap:anywhere}
+@media(max-width:1100px){.d36setup{grid-template-columns:repeat(6,1fr)}.d36setup label{grid-column:span 2}.d36setup label:last-of-type{grid-column:span 4}.d36setup button{grid-column:span 2}}
+@media(max-width:600px){#deals .panel{padding:12px}.d36setup{grid-template-columns:1fr 1fr}.d36setup label,.d36setup label:last-of-type{grid-column:span 1}.d36setup button{grid-column:1/-1}.d36tools input[type=search]{flex-basis:100%}.d36tabs button{padding:7px 8px}.d36top small{display:none}.d36card{padding:12px}.d36tools .input{font-size:14px}.d36status progress{width:58px}.d36dialog #d36body{padding:12px}.d36dialog footer{padding:9px 12px}}
 </style></head><body>
 <div class="app"><aside class="side">
 <div class="brand"><div class="logo">✦</div><div><strong>CraftWise</strong><div class="tiny">FFXIV 繁中服生產收益</div></div></div>
@@ -529,7 +594,7 @@ body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fi
 <div class="side-foot"><span class="tiny" id="db-state">資料庫載入中…</span><button class="btn small" id="theme-toggle" title="切換深色／淺色">◐ 主題</button></div>
 </aside>
 <main class="main">
-<header class="top"><div><div class="eyebrow">CRAFTWISE　/　3.5</div><h1 id="page-title">生產商機總覽</h1><p class="sub" id="page-sub">選伺服器和職業，開始掃描後點商品看成本。</p></div>
+<header class="top"><div><div class="eyebrow">CRAFTWISE　/　3.6</div><h1 id="page-title">生產商機總覽</h1><p class="sub" id="page-sub">選伺服器和職業，開始掃描後點商品看成本。</p></div>
 <div class="actions"><span class="badge" id="target-badge">陸行鳥（全服）</span><button class="btn" id="export-btn">↓ 匯出排行 CSV</button></div></header>
 
 <!-- ============ 排行榜 ============ -->
@@ -564,14 +629,28 @@ body{background:radial-gradient(ellipse at 78% 0%,var(--k11),transparent 50%) fi
 <details><summary>我的資金與周轉設定</summary><div class="v3bar" id="money-settings"></div><small>日銷 × 預估市占率，再依庫存競爭折減。各榜獨立試算，資金配置僅分配給套利。成交速度與製作秒數均可自行調整。</small></details></div>
 <div id="today-grid" class="v3grid"></div><div class="panel"><h3>優先製作 · 每日預估淨利</h3><div id="today-list"></div></div></section>
 <section class="page hidden v3" id="deals">
-<div class="panel"><div class="v3bar"><label>我的賣出服<select class="input" id="deal-target"></select></label><select class="input" id="deal-scope" aria-label="掃描範圍"><option value="all">全市場</option><option value="watch">採購與我的出價</option><option value="mat">配方材料</option><option value="craft">可製作物品</option></select>
-<label>日均售出門檻<select class="input" id="min31"><option value="50">熱門 · 50 件</option><option value="100">高量 · 100 件</option><option value="300">超高量 · 300 件</option><option value="20">活躍 · 20 件</option></select></label>
-<input class="input fsearch" id="deal-search" placeholder="可先輸入名稱或 ID"><button class="btn primary" id="deal-run">掃描商機</button></div><small>全服比價，含本服。只要選擇你要掛板的伺服器。同服與跨服方案擇一，實際成交量依賣出服計算。</small>
-<div id="deal-progress" class="tiny" role="status"></div>
-<div class="v3bar"><select class="input" id="deal-sort" aria-label="套利排序"><option value="score">熱門優先</option><option value="volume">日均售出</option><option value="low">最低日銷</option><option value="daily">每日淨利</option><option value="days">快速周轉</option><option value="roi">高報酬率</option><option value="gain">整組淨利</option><option value="cost">低資金</option><option value="qty">大量掃貨</option></select>
-<label><input id="deal-budget" type="checkbox">依本金分配</label><button class="btn small" data-route="today">資金設定</button><button class="btn small" data-route="shopping">費率設定</button></div>
-<details><summary>如何判定適合在本服轉售？</summary><small>全市場涵蓋所有可交易 ID，不限配方。以台灣時間前七個完整日、同品質成交為準。每天有成交、全週至少 14 筆、日均達標、單日中位數達門檻一半，且最近三天日均至少為週均一半。成交紀錄若被截斷而無法核對七天，會略過。成交資料最多沿用 10 分鐘，重新掃描會重查掛單。依保守日銷 45%、最低日銷 20%、交易筆數 10%、預估每日淨利 10%、報酬率 5%、競爭和穩定性各 5% 排序。同服需買完列出的低價組，按買完後下一筆同品質掛單減 1 估價，無剩餘報價就跳過。每服每物品取前 100 筆可見掛單，限整組買入。預估售價取近期均價與歷史中位數扣緩衝、賣出服最低價減一的低者。用市占率和供給量限制採購，資金配置按目前排序。報價 15 分鐘後失效，購買前請再確認。</small></details></div>
-<div class="panel"><div id="deal-summary"></div><div id="deal-list"></div><details id="watch33"><summary id="watch-label"></summary><div id="watch-list"></div></details></div></section>
+<div class="panel">
+<div class="d36top"><strong>全服買入 → 本服轉售 <small>包含同服低價掛單</small></strong><div><button class="d36link" data-route="today">資金設定</button><button class="d36link" data-route="shopping">採購清單 ↗</button></div></div>
+<div class="d36setup">
+<label>我的賣出服<select class="input" id="deal-target"></select></label><label>掃描範圍<select class="input" id="deal-scope" aria-label="掃描範圍"><option value="all">全市場</option><option value="watch">採購與我的出價</option><option value="mat">配方材料</option><option value="craft">可製作物品</option></select></label><label>日均售出門檻<select class="input" id="min31"><option value="50">熱門 · 50 件</option><option value="100">高量 · 100 件</option><option value="300">超高量 · 300 件</option><option value="20">活躍 · 20 件</option></select></label>
+<label>指定商品（選填）<input class="input" id="deal-search" type="search" placeholder="名稱或 ID"></label>
+<button class="btn primary" id="deal-run">掃描商機</button></div>
+<div class="d36status"><progress class="hidden" id="d36progress" aria-label="已核對成交的商品比例"></progress><span id="deal-progress" role="status"></span></div></div>
+<div class="d36top"><div id="deal-summary" aria-live="polite"></div><button class="d36link" data-route="shopping">費率設定</button></div>
+<div class="d36tabs" id="d36tabs" role="group" aria-label="套利類型"></div>
+<div class="d36tools">
+<input type="search" class="input fsearch" id="d36find" placeholder="篩選結果 · 品名、ID 或買入服" aria-label="篩選已掃描結果">
+<select class="input" id="deal-sort" aria-label="套利排序"><option value="score">熱門優先</option><option value="volume">日均售出</option><option value="low">最低日銷</option><option value="daily">每日淨利</option><option value="days">快速周轉</option><option value="roi">高報酬率</option><option value="gain">整組淨利</option><option value="cost">低資金</option><option value="qty">大量掃貨</option></select>
+<select class="input" id="d36quality" aria-label="品質"><option value="">全部品質</option><option value="hq">HQ</option><option value="nq">NQ</option></select>
+<label><input type="checkbox" id="d36fast">24 小時內</label>
+<label><input id="deal-budget" type="checkbox">依本金分配</label>
+<button class="d36link" id="d36reset">清除篩選</button></div>
+<div id="d36hint" class="tiny" style="margin-bottom:12px"></div>
+<div id="deal-list"></div><button id="deal-more" class="btn hidden">顯示更多</button>
+<details id="watch33" class="hidden"><summary id="watch-label"></summary><div id="watch-list"></div></details>
+<div class="panel tiny" style="margin-top:16px;line-height:1.8"><details><summary>如何判定適合在本服轉售？</summary><small>全市場涵蓋所有可交易 ID，不限配方。以台灣時間前七個完整日、同品質成交為準。每天有成交、全週至少 14 筆、日均達標、單日中位數達門檻一半，且最近三天日均至少為週均一半。成交紀錄若被截斷而無法核對七天，會略過。成交資料最多沿用 10 分鐘，重新掃描會重查掛單。依保守日銷 45%、最低日銷 20%、交易筆數 10%、預估每日淨利 10%、報酬率 5%、競爭和穩定性各 5% 排序。同服需買完列出的低價組，按買完後下一筆同品質掛單減 1 估價，無剩餘報價就跳過。每服每物品取前 100 筆可見掛單，限整組買入。預估售價取近期均價與歷史中位數扣緩衝、賣出服最低價減一的低者。用市占率和供給量限制採購，資金配置按目前排序。報價 15 分鐘後失效，購買前請再確認。</small></details></div>
+<dialog id="d36detail" class="d36dialog" aria-labelledby="d36title"><header><b id="d36title"></b><button class="btn small" id="d36close" aria-label="關閉明細">關閉 ×</button></header><div id="d36body"></div><footer id="d36actions"></footer></dialog>
+</section>
 <section class="page hidden v3" id="ledger">
 <div class="panel"><h3>記錄成交</h3><form class="v3bar" id="lot-form">
 <input class="input fsearch" id="lot-name" required placeholder="商品名稱或 ID" maxlength="70"><select class="input" id="lot-quality" aria-label="品質"><option>NQ</option><option>HQ</option></select><input class="input" type="number" required min="1" max="999999" placeholder="數量" id="lot-qty"><input class="input" required type="number" min="0" max="999999999" id="lot-price" placeholder="含費單價"><input type="date" class="input" required id="lot-date"><button class="btn primary">記錄買入</button></form>
@@ -4202,7 +4281,7 @@ $('planner-body').addEventListener('click',e=>{
 });
 const deal={items:[],offset:0,raw:[],rows:[],busy:false,fail:0,stamp:0};
 function dealPage(){
- if(!DB.ready)return;
+ if(!DB.ready){$('deal-progress').textContent='正在載入市場資料…';return}
  const worlds=DB.dcs.flatMap(d=>d.worlds.map(i=>DB.worlds[i])).filter(Boolean);
  $('deal-target').innerHTML='<option value="">選擇賣出服</option>'+worlds.map(w=>`<option>${esc(w)}</option>`).join('');
  $('deal-target').value=CFG.dealWorld||(worlds.includes(flipCfg.target)?flipCfg.target:!CFG.isDC?CFG.target:'');
@@ -4296,6 +4375,7 @@ function buyWorlds(){
  return [...new Set(DB.dcs.flatMap(d=>d.worlds))].filter(id=>DB.worlds[id]&&!EXCL.has(+id)&&DB.worlds[id]!==$('deal-target').value);
 }
 function reset31(){
+ clearView36();
  calcVersion++;Object.assign(deal,{offset:0,items:[],raw:[],rows:[],progress:'',watch:[]});
  $('deal-progress').textContent='條件已變更，請重新掃描';drawDeals();
 }
@@ -4329,10 +4409,10 @@ async function scanDeals(){
  Object.assign(deal,{items:all,offset:0,raw:[],rows:[],busy:true,stop:false,fail:0,watch:[],controller:new AbortController()});
  const signal=deal.controller.signal,start=Date.now(),day=taipeiDay(start);
  const lock=value=>{for(const k of ['deal-target','deal-scope','deal-search','min31'])$(k).disabled=value};
- lock(true);drawDeals();$('deal-run').textContent='停止掃描';
+ lock(true);clearView36();drawDeals();$('deal-run').dataset.busy='yes';$('deal-run').textContent='停止掃描';
  let quoted=0,partial=0,reused=0,requests=0,limited=0,missing=0;
  const hot=[];
- const report=msg=>{$('deal-progress').textContent=deal.progress=msg+' · 已查 '+deal.offset+'/'+all.length+' 種 · 銷量達標 '+hot.length+' 種 · 已比價 '+quoted+' 種 · 沿用成交 '+reused+' 種 · '+requests+' 次查詢 · '+Math.round((Date.now()-start)/1000)+' 秒'+(deal.fail?' · 無法查詢 '+deal.fail+' 種':'')+(limited?' · 成交紀錄截斷 '+limited+' 種':'')+(partial?' · 部分服缺報價 '+partial+' 種':'')+(missing?' · 本服缺掛單資料 '+missing+' 種':'')};
+ const report=msg=>{const bar=$('d36progress');bar.classList.toggle('hidden',!deal.busy);bar.max=Math.max(1,all.length);bar.value=deal.offset;$('deal-progress').textContent=deal.progress=msg+' · 已查 '+deal.offset+'/'+all.length+' 種 · 銷量達標 '+hot.length+' 種 · 已比價 '+quoted+' 種 · 沿用成交 '+reused+' 種 · '+requests+' 次查詢 · '+Math.round((Date.now()-start)/1000)+' 秒'+(deal.fail?' · 無法查詢 '+deal.fail+' 種':'')+(limited?' · 成交紀錄截斷 '+limited+' 種':'')+(partial?' · 部分服缺報價 '+partial+' 種':'')+(missing?' · 本服缺掛單資料 '+missing+' 種':'')};
  async function batches(items,size,threads,fn){
   let cursor=0;
   async function run(){
@@ -4426,7 +4506,7 @@ async function scanDeals(){
   if(chunk.length&&i+4000<pending.length)analyzeBatch();
  }
  }finally{
- deal.busy=false;lock(false);$('deal-run').textContent='重新掃描';
+ deal.busy=false;lock(false);$('deal-run').dataset.busy='no';$('deal-run').textContent='重新掃描';
  report(deal.stop?'已停止，僅列已查項目':'掃描結束');analyzeBatch();
  }
 }
@@ -4445,26 +4525,111 @@ function buildWatch33(){
  }
  deal.watch.sort((a,b)=>b.volume-a.volume);
 }
+const view36={tab:'all',limit:36,rows:new Map(),detail:null,watchLimit:24};
+const key36=r=>r.id+'-'+Number(r.hq)+'-'+Number(r.same);
+const name36=r=>DB.names[r.id]||'#'+r.id;
+const worlds36=r=>[...new Set(r.take.map(x=>x.world))];
+const duration36=d=>d<=1?Math.max(1,Math.ceil(d*24))+' 小時':fmt1(d)+' 天';
+function clearView36(){
+ view36.tab='all';view36.limit=36;view36.watchLimit=24;
+ $('d36find').value=$('d36quality').value='';
+ $('d36fast').checked=false;
+ if($('d36detail').open)$('d36detail').close();
+}
+function buyButton36(r){
+ const entry=ST.direct.find(p=>p.id===r.id),added=entry?.quality===(r.hq?'hq':'nq');
+ return `<button class="btn small ${added?'added':'primary'}" data-pick36="${key36(r)}">${added?'已加入 · 查看 ↗':entry?'採購改為 '+(r.hq?'HQ':'NQ'):'＋ 加入採購'}</button>`;
+}
+function header36(r,index){
+ return `<div class="d36head">${itemGlyph(r.id,ST.tab==='deals')}<div class="d36title"><div class="d36tags">${index?'#'+index:''}<b class="${r.same?'local':''}">${r.take?(r.same?'同服套利':'跨服套利'):'觀察中'}</b><em>${r.hq?'HQ':'NQ'}</em>${r.take?' · '+fmt1(r.score)+' 分':''}</div><button class="copyname" data-name36="${r.id}" title="複製物品名稱">${esc(name36(r))}</button></div>${starBtn(r.id)}</div>`;
+}
+function profit36(r){
+ return `<div class="d36gain"><div><small>整組預估淨利</small><strong>+${fmt(r.gain)} G</strong></div><div><small>報酬率</small><b>${fmt1(r.roi)}%</b></div></div>`;
+}
+function fact36(label,value){return '<div><small>'+label+'</small><b>'+value+'</b></div>'}
+function card36(r,i){
+ const w=worlds36(r),first=r.take[0],multi=w.length>1;
+ return `<article class="d36card" data-key36="${key36(r)}">
+ ${header36(r,i+1)}${profit36(r)}
+ <div class="d36route"><div><small>買入 · ${esc(first.world)}${multi?' 等 '+w.length+' 服':''}</small><b>${fmt(first.p)} G${r.take.some(t=>t.p!==first.p)?' 起':''}</b></div><i aria-hidden="true">→</i><div><small>預估賣出 · ${esc(CFG.dealWorld)}</small><b>${fmt(first.sell)} G</b></div></div>
+ <div class="d36facts">${fact36('含費成本',fmt(r.cost)+' G')}${fact36('本服日銷',fmt1(r.volume)+' 件')}${fact36('預估周轉',duration36(r.days))}</div>
+ <small>${r.take.length} 組 · 共 ${fmt(r.qty)} 件　${r.missing?'部分服缺報價':r.trend} · 估日淨利 ${fmt(r.daily)} G</small>
+ <div class="d36foot"><button class="d36open" data-detail36="${key36(r)}" aria-haspopup="dialog" aria-label="查看${esc(name36(r))}掃貨明細">掃貨明細 ↗</button>${buyButton36(r)}</div></article>`;
+}
+function open36(r){
+ if(!r||Date.now()-r.at>=900000){toast('報價已過期，請重新掃描');return}
+ const dlg=$('d36detail'),days=r.dayUnits.slice().reverse(),peak=Math.max(1,...days);
+ view36.detail=r;
+ $('d36title').textContent=name36(r)+' · '+(r.hq?'HQ':'NQ')+' · '+(r.same?'同服':'跨服')+'套利';
+ $('d36body').innerHTML=profit36(r)+`
+ <div class="d36facts">${fact36('買入含費',fmt(r.cost)+' G')}${fact36('賣出扣費後',fmt(r.cost+r.gain)+' G')}${fact36('日均淨利',fmt(r.daily)+' G')}</div>
+ <div><b>買入 ${r.take.length} 組，共 ${fmt(r.qty)} 件</b><small>${r.same?'需買完以下低價組，下一組最低 '+fmt(r.remainingAsk)+' G。':'依各服掛單單價排列。'}${r.missing?'部分伺服器沒有報價。':''}</small>
+ <table><thead><tr><th>買入服</th><th>單價 G</th><th>件數</th><th>估淨利 G</th></tr></thead><tbody>${r.take.map(t=>`<tr><td>${esc(t.world)}</td><td>${fmt(t.p)}</td><td>${fmt(t.n)}</td><td class="positive">+${fmt(t.g)}</td></tr>`).join('')}</tbody></table></div>
+ <div class="d36route"><div><small>賣出服</small><b>${esc(CFG.dealWorld)}</b></div><i>→</i><div><small>預估掛價 · 點擊複製</small><button class="copyname" data-price36="${r.take[0].sell}">${fmt(r.take[0].sell)} G ⧉</button></div></div>
+ <div><b>本服近 7 天售出件數</b><small>日均 ${fmt1(r.volume)} 件 · ${fmt1(r.orders)} 筆 · 最低 ${fmt(r.low)} 件</small></div>
+ <div class="d36chart">${days.map((n,j)=>`<span>${fmt(n)}<i style="height:${Math.max(3,Math.round(54*n/peak))}px"></i>${j===6?'昨天':(7-j)+' 天前'}</span>`).join('')}</div>
+ <div class="d36facts">${fact36('24 小時均價',fmt(r.one))}${fact36('3 日均價',fmt(r.three))}${fact36('7 日均價',fmt(r.week))}</div>
+ <small>14 日中位價 ${fmt(r.median)} G · 保守日銷 ${fmt1(r.velocity)} 件 · 可見競爭量 ${fmt(r.supply)} 件<br>預估 ${duration36(r.days)} 售完 · ${r.trend} · ${fmt1(r.score)} 分<br>查價時間 ${new Date(r.at).toLocaleTimeString('zh-TW')}，下單前請確認掛單。加入採購會記住物品與品質，清單將重新比價。</small>`;
+ $('d36actions').innerHTML='<button class="btn small" data-copy36>複製掃貨清單</button>'+buyButton36(r);
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+}
 function drawDeals(){
  const k=$('deal-sort').value||'score',budget=$('deal-budget').checked,used={},chosen=new Set();let remaining=finance.money;
- const rows=deal.rows.filter(r=>Date.now()-r.at<900000).sort((a,b)=>(['days','cost'].includes(k)?1:-1)*(a[k]-b[k])).filter(r=>{
+ const q=norm($('d36find').value),quality=$('d36quality').value,fast=$('d36fast').checked;
+ const matches=r=>(!quality||quality===(r.hq?'hq':'nq'))&&(!q||[name36(r),r.id,...(r.take?worlds36(r):[])].some(x=>norm(x).includes(q)));
+ const pool=deal.rows.filter(r=>Date.now()-r.at<900000&&matches(r)&&(!fast||r.days<=1));
+ const modes=[['all','全部',()=>true],['cross','跨服',r=>!r.same],['local','同服',r=>r.same],['fav','我的出價',r=>isFav(r.id)]];
+ $('d36tabs').innerHTML=modes.map(([id,label,test])=>`<button aria-pressed="${id===view36.tab}" data-mode36="${id}">${label}<span>${pool.filter(test).length}</span></button>`).join('');
+ const rows=pool.filter(modes.find(x=>x[0]===view36.tab)[2]).sort((a,b)=>(['days','cost'].includes(k)?1:-1)*(a[k]-b[k])).filter(r=>{
  if(!budget)return true;
  const combo=r.id+'|'+r.hq;
  if(chosen.has(combo)||r.cost>remaining||r.cost+(used[r.id]||0)>finance.money*finance.limit/100)return false;
  chosen.add(combo);remaining-=r.cost;used[r.id]=(used[r.id]||0)+r.cost;return true;
  });
  const products=new Set(rows.map(r=>r.id)),variants=new Set(rows.map(r=>r.id+'|'+r.hq));
- const watch=(deal.watch||[]).filter(r=>Date.now()-r.at<900000);
+ const watch=(deal.watch||[]).filter(r=>Date.now()-r.at<900000&&matches(r)&&(view36.tab!=='fav'||isFav(r.id)));
  $('watch-label').textContent='本服有需求，暫不建議買入 · '+watch.length+' 項（分品質）';
  $('watch33').classList.toggle('hidden',!watch.length);
- $('watch-list').innerHTML=watch.map(r=>`<div class="v3line"><div>${esc(DB.names[r.id]||'#'+r.id)} · ${r.hq?'HQ':'NQ'}<small>本服日均售出 ${fmt1(r.volume)} 件 · ${fmt1(r.orders)} 筆</small></div><small>${r.reason}</small></div>`).join('');
- $('deal-summary').textContent=(CFG.dealWorld||'我的賣出服')+' · 預估可轉售 '+products.size+' 種商品（分品質 '+variants.size+' 項） · '+rows.length+' 個套利方案 · 最低報酬 '+flipCfg.roi+'%'+(budget?' · 投入 '+fmt(finance.money-remaining)+' G · 估淨利 '+fmt(rows.reduce((s,r)=>s+r.gain,0))+' G':'');
- $('deal-list').innerHTML=rows.map(r=>`<div class="v3line"><div><span class="tag ${r.same?'gold':'positive'}">${r.same?'同服套利':'跨服套利'}</span> <b>${esc(DB.names[r.id]||'#'+r.id)} · ${r.hq?'HQ':'NQ'}</b><small class="positive">本服 7/7 天成交 · 日均售出 ${fmt1(r.volume)} 件（${fmt1(r.orders)} 筆）· 最低日銷 ${fmt(r.low)} 件</small><small>${r.same?esc(CFG.dealWorld)+' · 買完後最低 '+fmt(r.remainingAsk)+' G':esc([...new Set(r.take.map(t=>t.world))].join("、"))+' → '+esc(CFG.dealWorld)} ${r.missing?"（部分服缺報價）":""} · 建議買入 ${r.take.length} 組共 ${r.qty} 件 · 本服預估售價 ${fmt(r.take[0].sell)} G</small></div><div>成本 ${fmt(r.cost)} G<small>周轉 ${fmt1(r.days)} 天 · ROI ${fmt1(r.roi)}%</small></div><div class="positive">+${fmt(r.gain)} G<small>每日 ${fmt(r.daily)} G</small></div><button class="btn small" data-buy3="${r.id}" data-q3="${r.hq?'hq':'nq'}">＋採購</button>
- <details style="width:100%"><summary>掃貨明細 · ${r.trend} · 推薦分數 ${fmt1(r.score)}</summary><small>賣出服每日售出（昨天起往前 7 天）　${r.dayUnits.map(fmt).join(" / ")} 件</small><small>24 小時／3 日／7 日均價　${[r.one,r.three,r.week].map(fmt).join(' / ')} · 14 日中位 ${fmt(r.median)} · 保守日銷 ${fmt1(r.velocity)} · 可見競爭量 ${r.supply} 件</small>${r.take.map(t=>`<div>${esc(t.world)}　${fmt(t.p)} G × ${t.n}　估賺 ${fmt(t.g)} G</div>`).join('')}</details></div>`).join('')||`<p class="subtle">${deal.busy?'掃描中，符合條件的方案會分批顯示。':deal.progress?'尚無符合本服轉售條件的方案。':'選擇我的賣出服，開始全服比價。'}</p>`;
+ $('watch-list').innerHTML=$('watch33').open?watch.slice(0,view36.watchLimit).map(r=>`<article class="d36card">${header36(r)}<div>本服日銷 ${fmt1(r.volume)} 件 · ${fmt1(r.orders)} 筆<small>${r.reason}</small></div></article>`).join('')+(watch.length>view36.watchLimit?'<button class="btn" data-watch36>更多觀察商品</button>':''):'';
+ $('deal-summary').textContent=(CFG.dealWorld||$('deal-target').value||'我的賣出服')+' · 預估可轉售 '+products.size+' 種商品（分品質 '+variants.size+' 項） · '+rows.length+' 個套利方案';
+ $('d36hint').textContent='最低報酬 '+flipCfg.roi+'% · '+(budget?'已按目前排序分配本金 · 投入 '+fmt(finance.money-remaining)+' G · 估淨利 '+fmt(rows.reduce((s,r)=>s+r.gain,0))+' G':'同品同品質方案擇一 · 點名稱複製，點卡片看明細');
+ view36.rows=new Map(rows.map(r=>[key36(r),r]));
+ const empty=deal.busy?'掃描中，結果會分批顯示':deal.rows.length?'沒有符合篩選的方案':deal.progress?'目前沒有符合轉售條件的方案':'選擇賣出服，開始全服比價';
+ $('deal-list').innerHTML=rows.slice(0,view36.limit).map(card36).join('')||`<div class="d36empty"><b>${empty}</b><small>${deal.rows.length?'試試清除篩選，或取消依本金分配。':watch.length?'展開下方觀察清單，查看未達條件的原因。':'結果會顯示含費成本、轉售淨利與預估周轉時間。'}</small></div>`;
+ $('deal-more').classList.toggle('hidden',rows.length<=view36.limit);
+ $('deal-more').textContent='再看 '+Math.min(36,Math.max(0,rows.length-view36.limit))+' 筆 · 已顯示 '+Math.min(rows.length,view36.limit)+' / '+rows.length;
 }
+function refine36(){view36.limit=36;view36.watchLimit=24;drawDeals()}
 $('deal-run').onclick=()=>scanDeals();
-$('deal-sort').onchange=$('deal-budget').onchange=drawDeals;
-$('deal-list').onclick=e=>{const b=e.target.closest('[data-buy3]');if(b){rememberItems([+b.dataset.buy3],b.dataset.q3);flipCfg.target=CFG.dealWorld;save();toast('已加入採購，比價目標同步為 '+CFG.dealWorld)}};
+$('deal-sort').onchange=$('deal-budget').onchange=$('d36quality').onchange=$('d36fast').onchange=refine36;
+$('d36find').oninput=debounce(refine36,110);
+$('d36reset').onclick=()=>{clearView36();$('deal-budget').checked=false;keep3['deal-budget']=false;save();drawDeals()};
+$('d36tabs').onclick=e=>{const b=e.target.closest('[data-mode36]');if(b){view36.tab=b.dataset.mode36;refine36()}};
+$('watch33').ontoggle=drawDeals;
+$('deal-more').onclick=()=>{view36.limit+=36;drawDeals()};
+$('d36close').onclick=()=>$('d36detail').close();
+$('d36detail').onclose=()=>{view36.detail=null};
+$('d36detail').onclick=e=>{if(e.target===$('d36detail')){const rect=e.target.getBoundingClientRect();if(e.clientX<rect.left||e.clientX>rect.right||e.clientY<rect.top||e.clientY>rect.bottom)e.target.close()}};
+$('deal-search').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing&&!deal.busy)scanDeals()};
+$('deals').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.name36)return copyText(DB.names[d.name36]||'#'+d.name36);
+ if(d.fav){toast(toggleFav(+d.fav)?'已加入我的出價':'已從我的出價移除');drawDeals();return}
+ if(d.watch36!=null){view36.watchLimit+=24;drawDeals();return}
+ if(d.detail36)return open36(view36.rows.get(d.detail36));
+ if(!d.pick36&&d.copy36==null&&!d.price36)return;
+ const dlg=$('d36detail'),r=dlg.open?view36.detail:view36.rows.get(d.pick36);
+ if(!r||Date.now()-r.at>=900000||!view36.rows.has(key36(r))){toast('報價已失效，請重新確認');if(dlg.open)dlg.close();drawDeals();return}
+ if(d.price36)return copyText(d.price36,'已複製預估掛價');
+ if(d.copy36!=null)return copyText([name36(r)+' '+(r.hq?'HQ':'NQ'),...r.take.map(t=>t.world+' '+t.p+' G × '+t.n),CFG.dealWorld+' 預估掛價 '+r.take[0].sell+' G'].join('\n'),'已複製掃貨清單');
+ const quality=r.hq?'hq':'nq';
+ if(dlg.open)dlg.close();
+ if(ST.direct.some(p=>p.id===r.id&&p.quality===quality))return go('shopping');
+ if(!rememberItems([r.id],quality))return toast('未能加入採購');
+ flipCfg.target=CFG.dealWorld;save();drawDeals();toast('已加入採購 · 比價目標 '+CFG.dealWorld);
+});
+
 setInterval(()=>{if(ST.tab==='deals'&&!deal.busy&&[...deal.rows,...(deal.watch||[])].some(r=>Date.now()-r.at>=900000)){deal.rows=deal.rows.filter(r=>Date.now()-r.at<900000);deal.watch=(deal.watch||[]).filter(r=>Date.now()-r.at<900000);drawDeals()}},30000);
 function smartPrice(id,c,hq,data){
  if(!c.signal?.fresh||!c.price||!c.three?.avg||c.signal.status==='unknown')return '';
@@ -4554,6 +4719,7 @@ const TITLES = {
   prefs: ['設定', '市場稅率、工票／軍票價值，以及批量指定材料一律用市場、NPC、工票、自採或自製。'],
 };
 function go(tab) {
+  if(tab!=='deals'&&$('d36detail').open)$('d36detail').close();
   if (!TITLES[tab]) tab = 'ranking';
   if(ST.tab!==tab) scrollMemory[ST.tab]=window.scrollY||0;
   ST.tab = tab;
